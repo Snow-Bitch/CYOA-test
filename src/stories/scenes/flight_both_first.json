@@ -1,0 +1,41 @@
+{
+  "id": "flight_both_first",
+  "title": "First Class",
+  "chapter": "Travel Day · Flight",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "The first-class cabin is quieter, darker, more expensive. Ryan is already comfortable in the seat beside yours, jacket off, one ankle resting on the opposite knee. He watches you sit down with the same assessing attention he had in the medical suite.\n\n\"Better,\" he says. \"You look like you belong up here now. The body does, anyway.\""
+    },
+    {
+      "type": "divider",
+      "label": "How do you answer?"
+    }
+  ],
+  "choices": [
+    {
+      "label": "Accept the comment quietly",
+      "target": "both_first_proximity",
+      "effects": [
+        "$ryanDominance += 6",
+        "$humiliation += 4",
+        "$submission += 3"
+      ]
+    },
+    {
+      "label": "Give a dry, slightly vulnerable reply",
+      "target": "both_first_proximity",
+      "effects": [
+        "$ryanRelationship += 6",
+        "$humiliation += 2"
+      ]
+    },
+    {
+      "label": "Deflect with a logistical question",
+      "target": "both_first_proximity",
+      "effects": [
+        "$humiliation += 1"
+      ]
+    }
+  ]
+}

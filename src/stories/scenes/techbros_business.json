@@ -1,0 +1,57 @@
+{
+  "id": "techbros_business",
+  "title": "Economy — 28B",
+  "chapter": "Travel Day · Flight",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "They settle into the flight the way some men settle into a bar — loud, expansive, certain the space belongs to them. After the first round of comments they start talking across you about work.\n\nAn investment round. A new inference optimization tool. A competitor’s quiet weakness in their retrieval pipeline. The kind of shop talk that used to be your native language.\n\n<<if $appearancePreset eq \"ryan_pink\">>They don’t bother lowering their voices or filtering the details. Whatever they see when they look at you, it isn’t a peer. The information comes out clean and unguarded.<<else>>They glance at you occasionally, half-checking whether you’re following. The details are still useful, just slightly more careful.<<endif>>"
+    },
+    {
+      "type": "divider",
+      "label": "What do you do with the conversation?"
+    }
+  ],
+  "choices": [
+    {
+      "label": "Stay silent and listen carefully",
+      "target": "techbros_flirting",
+      "effects": [
+        "$flags.techbros_intel = true",
+        "$flags.techbros_intel_quality = \"medium\""
+      ]
+    },
+    {
+      "label": "Ask a smart clarifying question",
+      "target": "techbros_flirting",
+      "condition": "$appearancePreset neq \"ryan_pink\"",
+      "whenFailed": "hide",
+      "effects": [
+        "$flags.techbros_intel = true",
+        "$flags.techbros_intel_quality = \"high\"",
+        "$flags.techbros_suspect_competence = true",
+        "$humiliation += 2"
+      ]
+    },
+    {
+      "label": "Play up the airhead persona and dig for more",
+      "target": "techbros_flirting",
+      "condition": "$appearancePreset eq \"ryan_pink\"",
+      "whenFailed": "hide",
+      "effects": [
+        "$flags.techbros_intel = true",
+        "$flags.techbros_intel_quality = \"high\"",
+        "$corruption += 4",
+        "$humiliation += 5",
+        "$arousal += 3"
+      ]
+    },
+    {
+      "label": "Try to change the subject",
+      "target": "techbros_flirting",
+      "effects": [
+        "$humiliation += 1"
+      ]
+    }
+  ]
+}

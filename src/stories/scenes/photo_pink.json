@@ -1,0 +1,26 @@
+{
+  "id": "photo_pink",
+  "title": "Airport Bathroom",
+  "chapter": "Travel Day · Airport",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "The stall is narrow and fluorescent. Ryan’s text is direct:\n\n*Everything off. Full nude. Ahegao face. I want the real version of what I designed.*\n\nYour hands shake slightly as you strip. The pastel pink hair, the shorter frame, the exaggerated curves — all of it feels louder under the bathroom light. Clothes end up in a messy pile. The air is cold on bare skin.\n\nYou have to look at the phone camera and make the expression he wants: eyes rolled, tongue out, the full pornographic surrender of an ahegao. The first attempt is stiff. The second is worse because you can see how easily the new face makes the expression look natural.\n\nYou take the shot. Send it.\n\nRyan’s reply comes fast.\n\n*Fuck. That’s perfect. Seat’s yours. Don’t clean the expression off your face too fast.*"
+    }
+  ],
+  "choices": [
+    {
+      "label": "Get dressed and head to the gate",
+      "target": "flight_alone_first",
+      "effects": [
+        "$humiliation += 16",
+        "$arousal += 14",
+        "$submission += 10",
+        "$ryanDominance += 8",
+        "$corruption += 4",
+        "$flags.photo_taken = true",
+        "$flags.photo_type = \"pink_ahegao\""
+      ]
+    }
+  ]
+}

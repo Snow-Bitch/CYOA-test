@@ -1,0 +1,59 @@
+{
+  "id": "alone_ryan_text",
+  "title": "First Class — Solo",
+  "chapter": "Travel Day · Flight",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "Your phone vibrates against your thigh. Ryan.\n\n<<if $flags.photo_type eq \"pink_ahegao\">>*Still thinking about that face you made. The two idiots in economy got a look too. They were very appreciative.*<<elseif $flags.photo_type eq \"company_kneel\">>*You kneel well. I showed the economy boys. They agreed the company made a solid investment.*<<else>>*The writing photographs nicely. Shared it with the two in economy. They thought “Ryan’s bitch” was a nice touch. Don’t wash it off.*<<endif>>\n\nThe message sits on the screen while the cabin continues its quiet luxury around you. Somewhere behind you in the main cabin, two men now have a mental image of what you look like naked and performing. The knowledge is specific and ugly.\n\nElias glances over once, notices your expression, and thoughtfully returns to his own screen without comment."
+    },
+    {
+      "type": "divider",
+      "label": "How do you reply to Ryan?"
+    }
+  ],
+  "choices": [
+    {
+      "label": "Deferential reply",
+      "target": "landing_arrival",
+      "effects": [
+        "$ryanDominance += 7",
+        "$submission += 5",
+        "$humiliation += 8",
+        "$publicExposure += 6",
+        "$flags.photo_shared_with_bros = true"
+      ]
+    },
+    {
+      "label": "Cold or clipped reply",
+      "target": "landing_arrival",
+      "effects": [
+        "$ryanRelationship -= 4",
+        "$ryanDominance += 3",
+        "$humiliation += 8",
+        "$publicExposure += 6",
+        "$flags.photo_shared_with_bros = true"
+      ]
+    },
+    {
+      "label": "Dry, minimal acknowledgment",
+      "target": "landing_arrival",
+      "effects": [
+        "$ryanDominance += 2",
+        "$humiliation += 7",
+        "$publicExposure += 6",
+        "$flags.photo_shared_with_bros = true"
+      ]
+    },
+    {
+      "label": "Ignore the message",
+      "target": "landing_arrival",
+      "effects": [
+        "$ryanRelationship -= 3",
+        "$humiliation += 6",
+        "$publicExposure += 6",
+        "$flags.photo_shared_with_bros = true"
+      ]
+    }
+  ]
+}
