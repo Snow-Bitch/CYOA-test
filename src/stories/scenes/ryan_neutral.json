@@ -1,0 +1,17 @@
+{
+  "id": "ryan_neutral",
+  "title": "Engineering Floor",
+  "chapter": "Day 0 · Morning",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "\"Badge glitched. Reception sorted a temporary.\"\n\nYou keep your tone even, professional. Ryan studies you for a second longer than necessary, then shrugs.\n\n\"IT’s been weird all week. Probably something to do with the convention load testing.\"\n\nHe turns back to his screens. The exchange ends cleanly, without residual heat or new tension. Just two senior engineers starting their Monday."
+    }
+  ],
+  "choices": [
+    {
+      "label": "Sit down and open your inbox",
+      "target": "the_email"
+    }
+  ]
+}

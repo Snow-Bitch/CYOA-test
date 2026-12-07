@@ -1,0 +1,17 @@
+{
+  "id": "procedure_endure",
+  "title": "Restricted Medical Suite",
+  "chapter": "Day 0 · Evening",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "You close your eyes and breathe through it. The sensations keep coming — pressure, heat, a deep internal rearranging that feels both medical and intimate. You refuse to give the room the satisfaction of watching your face while it happens.\n\nTime becomes unreliable. At some point Dr. Voss’s voice returns, calm as ever.\n\n\"First wave complete. We are moving to deeper structural and endocrine work. You will be sedated for the remainder of the night.\"\n\nThe drug hits warm and heavy. The last thing you feel is the thin gown shifting against newly sensitive skin as consciousness slips."
+    }
+  ],
+  "choices": [
+    {
+      "label": "Sleep",
+      "target": "day1_morning_stub"
+    }
+  ]
+}

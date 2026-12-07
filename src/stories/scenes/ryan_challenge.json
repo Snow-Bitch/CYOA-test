@@ -1,0 +1,17 @@
+{
+  "id": "ryan_challenge",
+  "title": "Engineering Floor",
+  "chapter": "Day 0 · Morning",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "You keep your voice low.\n\n\"You hear anything about access flags this morning? Mine got locked out overnight.\"\n\nRyan’s expression doesn’t change much, but something careful moves behind his eyes.\n\n\"IT’s been doing security sweeps for the convention. Probably just a glitch.\" He pauses, then adds, almost lightly, \"Or someone decided you needed a reminder of how the hierarchy works.\"\n\nHe smiles when he says it. The smile doesn’t reach his eyes."
+    }
+  ],
+  "choices": [
+    {
+      "label": "Let it drop and sit down",
+      "target": "the_email"
+    }
+  ]
+}

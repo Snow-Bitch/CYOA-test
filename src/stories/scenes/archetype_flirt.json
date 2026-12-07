@@ -1,0 +1,17 @@
+{
+  "id": "archetype_flirt",
+  "title": "Reception Desk",
+  "chapter": "Day 0 · Morning",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "You lean a little against the counter and let a slow, practiced smile settle into place.\n\n\"Depends how many late nights they expect. Though the company of someone who actually knows how to smile might make the overtime more bearable.\"\n\nMira’s professional mask cracks for half a second. A real laugh escapes her, quiet and surprised. She looks at you with slightly more interest than the script called for.\n\n\"Careful. HR has cameras.\"\n\nThere’s no real warning in her voice. The day pass finishes printing. She hands it over, fingers brushing yours a fraction longer than necessary."
+    }
+  ],
+  "choices": [
+    {
+      "label": "Take the pass and head for the elevators",
+      "target": "elevator"
+    }
+  ]
+}

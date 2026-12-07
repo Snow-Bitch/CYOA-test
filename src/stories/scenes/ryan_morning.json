@@ -1,0 +1,59 @@
+{
+  "id": "ryan_morning",
+  "title": "Engineering Floor",
+  "chapter": "Day 0 · Morning",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "Ryan leans back in his chair as you approach, one ankle crossed over his knee. He’s already got coffee. Of course he does. His dark hair is still slightly damp from a shower, and he’s wearing that easy, untouchable confidence that comes from knowing the board has your last name on it.\n\nHe watches you set the temporary day pass on your desk like it’s the most entertaining thing he’s seen all morning.\n\n\"Rough start?\" he says. Not quite concerned. Not quite mocking. Something in between that only Ryan can manage."
+    },
+    {
+      "type": "divider",
+      "label": "How do you handle him?"
+    }
+  ],
+  "choices": [
+    {
+      "label": "Snap at him — you’re not in the mood",
+      "target": "ryan_antagonistic",
+      "effects": [
+        "$ryanRelationship -= 18",
+        "$ryanDominance += 8",
+        "$flags.ryan_cold = true"
+      ]
+    },
+    {
+      "label": "Offer to grab him another coffee",
+      "target": "ryan_coffee",
+      "effects": [
+        "$ryanDominance += 14",
+        "$submission += 6",
+        "$subservience += 8",
+        "$flags.fetched_coffee = true"
+      ]
+    },
+    {
+      "label": "Keep it professional and neutral",
+      "target": "ryan_neutral",
+      "effects": [
+        "$ryanRelationship += 2"
+      ]
+    },
+    {
+      "label": "Deflect with dry humor",
+      "target": "ryan_humor",
+      "effects": [
+        "$ryanRelationship += 6",
+        "$charisma += 2"
+      ]
+    },
+    {
+      "label": "Quietly ask if he knows anything about the badge deactivation",
+      "target": "ryan_challenge",
+      "effects": [
+        "$ryanDominance += 5",
+        "$flags.suspicious_of_ryan = true"
+      ]
+    }
+  ]
+}
