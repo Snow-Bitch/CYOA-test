@@ -17,7 +17,9 @@
         "$ryanDominance += 12",
         "$humiliation += 8",
         "$flags.ryan_pissed = true",
-        "$flags.ryan_cold = true"
+        "$flags.ryan_cold = true",
+        "$flags.compulsion_daddy = true",
+        "$compulsions.push(\"Daddy\")"
       ]
     }
   ]
