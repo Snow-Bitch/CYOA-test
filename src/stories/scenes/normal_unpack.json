@@ -1,0 +1,17 @@
+{
+  "id": "normal_unpack",
+  "title": "Standard Room",
+  "chapter": "Travel Day · Hotel",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "The clothes come out of the bag in a neat, company-curated order. Everything is sized for the body you have now. Soft fabrics, cuts that assume breasts and hips, colors chosen by someone who never asked what you would have picked.\n\n<<if $appearancePreset eq \"ryan_pink\">>Most of it is short, fitted, and pastel-adjacent. Looking at it laid out on the bed feels like looking at a costume for a version of you that was designed to be looked at.<<elseif $appearancePreset eq \"company_blonde\">>Structured blouses, fitted skirts, a dress that would photograph well under booth lighting. Professional in the way that still makes the shape of the body the first thing anyone notices.<<else>>There are a few practical pieces mixed in with the expected softer ones. The contrast is almost worse — proof that someone tried to leave you a little of your old silhouette and failed.<<endif>>\n\nYou hang what needs hanging and leave the rest. The room still doesn’t feel like it belongs to anyone."
+    }
+  ],
+  "choices": [
+    {
+      "label": "Take a shower",
+      "target": "normal_shower_choice"
+    }
+  ]
+}

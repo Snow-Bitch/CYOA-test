@@ -1,0 +1,17 @@
+{
+  "id": "normal_shower_clean",
+  "title": "Standard Room — Bathroom",
+  "chapter": "Travel Day · Hotel",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "You keep it functional. Soap, water, the mechanical work of getting clean. When your hands have to move over the new chest and between the new legs, you treat it like maintenance.\n\n<<if $flags.ryans_bitch_writing>>The marker takes longer than it should to come off. You scrub until the skin is pink and the words are gone.<<endif>>\n\nBy the time you shut the water off, the curiosity is still there, unanswered, sitting under the surface like a held breath. You dry off, wrap yourself in the thin hotel towel, and refuse to look at the mirror longer than necessary.\n\nThe room outside is still empty. The night is still yours."
+    }
+  ],
+  "choices": [
+    {
+      "label": "Get dressed and go find food",
+      "target": "normal_fastfood"
+    }
+  ]
+}

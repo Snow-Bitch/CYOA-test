@@ -1,0 +1,41 @@
+{
+  "id": "normal_fastfood",
+  "title": "Near the Hotel",
+  "chapter": "Travel Day · Evening",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "You leave the hotel because the room is too quiet and the walls are too thin already. A chain place a block away is still serving. The fluorescent light is unkind. The staff are tired and do not care what you look like as long as the order is clear.\n\nStanding in line, you catch your reflection in the soda machine glass — the new face, the different silhouette under the clothes the company chose. No one in the restaurant does a double take. To them you are simply another woman getting food at night in a convention city."
+    },
+    {
+      "type": "divider",
+      "label": "Order"
+    }
+  ],
+  "choices": [
+    {
+      "label": "Get something simple and take it back to the room",
+      "target": "normal_bed",
+      "effects": [
+        "$humiliation += 1"
+      ]
+    },
+    {
+      "label": "Eat there, quickly, then leave",
+      "target": "normal_bed",
+      "effects": [
+        "$publicExposure += 2",
+        "$humiliation += 2"
+      ]
+    },
+    {
+      "label": "Force yourself to sit and stay for a few minutes",
+      "target": "normal_bed",
+      "effects": [
+        "$publicExposure += 3",
+        "$humiliation += 3",
+        "$corruption += 1"
+      ]
+    }
+  ]
+}
