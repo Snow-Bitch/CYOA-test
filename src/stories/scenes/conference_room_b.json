@@ -14,17 +14,17 @@
     {
       "type": "note",
       "title": "Option A — Company Standard",
-      "content": "Classic polished blonde. Long styled hair, refined features, the kind of ‘stunning secretary’ look that photographs perfectly under booth lighting. Wardrobe profile: tight-fitting formal business wear.\n\nEffects: Strong company standing boost, solid stipend increase, mild increase in baseline submission. Includes a light corporate loyalty compulsion — you will feel a persistent drive to act in the company’s best interest.\n\nFlags: look_company, compulsion_company"
+      "content": "Classic polished blonde. Long styled hair, refined features, the kind of ‘stunning secretary’ look that photographs perfectly under booth lighting. Wardrobe profile: tight-fitting formal business wear.\n\nEffects: Strong company standing boost, solid stipend increase, mild increase in baseline submission. Includes a light corporate loyalty compulsion — you will feel a persistent drive to act in the company’s best interest."
     },
     {
       "type": "note",
       "title": "Option B — Partner-Directed (Ryan’s Design)",
-      "content": "Pastel pink hair, short and deliberately cute. Petite proportions, soft features with an undercurrent of deliberate sex appeal. Wardrobe profile: cute-to-slutty clothing that still technically clears dress code.\n\nEffects: Highest stipend. Significant increase in Ryan’s dominance over you. IQ reduction of approximately 12 points. Increased attraction to men. Elevated cuteness, libido, submission, and humiliation sensitivity. Explicitly framed as Ryan’s preferred version of you.\n\nFlags: look_ryan, iq_dampened"
+      "content": "Pastel pink hair, short and deliberately cute. Petite proportions, soft features with an undercurrent of deliberate sex appeal. Wardrobe profile: cute-to-slutty clothing that still technically clears dress code.\n\nEffects: Highest stipend. Significant increase in Ryan’s dominance over you. IQ reduction of approximately 12 points. Increased attraction to men. Elevated cuteness, libido, submission, and humiliation sensitivity. Explicitly framed as Ryan’s preferred version of you."
     },
     {
       "type": "note",
       "title": "Option C — Genetic Baseline",
-      "content": "Follows your existing genetic markers. Black hair roughly shoulder-length, glasses retained, naturalistic proportions and features. Wardrobe profile: basic, practical clothing.\n\nEffects: Lowest stipend. Mild reduction in company standing. No external aesthetic optimization and no additional compulsions. The least ‘improved’ option.\n\nFlags: look_genetics"
+      "content": "Follows your existing genetic markers. Black hair roughly shoulder-length, glasses retained, naturalistic proportions and features. Wardrobe profile: basic, practical clothing.\n\nEffects: Lowest stipend. Mild reduction in company standing. No external aesthetic optimization and no additional compulsions. The least ‘improved’ option."
     },
     {
       "type": "text",
