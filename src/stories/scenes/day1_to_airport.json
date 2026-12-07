@@ -1,11 +1,15 @@
 {
   "id": "day1_to_airport",
-  "title": "Company Car",
+  "title": "Departures Curb",
   "chapter": "Day 1 · Morning",
+  "heroImage": {
+    "src": "/stories/images/airport_curb.jpg",
+    "alt": "Airport departures curb, morning light, black car, figure waiting with carry-on"
+  },
   "blocks": [
     {
       "type": "text",
-      "content": "The car is waiting at the curb with a driver who does not ask questions. The ride to the airport is quiet. Every stoplight gives you another reflected fragment of the new face in the window. The clothes move when you breathe. The seatbelt sits differently across a chest that did not exist yesterday.\n\nBy the time the terminal comes into view, the fact of the body has stopped being theoretical. It is simply what is going to walk through security and board a plane.\n\nRyan is already there when you step out at departures, carry-on at his feet, phone in one hand. He looks up. For a moment he does not say anything. He just takes in the finished result in daylight, in clothes, standing on a public curb.\n\nThen he smiles — small, controlled, and thoroughly satisfied.\n\n\"There she is,\" he says. \"On time. Let’s go. Security line’s moving.\""
+      "content": "The car does not make conversation. Neither do you.\n\nEvery stoplight throws a fragment of the new face back from the window glass. The seatbelt crosses a chest that still does not feel like it belongs in the equation. By the time the terminal expands ahead of you, the transformation has stopped being a medical event and started being a logistical one: this body is what will walk through security, sit on a plane, and represent the company for the rest of the week.\n\nRyan is already at the curb.\n\nCarry-on at his feet. Phone in one hand. He looks up as the car door opens, and for a long second he does not perform anything — no smile, no quip, just a slow, thorough inventory of the finished result standing in daylight in company clothes.\n\n<<if $appearancePreset eq \"ryan_pink\">>Something pleased and proprietary settles behind his eyes. He designed this. He is looking at his own work made flesh.<<elseif $appearancePreset eq \"company_blonde\">>He takes in the polished silhouette with the air of a man confirming a purchase order. Satisfied. Already calculating how it will play under booth lights.<<else>>His gaze lingers on the glasses, the black hair, the face that still carries a ghost of the engineer he used to sit across from. The recognition makes his expression harder to read — and somehow worse.<<endif>>\n\nThen the smile arrives. Small. Controlled. Thoroughly satisfied.\n\n\"There she is,\" he says. \"On time. Security line’s moving. Try to keep up.\""
     }
   ],
   "choices": [
@@ -13,9 +17,9 @@
       "label": "Follow him into the terminal",
       "target": "airport_security",
       "effects": [
-        "$ryanDominance += 4",
-        "$humiliation += 4",
-        "$arousal += 2"
+        "$ryanDominance += 5",
+        "$humiliation += 5",
+        "$arousal += 3"
       ]
     }
   ]

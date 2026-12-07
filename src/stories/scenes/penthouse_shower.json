@@ -1,11 +1,19 @@
 {
   "id": "penthouse_shower",
   "title": "Penthouse Bathroom",
-  "chapter": "Travel Day · Hotel",
+  "chapter": "Day 1 · Hotel",
+  "heroImage": {
+    "src": "/stories/images/penthouse_shower.jpg",
+    "alt": "Steamy glass shower in a luxury hotel bathroom, door ajar"
+  },
   "blocks": [
     {
       "type": "text",
-      "content": "The bathroom is all stone and glass. You lock the door out of habit. The water takes a moment to run hot. When you step under it, the new body reports every sensation with unnecessary clarity — the weight of your chest, the unfamiliar way soap slides over softer skin, the absence of anything that used to be between your legs.\n\n<<if $flags.ryans_bitch_writing>>The marker on your chest has survived the flight. Black letters, slightly smeared at the edges, still perfectly readable under the water. You start to scrub at them.<<endif>>\n\nThe lock was never going to matter.\n\nRyan opens the door like he expected it to be open. He doesn’t announce himself. By the time you register the movement he is already inside, already looking, already closing the distance to the glass.\n\nHe is hard. The size of it is deliberate and obvious. He makes no effort to hide it or apologize for it.\n\n\"You can stop pretending you didn’t know this was part of the arrangement,\" he says. His voice is calm, almost conversational over the water. \"I sat through the whole redesign. I watched the scans. I know exactly what you used to be working with.\"\n\nHis gaze drops, then returns to your face.\n\n\"This is better. For everyone involved.\"\n\n<<if $flags.ryans_bitch_writing>>His eyes land on the writing still visible on your chest. Something in his posture changes — sharper, more proprietary.\n\n\"You left my name on. Good. Keep it there a little longer.\"\n\nHe doesn’t step back.<<endif>>"
+      "content": "You lock the door out of habit.\n\nThe bathroom is all stone, glass, and expensive fixtures that do not care who uses them. Water runs hot. Steam lifts. For a few seconds there is only the noise of the spray and the strange, continuous report of a body that still feels like a borrowed instrument — the weight of your chest under soap, the slick unfamiliarity between your legs, the way your hair clings to a neck that is finer than the one you remember.\n\n<<if $flags.ryans_bitch_writing>>The marker on your chest has survived the flight. Black letters, edges softened by sweat and fabric, still perfectly readable under the water. *Ryan’s bitch.* You start to scrub.<<endif>>\n\nThe lock was never going to matter.\n\nRyan opens the door the way someone opens a fridge in their own kitchen. No knock. No apology. By the time the cold air cuts the steam he is already inside, already looking, already closing the distance to the glass as if the concept of privacy was a courtesy he simply declined.\n\nHe is hard.\n\nThere is nothing accidental about it. The size of him is obvious even half-shadowed by steam, and he makes no effort to angle away or soften the fact. He stands there and lets you see it — the comparison hanging in the air without him needing to draw a diagram."
+    },
+    {
+      "type": "text",
+      "content": "<<if $flags.ryans_bitch_writing>>His eyes find the writing before they find your face. Something in his posture sharpens — not surprise, possession.\n\n\"You left it on.\" His voice is low, almost warm. \"Through security. Through the whole flight. Walking around with my name on your tits like you already knew what you were.\"\n\nHe steps closer to the glass. The head of his cock brushes the fogged surface, leaving a clear streak.\n\n\"I sat through every scan, you know. I watched them map what you used to be working with.\" A soft, cruel little breath of a laugh. \"This is better. For the company. For the booth. For me. Look at you. You can’t even lock a door properly and you’re still trying to scrub my handwriting off like that changes the arrangement.\"\n\nHe does not step back. The air between the glass and your wet skin feels thinner than it should.<<elseif $appearancePreset eq \"ryan_pink\">>His gaze travels the shorter frame, the pink hair darkened by water, the exaggerated curves he specified in a design document like he was ordering hardware.\n\n\"Fuck,\" he says softly, almost to himself. Then, clearer: \"I knew it would look good. I didn’t know it would look *this* good wet.\"\n\nHe rests a forearm on the glass, casual, proprietary, his cock heavy and unapologetic between you.\n\n\"I watched the whole redesign. Watched them take apart the version of you that used to talk over me in meetings. What you were packing before was… adequate. For an engineer. This —\" his eyes drop, then return to your face \"— is what happens when someone with taste gets a say. You’re going to feel every inch of the difference eventually. Might as well start getting used to the idea.\"<<elseif $appearancePreset eq \"company_blonde\">>He takes his time. Blonde hair plastered dark to your skull, water running over a body built to look expensive under lights. His expression is assessing and openly aroused at the same time.\n\n\"The board is going to love this,\" he says. \"Clean. Polished. Exactly the kind of face that makes clients forget they’re being upsold.\"\n\nA glance down at himself, then back at you — deliberate.\n\n\"I had a front-row seat to the before-and-after. Medical scans are very thorough. What you used to have was fine for a man who lived behind a monitor.\" His mouth curves. \"This body doesn’t get to hide behind a monitor. And neither do you. Not this week.\"<<else>>He studies the black hair, the glasses left on the counter, the face that still carries a ghost of the engineer who used to sit across from him. The recognition makes his voice quieter, not kinder.\n\n\"That’s the part that gets me,\" he says. \"They kept enough of you that I can still see the argumentative bastard who thought he was my equal. And then they built *this* around it.\"\n\nHis cock twitches once against the open air, impossible to ignore.\n\n\"I read the baseline measurements. I know what you were working with. Average. Forgettable. The kind of thing nobody writes home about.\" He holds your gaze through the steam. \"You’re going to spend the next week learning what the other end of that comparison feels like. I’m in no rush.\"<<endif>>"
     },
     {
       "type": "divider",
@@ -14,44 +22,44 @@
   ],
   "choices": [
     {
-      "label": "Freeze and look away",
+      "label": "Freeze. Look away. Endure it.",
       "target": "penthouse_shower_after",
       "effects": [
-        "$humiliation += 10",
-        "$submission += 6",
-        "$arousal += 5",
-        "$ryanDominance += 7"
+        "$humiliation += 12",
+        "$submission += 7",
+        "$arousal += 8",
+        "$ryanDominance += 9"
       ]
     },
     {
-      "label": "Try to cover yourself",
+      "label": "Try to cover yourself with your hands",
       "target": "penthouse_shower_after",
       "effects": [
-        "$humiliation += 8",
-        "$submission += 4",
-        "$arousal += 4",
-        "$ryanDominance += 5"
+        "$humiliation += 10",
+        "$submission += 5",
+        "$arousal += 6",
+        "$ryanDominance += 7"
       ]
     },
     {
       "label": "Tell him to get out",
       "target": "penthouse_shower_after",
       "effects": [
-        "$humiliation += 6",
-        "$ryanRelationship -= 3",
-        "$ryanDominance += 4",
-        "$arousal += 3"
+        "$humiliation += 8",
+        "$ryanRelationship -= 4",
+        "$ryanDominance += 6",
+        "$arousal += 5"
       ]
     },
     {
-      "label": "Look at it despite yourself",
+      "label": "Look at him — at *it* — despite yourself",
       "target": "penthouse_shower_after",
       "effects": [
-        "$humiliation += 12",
-        "$arousal += 9",
-        "$submission += 5",
-        "$ryanDominance += 8",
-        "$corruption += 3"
+        "$humiliation += 14",
+        "$arousal += 12",
+        "$submission += 6",
+        "$ryanDominance += 10",
+        "$corruption += 4"
       ]
     }
   ]

@@ -5,7 +5,7 @@
   "blocks": [
     {
       "type": "text",
-      "content": "Sitting up makes the new weight distribution impossible to ignore. Your breasts shift. Your balance has to be renegotiated from scratch.\n\nOne assistant takes blood pressure and a quick neural scan. The other asks you to stand, walk a straight line, turn, and speak a short diagnostic phrase. Your voice comes out higher and softer than the one you have spent years hearing in recordings and meeting rooms. The sound of it makes something in your stomach drop.\n\nDr. Voss watches the readouts without visible emotion.\n\n\"Motor function within expected parameters. Vocal cord remodeling complete. Secondary sexual characteristics stable. Cognitive baseline…\" She glances at the tablet, then at you. \"Within the selected configuration envelope.\"\n\nShe sets the tablet down.\n\n\"There is a mirror. Most subjects prefer to confront the visual result before clothing is issued. You may take a moment. We will be outside.\""
+      "content": "Sitting up is a negotiation.\n\nYour breasts settle against the thin fabric with a soft, undeniable weight. Your balance has to be rebuilt from scratch — the old instinct to plant your feet and rise like a man produces a half-second of pure wrongness before your body corrects itself. One of the assistants steadies your elbow without comment. The touch is clinical. It still lands on skin that feels too sensitive.\n\nBlood pressure. A neural wand passed behind your ear. A request to stand, walk a straight line to the wall, turn, walk back. Every step reports the new width of your hips and the way your thighs brush. When they ask you to speak a diagnostic phrase, your voice comes out higher, smoother, stripped of the register you have used in every meeting and argument of your career.\n\nYou hear yourself say the words. For a moment you do not recognize the speaker.\n\nDr. Voss studies the tablet, then you.\n\n\"Motor function within expected parameters. Vocal remodeling complete. Secondary sexual characteristics stable. Cognitive baseline is inside the selected configuration envelope.\"\n\nShe sets the tablet down with a soft click.\n\n\"There is a mirror. Most subjects prefer to confront the visual result before clothing is issued. You may take a moment. We will step outside.\""
     }
   ],
   "choices": [
@@ -14,14 +14,15 @@
       "target": "day1_mirror",
       "effects": [
         "$humiliation += 6",
-        "$arousal += 4"
+        "$arousal += 5"
       ]
     },
     {
-      "label": "Ask for the clothes first",
+      "label": "Ask for the clothes first — you’re not ready",
       "target": "day1_clothes",
       "effects": [
-        "$humiliation += 3"
+        "$humiliation += 3",
+        "$submission += 2"
       ]
     }
   ]

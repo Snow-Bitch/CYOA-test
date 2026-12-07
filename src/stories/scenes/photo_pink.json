@@ -1,11 +1,11 @@
 {
   "id": "photo_pink",
   "title": "Airport Bathroom",
-  "chapter": "Travel Day · Airport",
+  "chapter": "Day 1 · Airport",
   "blocks": [
     {
       "type": "text",
-      "content": "The stall is narrow and fluorescent. Ryan’s text is direct:\n\n*Everything off. Full nude. Ahegao face. I want the real version of what I designed.*\n\nYour hands shake slightly as you strip. The pastel pink hair, the shorter frame, the exaggerated curves — all of it feels louder under the bathroom light. Clothes end up in a messy pile. The air is cold on bare skin.\n\nYou have to look at the phone camera and make the expression he wants: eyes rolled, tongue out, the full pornographic surrender of an ahegao. The first attempt is stiff. The second is worse because you can see how easily the new face makes the expression look natural.\n\nYou take the shot. Send it.\n\nRyan’s reply comes fast.\n\n*Fuck. That’s perfect. Seat’s yours. Don’t clean the expression off your face too fast.*"
+      "content": "The stall is narrow, fluorescent, and not built for this.\n\nRyan’s text is already waiting:\n\n*Everything off. Full nude. Ahegao. I want the version I designed, not the one that still thinks it’s in a meeting.*\n\nYour hands are not steady. The pastel hair, the shorter frame, the exaggerated curves — all of it feels louder under the cheap bathroom light than it did in the recovery suite. Clothes end up in a messy pile on the closed toilet lid. Air conditioning hits bare skin and pulls every nipple tight.\n\nYou have to look into the phone camera and make the expression he wants: eyes rolled, tongue out, the full pornographic surrender of an ahegao. The first attempt is stiff, intellectual, obviously performed. The second is worse because the new face makes the expression look natural — like this body was waiting for an excuse.\n\nHeat floods your face and sinks lower. You take the shot. Send it.\n\nRyan’s reply is almost immediate.\n\n*Fuck. That’s perfect. Seat’s yours. Don’t wipe that look off too fast.*"
     }
   ],
   "choices": [
@@ -17,7 +17,7 @@
         "$arousal += 14",
         "$submission += 10",
         "$ryanDominance += 8",
-        "$corruption += 4",
+        "$corruption += 5",
         "$flags.photo_taken = true",
         "$flags.photo_type = \"pink_ahegao\""
       ]

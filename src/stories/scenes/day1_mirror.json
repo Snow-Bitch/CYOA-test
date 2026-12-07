@@ -2,10 +2,14 @@
   "id": "day1_mirror",
   "title": "Recovery Suite",
   "chapter": "Day 1 · Morning",
+  "heroImage": {
+    "src": "/stories/images/day1_mirror.jpg",
+    "alt": "Full-length mirror in a pale recovery room, figure reflected but face not yet shown"
+  },
   "blocks": [
     {
       "type": "text",
-      "content": "The mirror does not negotiate.\n\n<<if $appearancePreset eq \"ryan_pink\">>A shorter woman looks back at you. Pastel pink hair, soft features, a body built to read as cute and available at the same time. The proportions are deliberate — narrow waist, fuller chest and hips, a face that would look natural making the exact expression Ryan demanded in a bathroom stall later. Nothing about the reflection belongs to the engineer who argued with Ryan across a desk yesterday.<<elseif $appearancePreset eq \"company_blonde\">>A polished blonde woman looks back at you. Long styled hair, refined features, the kind of face and body that photograph cleanly under booth lights and make people listen while they stare. The recovery clothes do nothing to hide the new chest or the curve of hips that did not exist twenty-four hours ago. She looks expensive. She looks like she works for the company.<<else>>A woman with your black hair and your glasses looks back at you. The face is yours if yours had been run through a careful feminization pass — softer jaw, fuller mouth, eyes that read as female even while the intelligence behind them is still the same. The body is proportionate and naturalistic, but it is still completely, irrevocably female. The continuity makes it worse somehow. There is no costume to blame.<<endif>>\n\nYou raise a hand. The woman in the mirror raises it too. The breasts move when you breathe. Between your legs there is nothing left of what used to be there.\n\nThe mind that is still yours has nowhere to stand."
+      "content": "You cross the room. The privacy screen slides aside with a soft whisper of track.\n\nThe mirror does not ease you in.\n\n<<if $appearancePreset eq \"ryan_pink\">>A shorter woman looks back from the glass. Pastel pink hair soft around a face built to look younger and more approachable than you have ever been. The body underneath is deliberate — narrow waist, full chest, hips that read as an invitation even in recovery clothes. Nothing in the reflection belongs to the man who used to argue technical debt across a desk with Ryan. This is the version he designed. Standing here, you can feel the intent in every proportion.\n\nYour hand rises. Hers rises with it. When your fingers brush the curve of a breast, the sensation is bright and immediate and completely unearned by anything you chose.<<elseif $appearancePreset eq \"company_blonde\">>A polished blonde woman occupies the glass. Long hair, refined features, the kind of face that would look composed in a keynote photo and distracting in a booth aisle. The recovery clothes do nothing to hide the new chest or the clean line of a waist that cinches into hips you did not have yesterday. She looks expensive. She looks like an asset.\n\nYou lean closer. The eyes are the wrong shape and still somehow yours. When you breathe, the whole silhouette moves in ways that make your stomach tight.<<else>>A woman with your black hair and your glasses stares back. The continuity is the cruelest part. The face is recognizably built from the one you have worn for years — same underlying structure, run through a careful feminization pass until the jaw softened, the mouth filled, the eyes read as female even while the mind behind them is still counting the differences. The body is proportionate, naturalistic, and entirely, irrevocably not male.\n\nThere is no costume to blame. No exaggerated fantasy to dismiss. Just you, rewritten.<<endif>>\n\nHeat crawls up your throat. Between your legs, the new anatomy gives a low, involuntary pulse of awareness that has nothing to do with wanting and everything to do with nerves that have never fired in this pattern before.\n\nThe mind that still answers to your old name has nowhere solid to stand."
     },
     {
       "type": "divider",
@@ -17,24 +21,25 @@
       "label": "Force yourself to study every detail",
       "target": "day1_clothes",
       "effects": [
-        "$humiliation += 8",
-        "$arousal += 6",
-        "$submission += 3"
+        "$humiliation += 9",
+        "$arousal += 7",
+        "$submission += 4"
       ]
     },
     {
-      "label": "Look long enough to accept it is real, then turn away",
+      "label": "Look until it stops feeling like a trick, then turn away",
       "target": "day1_clothes",
       "effects": [
-        "$humiliation += 5",
-        "$arousal += 3"
+        "$humiliation += 6",
+        "$arousal += 4"
       ]
     },
     {
-      "label": "Turn away as soon as you can",
+      "label": "Turn away as soon as you can bear to",
       "target": "day1_clothes",
       "effects": [
-        "$humiliation += 4"
+        "$humiliation += 4",
+        "$arousal += 2"
       ]
     }
   ]

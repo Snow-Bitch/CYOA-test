@@ -1,11 +1,11 @@
 {
   "id": "penthouse_shower_after",
   "title": "Penthouse Bathroom",
-  "chapter": "Travel Day · Hotel",
+  "chapter": "Day 1 · Hotel",
   "blocks": [
     {
       "type": "text",
-      "content": "Ryan stays long enough to make the point, then steps back and leaves the door open behind him. The steam follows him out a little way.\n\n\"Food in twenty,\" he calls from the other room. \"Try to look like you belong in the suite when you open the door.\"\n\n<<if $flags.ryans_bitch_writing>>You finish scrubbing the marker off under water that has started to run lukewarm. The skin stays pink where the letters were.<<else>>You finish the shower alone, every sound from the suite audible through the open door.<<endif>>\n\nWhen you come out wrapped in one of the hotel bathrobes, Ryan is on the couch with his laptop open, looking like he has never been interrupted in his life."
+      "content": "Ryan stays long enough for the point to finish landing. Then he steps back, leaves the door open, and takes the cold air with him.\n\n\"Food in twenty,\" he calls from the other room, voice easy again. \"Try to look like you belong in the suite when you open the door.\"\n\n<<if $flags.ryans_bitch_writing>>You finish scrubbing under water that has started to cool. The letters fade slowly. The skin underneath stays pink and tender, a faint ghost of ownership that soap cannot argue with.<<else>>You finish the shower alone with the door open and every sound from the suite perfectly audible — his laptop, his footsteps, the ordinary noise of a man who has already decided the shape of the evening.<<endif>>\n\nWhen you come out wrapped in one of the hotel robes, Ryan is on the couch with his screen open, looking like he has never been interrupted in his life. The fact of what just happened sits between you without needing a callback.\n\nYour pulse has not fully settled."
     }
   ],
   "choices": [
