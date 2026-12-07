@@ -143,7 +143,7 @@ Every scene JSON file follows this structure:
 | `heroImage` | No | Full-width banner image rendered beneath the passage title. |
 | `onFirstVisit` | No | Variable operations executed **only** the first time the player enters this scene. |
 | `onEnter` | No | Variable operations executed **every** time the player enters this scene. |
-| `blocks` | Yes | Ordered array of `text`, `image`, `note`, and `divider` blocks. |
+| `blocks` | Yes | Ordered array of `text`, `image`, `note`, `divider`, and `input` blocks. |
 | `choices` | Yes | Array of player choice buttons (leave `[]` if `isEnding: true`). |
 | `isEnding` | No | Set to `true` to show the Story Conclusion panel with **Play Again** and **Step Back**. |
 | `endingTitle` | No | Custom heading for the Story Conclusion panel. |
@@ -259,7 +259,47 @@ Every block (`text`, `image`, `note`, `divider`) and every `choice` accepts an o
 
 ---
 
-## 6. Testing Your Scenes in the App
+## 6. Free Text Input Saved Into Variables
+
+Add an `"input"` block anywhere inside a scene's `"blocks"` array to let players type text (a character name, cipher password, journal note, or custom response) directly into a story variable:
+
+```json
+{
+  "type": "input",
+  "var": "investigatorName",
+  "label": "Sign your name in the Night Registry",
+  "placeholder": "e.g., Alistair Finch",
+  "defaultValue": "",
+  "helpText": "Your name will appear in the final chronicle.",
+  "multiline": false,
+  "maxLength": 48,
+  "required": true,
+  "submitLabel": "Sign Ledger"
+}
+```
+
+### Input Block Fields Reference
+| Field | Required | Description |
+| :--- | :---: | :--- |
+| `type` | Yes | Must be `"input"`. |
+| `var` | Yes | Variable name where the player's text is saved (leading `$` is optional). |
+| `label` | Yes | Prompt displayed above the field. Supports `{{var}}` interpolation. |
+| `placeholder` | No | Hint text inside the empty input. |
+| `defaultValue` | No | Initial text assigned only if `var` is currently `undefined`. |
+| `helpText` | No | Quiet helper caption displayed beneath the input. |
+| `multiline` | No | Set to `true` for a multi-line textarea (ideal for letters or journal entries). |
+| `maxLength` | No | Maximum character limit; displays a live character counter. |
+| `required` | No | When `true`, submitting empty text shows an inline validation notice. |
+| `submitLabel` | No | Renders a submit button with this label (otherwise saves live as the player types). |
+| `effects` | No | Additional variable operations executed when the submit button is clicked. |
+| `target` | No | Optional scene ID to navigate to automatically upon submitting. |
+| `condition` | No | Condition controlling whether this input block is shown. |
+
+> **Tip:** Text typed into an `"input"` block is saved live to `var` on every keystroke, so players can either click the submit button or proceed directly via any choice below. You can also gate a choice on a non-empty input using `"condition": "$investigatorName"`.
+
+---
+
+## 7. Testing Your Scenes in the App
 
 1. Run `npm run dev` to launch the app on port `3000`.
 2. Open **Variables & Scenes** in the left sidebar to inspect all live variables, create/modify test variables on the fly, check for broken choice links, and jump directly to any scene in `src/stories/scenes/`.
