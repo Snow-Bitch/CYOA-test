@@ -1,0 +1,266 @@
+# Story Authoring Guide (`Story_README.md`)
+
+Welcome to the **Lantern Press CYOA Engine**—a SugarCube-inspired Choose Your Own Adventure framework with Light, Sepia, and Dark reading modes, inline and banner imagery, history rollback, save slots, and scene-driven variables.
+
+---
+
+## 1. Where to Save Your Files
+
+The engine automatically discovers every scene and image placed in the designated folders—no manual routing edits are required.
+
+```text
+├── public/
+│   └── stories/
+│       └── images/               <-- Save scene image files (.jpg, .png, .webp, .svg) here
+├── src/
+│   └── stories/
+│       ├── story.config.json     <-- Story title, starting scene ID, initial variables, sidebar stats
+│       ├── mediaRegistry.ts      <-- Optional short-name aliases for bundled src/assets/images
+│       └── scenes/
+│           ├── courtyard.json    <-- Save each scene as its own .json file here
+│           ├── foyer.json
+│           └── ...
+```
+
+### Saving Scenes
+- Save every scene as a `.json` file inside **`src/stories/scenes/`** (for example: `src/stories/scenes/library_wing.json`).
+- Every file in `src/stories/scenes/*.json` is loaded automatically via Vite glob imports.
+- Make sure each scene's `"id"` field is **unique** (using lowercase snake_case like `"library_wing"` is recommended, and matching the filename keeps things organized).
+
+### Saving Images
+- **Easiest method:** Drop your image files into **`public/stories/images/`** (e.g., `public/stories/images/lantern_hall.jpg`), then reference them in any scene using the web path:
+  ```json
+  "/stories/images/lantern_hall.jpg"
+  ```
+- **Bundled asset method:** If you store images in `src/assets/images/`, import them in `src/stories/mediaRegistry.ts` and register a short key (e.g., `"courtyard"`).
+
+---
+
+## 2. Story Configuration (`src/stories/story.config.json`)
+
+This file controls the title shown in the sidebar, which scene loads first, the starting variable values, and which variables appear in the sidebar's **Journal & State** panel.
+
+```json
+{
+  "title": "The Clocktower Archive",
+  "subtitle": "An interactive mystery in three chimes",
+  "author": "Lantern Press",
+  "startSceneId": "courtyard",
+  "initialVariables": {
+    "composure": 4,
+    "notes": 0,
+    "lanternLit": false,
+    "clues": []
+  },
+  "trackedStats": [
+    { "key": "composure", "label": "Composure", "format": "meter", "max": 6 },
+    { "key": "notes", "label": "Field Notes", "format": "number" },
+    { "key": "lanternLit", "label": "Brass Lantern", "format": "boolean" },
+    { "key": "clues", "label": "Collected Clues", "format": "list" }
+  ]
+}
+```
+
+### Supported `trackedStats` Formats
+- `"number"` — Displays a numeric value (e.g. `3`).
+- `"text"` — Displays a string value.
+- `"boolean"` — Displays `Yes` or `No`.
+- `"list"` — Displays an array of strings as a clean bulleted list.
+- `"meter"` — Displays a progress bar paired with `value / max`.
+
+> **Note:** You do **not** have to pre-declare every variable in `initialVariables`. Scenes can create brand-new variables on the fly at any time.
+
+---
+
+## 3. Scene File Structure (`src/stories/scenes/<id>.json`)
+
+Every scene JSON file follows this structure:
+
+```json
+{
+  "id": "library_wing",
+  "title": "The East Reading Room",
+  "chapter": "Act I · Upper Gallery",
+  "heroImage": {
+    "src": "/stories/images/reading_room.jpg",
+    "alt": "Tall oak bookshelves bathed in afternoon light.",
+    "caption": "The East Reading Room, undisturbed since Tuesday.",
+    "aspect": "16:9"
+  },
+  "onFirstVisit": [
+    "$discoveredLibrary = true",
+    "$notes += 1"
+  ],
+  "onEnter": [],
+  "blocks": [
+    {
+      "type": "text",
+      "content": "Dust motes drift over a green-baize reading table.\n\n<<if $lanternLit>>Your lantern warms the brass nameplate.<<else>>The inscriptions are faint in the gloom.<</if>>"
+    },
+    {
+      "type": "image",
+      "src": "/stories/images/ledger.jpg",
+      "alt": "An open leather-bound ledger.",
+      "caption": "Figure III — The night watchman's ledger.",
+      "layout": "float-right",
+      "aspect": "4:3"
+    },
+    {
+      "type": "note",
+      "title": "Margin Annotation",
+      "content": "Entries stop abruptly at **11:55 PM**."
+    },
+    {
+      "type": "divider",
+      "label": "Decisions"
+    }
+  ],
+  "choices": [
+    {
+      "label": "Take the brass bookmark",
+      "condition": "!$hasBookmark",
+      "whenFailed": "hide",
+      "effects": [
+        "$hasBookmark = true",
+        "$clues.push(\"Brass Bookmark\")"
+      ],
+      "target": "library_wing"
+    },
+    {
+      "label": "Return to the foyer",
+      "target": "foyer"
+    }
+  ]
+}
+```
+
+### Scene Fields Reference
+| Field | Required | Description |
+| :--- | :---: | :--- |
+| `id` | Yes | Unique identifier used by `startSceneId` and choice `target` links. |
+| `title` | Yes | Passage heading rendered in the display serif font. Supports `{{var}}`. |
+| `chapter` | No | Subtle kicker label above the title (e.g., `"Act I · Entrance"`). |
+| `heroImage` | No | Full-width banner image rendered beneath the passage title. |
+| `onFirstVisit` | No | Variable operations executed **only** the first time the player enters this scene. |
+| `onEnter` | No | Variable operations executed **every** time the player enters this scene. |
+| `blocks` | Yes | Ordered array of `text`, `image`, `note`, and `divider` blocks. |
+| `choices` | Yes | Array of player choice buttons (leave `[]` if `isEnding: true`). |
+| `isEnding` | No | Set to `true` to show the Story Conclusion panel with **Play Again** and **Step Back**. |
+| `endingTitle` | No | Custom heading for the Story Conclusion panel. |
+
+---
+
+## 4. Inserting Images in Scenes
+
+There are **three** ways to insert images into a scene:
+
+### A. Hero Banner (`heroImage`)
+Appears directly below the scene title:
+```json
+"heroImage": {
+  "src": "/stories/images/courtyard.jpg",
+  "alt": "Description for screen readers and fallback",
+  "caption": "Optional caption below the image",
+  "aspect": "16:9"
+}
+```
+Supported `aspect` values: `"16:9"`, `"4:3"`, `"1:1"`, or `"auto"`.
+
+### B. Dedicated Image Block (`{ "type": "image", ... }`)
+Insert anywhere inside `blocks`:
+```json
+{
+  "type": "image",
+  "src": "/stories/images/orrery.jpg",
+  "alt": "An antique brass orrery on an oak workbench.",
+  "caption": "Optional caption",
+  "layout": "center",
+  "aspect": "4:3"
+}
+```
+Supported `layout` values:
+- `"full"` — Spans the full width of the reading column.
+- `"center"` — Centered medium showcase (`max-w-xl`).
+- `"float-left"` — Floats left of subsequent text blocks on desktop, stacks on mobile.
+- `"float-right"` — Floats right of subsequent text blocks on desktop, stacks on mobile.
+
+### C. Inline Markdown Image (inside a `"text"` block)
+Place on its own paragraph inside any `text` block:
+```text
+![A brass key resting on velvet](/stories/images/key.jpg "The Vault Key")
+```
+
+> Readers can click the expand icon on any image to open a full-screen lightbox view.
+
+---
+
+## 5. Creating and Altering Variables
+
+The engine tracks variables per timeline step—so clicking **Back** in the sidebar cleanly restores the exact variable state from before that choice.
+
+### A. Shorthand SugarCube-Style Statements (Recommended)
+Use inside `onEnter`, `onFirstVisit`, `effects`, or inline `<<set ...>>` tags:
+
+| Action | Example |
+| :--- | :--- |
+| Create or overwrite text/boolean/number | `"$playerName = \"Clara\""`, `"$hasKey = true"`, `"$gold = 25"` |
+| Add / subtract / multiply numbers | `"$gold += 10"`, `"$composure -= 1"`, `"$score *= 2"` |
+| Toggle a boolean | `"$lanternLit = !$lanternLit"` |
+| Add an item to a list (avoids duplicates) | `"$clues.push(\"Meridian Motto\")"` |
+| Remove an item from a list | `"$clues.remove(\"Rusty Key\")"` |
+| Delete a variable | `"unset $tempFlag"` |
+| Conditional statement inside `onEnter`/`effects` | `"<<if !$lanternLit>>$composure -= 2<</if>>"` |
+
+### B. Structured JSON Operations
+If you prefer pure JSON objects instead of expression strings:
+```json
+"effects": [
+  { "var": "gold", "op": "add", "value": 15 },
+  { "var": "hasKey", "op": "set", "value": true },
+  { "var": "clues", "op": "push", "value": "Cipher Note" },
+  { "var": "lanternLit", "op": "toggle" },
+  { "var": "tempWarning", "op": "unset", "condition": "$composure >= 3" }
+]
+```
+Supported `op` values: `"set"`, `"add"`, `"sub"`, `"mul"`, `"toggle"`, `"push"`, `"remove"`, `"unset"`.
+
+### C. Inline Directives & Interpolation Inside Prose
+Inside `"text"` and `"note"` blocks, you can display variables and branch prose dynamically:
+
+- **Print a variable:** `{{gold}}`, `{{clues.length}}`, or `{{clues.join(", ")}}`
+- **Mutate inline on scene entry:** `<<set $seenNote = true>>`
+- **Conditional prose:**
+  ```text
+  <<if $gold >= 20>>
+  You slide a heavy gold coin across the counter.
+  <<elseif $gold > 0>>
+  You count out the last of your copper change.
+  <<else>>
+  Your pockets are completely empty.
+  <</if>>
+  ```
+- **Visit count check:** `$visits.courtyard > 1` (automatically tracked for every scene ID).
+
+### D. Conditional Blocks and Choices
+Every block (`text`, `image`, `note`, `divider`) and every `choice` accepts an optional `"condition"`:
+
+```json
+{
+  "label": "Unlock the iron vault",
+  "condition": "$hasVaultKey && $composure >= 2",
+  "whenFailed": "disable",
+  "lockedReason": "Requires the Vault Key and at least 2 Composure.",
+  "target": "vault_interior"
+}
+```
+- `"whenFailed": "hide"` (default) — Hides the choice unless the condition is true.
+- `"whenFailed": "disable"` — Shows the choice in a locked state with your `lockedReason` hint.
+- Condition operators supported: `==`, `!=`, `>`, `>=`, `<`, `<=`, `&&`, `||`, `!` / `not`, `includes`, `excludes`, parentheses `(...)`, and `visits('scene_id')`.
+
+---
+
+## 6. Testing Your Scenes in the App
+
+1. Run `npm run dev` to launch the app on port `3000`.
+2. Open **Variables & Scenes** in the left sidebar to inspect all live variables, create/modify test variables on the fly, check for broken choice links, and jump directly to any scene in `src/stories/scenes/`.
+3. Switch between **Light**, **Sepia**, and **Dark** modes in the sidebar to verify how your scene prose and illustrations look in every theme.

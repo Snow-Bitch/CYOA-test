@@ -1,0 +1,21 @@
+{
+  "id": "courtyard_plaque",
+  "title": "The Meridian Inscription",
+  "chapter": "Prologue · Courtyard Detail",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "You wipe a sheen of rainwater from the tarnished bronze plaque beside the jamb. Engraved beneath a celestial compass is a Latin motto worn smooth by centuries of sleeves:\n\n> *Quod movet silentium, regit tempus.*\n\nBeneath the letters, someone has scratched three small Roman numerals into the patina with a steel nib: **III · VII · IX**. You jot the sequence down in your field notebook (Field Notes: **{{notes}}**)."
+    }
+  ],
+  "choices": [
+    {
+      "label": "Step through the oak doors into the archive",
+      "target": "foyer"
+    },
+    {
+      "label": "Return to the courtyard archway",
+      "target": "courtyard"
+    }
+  ]
+}
