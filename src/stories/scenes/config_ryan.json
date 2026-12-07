@@ -1,0 +1,21 @@
+{
+  "id": "config_ryan",
+  "title": "Conference Room B",
+  "chapter": "Day 0 · Configuration",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "You select the pink-haired figure.\n\nRyan sits up a little straighter. The smile that spreads across his face is slow, open, and thoroughly proprietary.\n\n\"Good choice,\" he says, voice low enough that it almost feels private. \"I put a lot of thought into that one.\"\n\nDr. Voss remains professionally neutral, though she makes a small note on her tablet.\n\n\"Partner-Directed configuration. Noted. Cognitive modulation package is included as specified. Height reduction of approximately eight centimeters, secondary sexual characteristic enhancement, and the requested shifts in affective and attraction baselines.\"\n\nShe turns the consent tablet toward you.\n\n\"Signature authorizing the procedure.\"\n\nRyan watches your hand as you reach for the stylus."
+    }
+  ],
+  "choices": [
+    {
+      "label": "Sign it",
+      "target": "procedure_night",
+      "effects": [
+        "$humiliation += 6",
+        "$arousal += 5"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "config_company",
+  "title": "Conference Room B",
+  "chapter": "Day 0 · Configuration",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "You indicate the blonde figure.\n\nDr. Voss nods once, clinical and satisfied.\n\n\"Company Standard. Reliable choice. High visual impact under convention lighting, strong brand alignment.\"\n\nRyan’s expression is harder to read. Not disappointed exactly — more like a man who has been given a perfectly acceptable consolation prize when he was hoping for something more personal.\n\n\"She’ll look expensive,\" he says. \"The board will like that.\"\n\nDr. Voss brings up a final consent tablet.\n\n\"I need your signature authorizing the procedure and acknowledging the temporary nature of the changes. Standard liability language.\""
+    }
+  ],
+  "choices": [
+    {
+      "label": "Sign the authorization",
+      "target": "procedure_night"
+    }
+  ]
+}

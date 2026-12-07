@@ -1,0 +1,17 @@
+{
+  "id": "lobby_guard",
+  "title": "Aether Dynamics — Main Lobby",
+  "chapter": "Day 0 · Morning",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "The security guard looks up from his tablet with the mild interest of a man who has already decided this is not his problem. You hold up the badge.\n\n\"It was working Friday.\"\n\nHe takes it, scans it against his handheld, and hands it back with a small shake of his head.\n\n\"System says temporary suspension. Reception can sort you a day pass. Happens sometimes with the contractors.\"\n\nYou are not a contractor."
+    }
+  ],
+  "choices": [
+    {
+      "label": "Head to reception",
+      "target": "reception"
+    }
+  ]
+}

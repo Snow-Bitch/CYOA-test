@@ -1,0 +1,20 @@
+{
+  "id": "day1_morning_stub",
+  "title": "Day 1 — Morning",
+  "chapter": "Day 1",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "Consciousness returns slowly.\n\nThe suite is quiet. The gown has been replaced with soft recovery clothing that sits differently on your body than anything you’ve worn before. Every small movement reports new information — weight, shape, sensitivity, balance.\n\nSomewhere nearby, a mirror is waiting.\n\n(Day 1 content continues here. This is the current end of the written material.)"
+    }
+  ],
+  "choices": [
+    {
+      "label": "[End of current content]",
+      "target": "day1_morning_stub",
+      "condition": "false",
+      "whenFailed": "disable",
+      "lockedReason": "More scenes coming soon."
+    }
+  ]
+}

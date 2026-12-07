@@ -1,41 +1,56 @@
 {
-  "title": "The Clocktower Archive",
-  "subtitle": "An interactive mystery in three chimes",
+  "title": "Aether Protocol",
+  "subtitle": "Booth Babe",
   "author": "Lantern Press",
-  "startSceneId": "courtyard",
+  "startSceneId": "lobby",
   "initialVariables": {
-    "investigatorName": "",
-    "composure": 4,
-    "notes": 0,
-    "lanternLit": false,
-    "clues": []
+    "name": "",
+    "newName": "",
+    "pronouns": "he/him",
+    "transformation": 0,
+    "breasts": 0,
+    "hips": 0,
+    "face": 0,
+    "voice": 0,
+    "genitals": 0,
+    "heightChange": 0,
+    "hairLength": 0,
+    "hairColor": "",
+    "hairStyle": "",
+    "wearsGlasses": true,
+    "iq": 128,
+    "intelligenceModifier": 0,
+    "submission": 0,
+    "subservience": 0,
+    "humiliation": 0,
+    "arousal": 0,
+    "corruption": 0,
+    "libido": 0,
+    "charisma": 50,
+    "cuteness": 0,
+    "attractionToMen": 0,
+    "ryanRelationship": 0,
+    "ryanDominance": 10,
+    "companyStanding": 60,
+    "money": 0,
+    "publicExposure": 0,
+    "appearancePreset": "",
+    "wardrobeStyle": "",
+    "currentOutfit": "",
+    "makeup": false,
+    "perfume": false,
+    "flags": {},
+    "inventory": [],
+    "compulsions": [],
+    "archetype": ""
   },
   "trackedStats": [
-    {
-      "key": "investigatorName",
-      "label": "Investigator",
-      "format": "text"
-    },
-    {
-      "key": "composure",
-      "label": "Composure",
-      "format": "meter",
-      "max": 6
-    },
-    {
-      "key": "notes",
-      "label": "Field Notes",
-      "format": "number"
-    },
-    {
-      "key": "lanternLit",
-      "label": "Brass Lantern",
-      "format": "boolean"
-    },
-    {
-      "key": "clues",
-      "label": "Collected Clues",
-      "format": "list"
-    }
+    { "key": "transformation", "label": "Transformation", "format": "meter", "max": 100 },
+    { "key": "submission", "label": "Submission", "format": "meter", "max": 100 },
+    { "key": "humiliation", "label": "Humiliation", "format": "meter", "max": 100 },
+    { "key": "arousal", "label": "Arousal", "format": "meter", "max": 100 },
+    { "key": "ryanDominance", "label": "Ryan Dominance", "format": "meter", "max": 100 },
+    { "key": "companyStanding", "label": "Company Standing", "format": "meter", "max": 100 },
+    { "key": "iq", "label": "Effective IQ", "format": "number" }
   ]
 }

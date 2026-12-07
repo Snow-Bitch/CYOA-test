@@ -1,0 +1,20 @@
+{
+  "id": "archetype_misogyny",
+  "title": "Reception Desk",
+  "chapter": "Day 0 · Morning",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "You glance at her nameplate and give a short, dry huff.\n\n\"Yeah. Between the convention and whatever diversity hire just got the last open desk, it’s been a circus.\"\n\nThe temperature at the desk drops several degrees. Mira’s smile freezes into something purely professional. She finishes the pass without another word and sets it on the counter with precise, deliberate care.\n\n\"Have a productive day.\"\n\nThe politeness is colder than any actual insult would have been."
+    }
+  ],
+  "choices": [
+    {
+      "label": "Take the pass and leave",
+      "target": "elevator",
+      "effects": [
+        "$humiliation += 2"
+      ]
+    }
+  ]
+}

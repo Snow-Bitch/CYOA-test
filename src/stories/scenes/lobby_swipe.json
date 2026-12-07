@@ -1,0 +1,24 @@
+{
+  "id": "lobby_swipe",
+  "title": "Aether Dynamics — Main Lobby",
+  "chapter": "Day 0 · Morning",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "You swipe again. And again. The red light blinks with the same bored finality each time. A couple of early arrivals glance over. One of the junior data scientists pretends not to notice as she glides through the adjacent turnstile without issue.\n\nThe third failed attempt makes a soft, humiliating *beep* that seems louder than it should be in the quiet lobby.\n\nYour face feels warm."
+    }
+  ],
+  "choices": [
+    {
+      "label": "Swallow it and go to reception",
+      "target": "reception",
+      "effects": [
+        "$humiliation += 2"
+      ]
+    },
+    {
+      "label": "Call the guard over, trying to sound casual",
+      "target": "lobby_guard"
+    }
+  ]
+}

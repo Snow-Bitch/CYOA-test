@@ -1,0 +1,17 @@
+{
+  "id": "config_genetics",
+  "title": "Conference Room B",
+  "chapter": "Day 0 · Configuration",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "You choose the third figure — the one that still looks recognizably like a version of you.\n\nDr. Voss’s expression doesn’t change, but something in her posture suggests mild professional disappointment.\n\n\"Genetic Baseline. Minimal external optimization. The transformation will still be comprehensive, but the aesthetic outcome will track your existing markers rather than market-tested ideals.\"\n\nRyan leans back, arms crossed.\n\n\"Playing it safe. Or stubborn. Either way, you’ll still be the one in the dress at the booth.\"\n\nThe consent tablet is offered. The language is the same regardless of configuration."
+    }
+  ],
+  "choices": [
+    {
+      "label": "Sign the authorization",
+      "target": "procedure_night"
+    }
+  ]
+}

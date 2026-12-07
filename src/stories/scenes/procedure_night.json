@@ -1,0 +1,79 @@
+{
+  "id": "procedure_night",
+  "title": "Restricted Medical Suite",
+  "chapter": "Day 0 · Evening",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "The suite is colder than the rest of the building. Soft blue under-lighting. A reclined medical chair that looks more expensive than most cars. Mirrored panels along two walls so the subject can observe the process if they choose.\n\nYou change into the open-backed gown in a small anteroom. The fabric is thin. Your skin is already prickling from the temperature and from something harder to name.\n\nWhen you come out, Dr. Voss is waiting with a tray of sensors and a neural interface headset. Ryan is already seated behind the observation glass, headphones on, expression intent."
+    },
+    {
+      "type": "text",
+      "content": "\"Lie back. The first phase is soft-tissue and surface remodeling. You will remain conscious. Discomfort is expected. Panic is optional but unhelpful.\"\n\nThe IV goes in cleanly. The headset settles over your temples with a soft magnetic click. Somewhere a low harmonic begins — felt more than heard.\n\nThe first changes are subtle. A spreading warmth under the skin of your chest. A slow, insistent pressure along your jawline and cheekbones. Your hips feel heavier against the chair, as if the bones themselves are considering a different arrangement."
+    },
+    {
+      "type": "text",
+      "content": "Minutes stretch. The warmth in your chest concentrates, becomes an ache, then something sharper. You can feel tissue mobilizing, redistributing. Your nipples tighten against the thin gown without permission. Sensitivity climbs in a way that has nothing to do with temperature.\n\nIn the mirrors, your face is already different. Softer around the mouth. Eyes a fraction larger. The changes are still modest, but they are unmistakable.\n\nYour voice, when you test it, comes out half a step higher and slightly breathier."
+    },
+    {
+      "type": "divider",
+      "label": "How do you ride the first wave?"
+    }
+  ],
+  "choices": [
+    {
+      "label": "Endure in silence, eyes closed",
+      "target": "procedure_endure",
+      "effects": [
+        "$submission += 6",
+        "$humiliation += 4",
+        "$transformation += 12",
+        "$breasts += 8",
+        "$hips += 7",
+        "$face += 9",
+        "$voice += 6"
+      ]
+    },
+    {
+      "label": "Watch every change in the mirrors",
+      "target": "procedure_watch",
+      "effects": [
+        "$humiliation += 10",
+        "$arousal += 8",
+        "$transformation += 12",
+        "$breasts += 8",
+        "$hips += 7",
+        "$face += 9",
+        "$voice += 6"
+      ]
+    },
+    {
+      "label": "Stay technically engaged — ask Dr. Voss questions",
+      "target": "procedure_technical",
+      "effects": [
+        "$companyStanding += 3",
+        "$humiliation += 3",
+        "$transformation += 12",
+        "$breasts += 8",
+        "$hips += 7",
+        "$face += 9",
+        "$voice += 6"
+      ]
+    },
+    {
+      "label": "Fixate on Ryan watching you through the glass",
+      "target": "procedure_ryan",
+      "effects": [
+        "$ryanDominance += 8",
+        "$humiliation += 12",
+        "$arousal += 10",
+        "$submission += 7",
+        "$transformation += 12",
+        "$breasts += 8",
+        "$hips += 7",
+        "$face += 9",
+        "$voice += 6"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "procedure_technical",
+  "title": "Restricted Medical Suite",
+  "chapter": "Day 0 · Evening",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "You grit your teeth and focus on the process instead of the sensations.\n\n\"What’s the delivery vector for the soft-tissue phase? Localized viral construct or direct protein cascade?\"\n\nDr. Voss answers without missing a beat, as if discussing a particularly interesting build pipeline. The clinical back-and-forth becomes a thin but useful shield. You ask about timelines, about reversibility markers, about how the neural interface prevents identity fragmentation.\n\nShe seems mildly impressed that you can still form coherent technical questions while your body rewrites itself underneath the gown.\n\nEventually the questions stop mattering. The deeper work requires sedation. The last clear thought you have is that you at least understood what was happening to you."
+    }
+  ],
+  "choices": [
+    {
+      "label": "Sleep",
+      "target": "day1_morning_stub"
+    }
+  ]
+}

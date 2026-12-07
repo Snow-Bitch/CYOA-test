@@ -1,0 +1,17 @@
+{
+  "id": "email_reaction_professional",
+  "title": "Your Desk",
+  "chapter": "Day 0 · Morning",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "You close the email, square your shoulders, and stand.\n\n\"Conference Room B. Ten hundred. Understood.\"\n\nRyan looks almost disappointed that you didn’t give him more of a reaction. Then the disappointment turns into something sharper.\n\n\"Good. Would’ve hated for this to get messy before it even started.\"\n\nHe turns back to his screens, but you can feel him tracking you as you walk toward the hallway."
+    }
+  ],
+  "choices": [
+    {
+      "label": "Go to Conference Room B",
+      "target": "conference_room_b"
+    }
+  ]
+}

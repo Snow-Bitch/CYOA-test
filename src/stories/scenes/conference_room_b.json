@@ -1,0 +1,89 @@
+{
+  "id": "conference_room_b",
+  "title": "Conference Room B",
+  "chapter": "Day 0 · 10:00",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "Conference Room B has been converted into something halfway between a briefing room and a clinical consultation space. The long table is gone. In its place sits a single chair facing a wide holographic display. Dr. Voss stands beside it in a white coat over dark professional clothes, tablet in hand. She looks exactly as calm as the situation is not.\n\nRyan takes a seat against the wall without being invited. Observer privileges, apparently, come with comfortable seating.\n\nDr. Voss gestures to the chair.\n\n\"Please. We have three configuration packages prepared. Each produces a fully functional presentation-ready phenotype while preserving core technical knowledge. Differences are primarily aesthetic, secondary sexual characteristics, and optional cognitive modulation.\"\n\nThe display blooms to life. Three life-sized holographic figures rotate slowly."
+    },
+    {
+      "type": "divider",
+      "label": "Configuration Options"
+    },
+    {
+      "type": "note",
+      "title": "Option A — Company Standard",
+      "content": "Classic polished blonde. Long styled hair, refined features, the kind of ‘stunning secretary’ look that photographs perfectly under booth lighting. Wardrobe profile: tight-fitting formal business wear.\n\nEffects: Strong company standing boost, solid stipend increase, mild increase in baseline submission. Includes a light corporate loyalty compulsion — you will feel a persistent drive to act in the company’s best interest.\n\nFlags: look_company, compulsion_company"
+    },
+    {
+      "type": "note",
+      "title": "Option B — Partner-Directed (Ryan’s Design)",
+      "content": "Pastel pink hair, short and deliberately cute. Petite proportions, soft features with an undercurrent of deliberate sex appeal. Wardrobe profile: cute-to-slutty clothing that still technically clears dress code.\n\nEffects: Highest stipend. Significant increase in Ryan’s dominance over you. IQ reduction of approximately 12 points. Increased attraction to men. Elevated cuteness, libido, submission, and humiliation sensitivity. Explicitly framed as Ryan’s preferred version of you.\n\nFlags: look_ryan, iq_dampened"
+    },
+    {
+      "type": "note",
+      "title": "Option C — Genetic Baseline",
+      "content": "Follows your existing genetic markers. Black hair roughly shoulder-length, glasses retained, naturalistic proportions and features. Wardrobe profile: basic, practical clothing.\n\nEffects: Lowest stipend. Mild reduction in company standing. No external aesthetic optimization and no additional compulsions. The least ‘improved’ option.\n\nFlags: look_genetics"
+    },
+    {
+      "type": "text",
+      "content": "Dr. Voss waits with clinical patience. Ryan is less patient. He’s watching your face the way people watch a coin spin in the air."
+    }
+  ],
+  "choices": [
+    {
+      "label": "Select Company Standard (Option A)",
+      "target": "config_company",
+      "effects": [
+        "$appearancePreset = \"company_blonde\"",
+        "$wardrobeStyle = \"tight_business\"",
+        "$hairColor = \"blonde\"",
+        "$hairStyle = \"styled-long\"",
+        "$companyStanding += 15",
+        "$money += 40",
+        "$submission += 8",
+        "$flags.look_company = true",
+        "$flags.compulsion_company = true",
+        "$compulsions.push(\"Company loyalty\")"
+      ]
+    },
+    {
+      "label": "Select Partner-Directed — Ryan’s Design (Option B)",
+      "target": "config_ryan",
+      "effects": [
+        "$appearancePreset = \"ryan_pink\"",
+        "$wardrobeStyle = \"slutty_dress_code\"",
+        "$hairColor = \"pastel pink\"",
+        "$hairStyle = \"short-cute\"",
+        "$heightChange = -8",
+        "$money += 65",
+        "$ryanDominance += 22",
+        "$intelligenceModifier = -12",
+        "$iq += -12",
+        "$attractionToMen += 25",
+        "$cuteness += 18",
+        "$libido += 15",
+        "$submission += 12",
+        "$humiliation += 10",
+        "$flags.look_ryan = true",
+        "$flags.iq_dampened = true"
+      ]
+    },
+    {
+      "label": "Select Genetic Baseline (Option C)",
+      "target": "config_genetics",
+      "effects": [
+        "$appearancePreset = \"genetics\"",
+        "$wardrobeStyle = \"basic_practical\"",
+        "$hairColor = \"black\"",
+        "$hairStyle = \"shoulder-length\"",
+        "$wearsGlasses = true",
+        "$money += 15",
+        "$companyStanding -= 8",
+        "$corruption -= 3",
+        "$flags.look_genetics = true"
+      ]
+    }
+  ]
+}

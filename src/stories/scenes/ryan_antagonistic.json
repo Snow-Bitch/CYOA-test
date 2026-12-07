@@ -1,0 +1,17 @@
+{
+  "id": "ryan_antagonistic",
+  "title": "Engineering Floor",
+  "chapter": "Day 0 · Morning",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "\"Don’t start.\" Your voice comes out sharper than you meant. \"I’m not in the mood for the commentary track.\"\n\nRyan’s eyebrows rise. For a moment he almost looks surprised. Then the expression settles into something cooler, more assessing.\n\n\"Noted.\" He turns back to his monitors with deliberate casualness. \"Wouldn’t want to waste the premium entertainment.\"\n\nThe temperature between your desks drops. He doesn’t look at you again, but you can feel the new distance like a physical thing."
+    }
+  ],
+  "choices": [
+    {
+      "label": "Sit down and check your email",
+      "target": "the_email"
+    }
+  ]
+}
