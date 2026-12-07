@@ -8,46 +8,16 @@
       "content": "The woman behind the reception desk is new. Young, polished, the kind of corporate pretty that looks like it was assembled from a style guide. Her nameplate reads *Mira*. She looks up with a practiced smile that doesn’t quite reach her eyes.\n\n\"Good morning. Badge issue?\"\n\nYou explain. She types something, then frowns at her screen.\n\n\"Your access was flagged overnight. I can issue a temporary day pass, but I’ll need your full legal name for the system.\"\n\nShe turns the tablet toward you. A clean text field waits."
     },
     {
-      "type": "note",
-      "title": "Name Entry",
-      "content": "(Free-text name entry is planned. For now, select the name you want the story to use.)"
+      "type": "input",
+      "var": "name",
+      "label": "Full legal name",
+      "placeholder": "e.g. Alex Mercer",
+      "helpText": "This name will be used throughout the story.",
+      "required": true,
+      "maxLength": 40,
+      "submitLabel": "Submit Name",
+      "target": "reception_archetype"
     }
   ],
-  "choices": [
-    {
-      "label": "Alex Mercer",
-      "target": "reception_archetype",
-      "effects": [
-        "$name = \"Alex Mercer\""
-      ]
-    },
-    {
-      "label": "Daniel Reeves",
-      "target": "reception_archetype",
-      "effects": [
-        "$name = \"Daniel Reeves\""
-      ]
-    },
-    {
-      "label": "Ethan Cole",
-      "target": "reception_archetype",
-      "effects": [
-        "$name = \"Ethan Cole\""
-      ]
-    },
-    {
-      "label": "Marcus Hale",
-      "target": "reception_archetype",
-      "effects": [
-        "$name = \"Marcus Hale\""
-      ]
-    },
-    {
-      "label": "Jordan Ellis",
-      "target": "reception_archetype",
-      "effects": [
-        "$name = \"Jordan Ellis\""
-      ]
-    }
-  ]
+  "choices": []
 }
