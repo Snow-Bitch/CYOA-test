@@ -5,7 +5,7 @@
   "blocks": [
     {
       "type": "text",
-      "content": "\"Don’t start.\" Your voice comes out sharper than you meant. \"I’m not in the mood for the commentary track.\"\n\nRyan’s eyebrows rise. For a moment he almost looks surprised. Then the expression settles into something much colder.\n\n\"Noted.\" He turns back to his monitors with deliberate casualness. \"Wouldn’t want to waste the premium entertainment.\"\n\nThe temperature between your desks drops. He doesn’t look at you again, but you can feel the new distance like a physical weight. Somewhere in the back of your mind, a quiet, unfamiliar pressure settles in — the first faint edge of something that will make pushing him harder feel costly later."
+      "content": "\"Wipe that smug look off your face before I do it for you.\"\n\nThe words come out harder and louder than you intended. A couple of heads turn at nearby desks.\n\nRyan goes very still. The easy, amused posture disappears. For a second he just stares at you, and whatever is behind his eyes is no longer playing.\n\n\"Say that again,\" he says quietly.\n\nYou don’t. The silence stretches.\n\nHe stands up slowly, closes the distance between your desks, and speaks low enough that only you can hear it.\n\n\"You’re lucky we’re in an open office. You’re lucky my father sits on the board. And you’re especially lucky that in about eight hours you’re going to be in no position to run your mouth like that.\"\n\nHe holds your gaze for another long second, then sits back down and turns to his monitors like you no longer exist.\n\n\"Enjoy the rest of your morning.\""
     }
   ],
   "choices": [
@@ -13,13 +13,10 @@
       "label": "Sit down and check your email",
       "target": "the_email",
       "effects": [
-        "$ryanRelationship -= 18",
-        "$ryanDominance += 12",
-        "$submission += 5",
-        "$humiliation += 4",
-        "$flags.ryan_cold = true",
-        "$flags.compulsion_ryan_deference = true",
-        "$compulsions.push(\"Deference to Ryan\")"
+        "$ryanRelationship -= 25",
+        "$ryanDominance += 10",
+        "$humiliation += 6",
+        "$flags.ryan_pissed = true"
       ]
     }
   ]
