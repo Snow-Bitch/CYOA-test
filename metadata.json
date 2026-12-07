@@ -1,0 +1,5 @@
+{
+  "name": "Lantern Press CYOA",
+  "description": "An aesthetic, SugarCube-inspired Choose Your Own Adventure story engine featuring Light, Sepia, and Dark reading modes, rich inline imagery, and scene-driven variable state.",
+  "requestFramePermissions": []
+}

@@ -1,0 +1,51 @@
+{
+  "id": "courtyard",
+  "title": "Rain on the Cobblestones",
+  "chapter": "Prologue · The Outer Courtyard",
+  "heroImage": {
+    "src": "courtyard",
+    "alt": "A rain-slicked cobblestone courtyard leading up to the arched windows of The Clocktower Archive at dusk.",
+    "caption": "The Clocktower Archive, Est. 1642 — dusk falls as the sixth chime fails to ring.",
+    "aspect": "16:9"
+  },
+  "blocks": [
+    {
+      "type": "text",
+      "content": "A fine autumn drizzle beads along the brim of your coat as you step beneath the iron archway. Above the double doors, the great gilded clockface stands frozen at **five minutes to six**.\n\n<<if $visits.courtyard > 1>>You pause again in the wet courtyard. Your lantern <<if $lanternLit>>casts a steady amber pool across the flagstones<<else>>hangs cold at your hip<</if>>.<<else>>Inside the mullioned windows, gaslight flickers across rows of mahogany shelves. The archivist's telegram in your pocket was brief: *Come before midnight. The escapement has stopped.*<</if>>"
+    },
+    {
+      "type": "note",
+      "title": "Archivist's Dispatch",
+      "content": "If the master pendulum rests longer than six hours, the lower vault seals itself until the spring equinox. Bring light, and keep your wits.",
+      "condition": "$visits.courtyard == 1"
+    }
+  ],
+  "choices": [
+    {
+      "label": "Strike a match and light your brass lantern",
+      "sublabel": "Useful in unlit stairwells",
+      "condition": "!$lanternLit",
+      "whenFailed": "hide",
+      "effects": [
+        "$lanternLit = true",
+        "$composure += 1"
+      ],
+      "target": "courtyard"
+    },
+    {
+      "label": "Examine the bronze plaque beside the entrance",
+      "condition": "!$plaqueRead",
+      "whenFailed": "hide",
+      "effects": [
+        "$plaqueRead = true",
+        "$notes += 1",
+        "$clues.push(\"1642 Meridian Motto\")"
+      ],
+      "target": "courtyard_plaque"
+    },
+    {
+      "label": "Push open the oak doors and enter the archive",
+      "target": "foyer"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "title": "The Clocktower Archive",
+  "subtitle": "An interactive mystery in three chimes",
+  "author": "Lantern Press",
+  "startSceneId": "courtyard",
+  "initialVariables": {
+    "composure": 4,
+    "notes": 0,
+    "lanternLit": false,
+    "clues": []
+  },
+  "trackedStats": [
+    {
+      "key": "composure",
+      "label": "Composure",
+      "format": "meter",
+      "max": 6
+    },
+    {
+      "key": "notes",
+      "label": "Field Notes",
+      "format": "number"
+    },
+    {
+      "key": "lanternLit",
+      "label": "Brass Lantern",
+      "format": "boolean"
+    },
+    {
+      "key": "clues",
+      "label": "Collected Clues",
+      "format": "list"
+    }
+  ]
+}
