@@ -1,0 +1,22 @@
+{
+  "id": "airport_security_after",
+  "title": "Security Checkpoint",
+  "chapter": "Travel Day · Airport",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "The agent types it in without further comment.\n\n\"{{femName}} {{lastName}}. You’re clear.\"\n\nRyan is already through, waiting on the other side with his carry-on and an expression of mild entertainment. He watches you collect your things.\n\n<<if $flags.compulsion_daddy>>When a third staff member asks you to confirm your gate, the word leaves your mouth before you can stop it.\n\n\"Yes, [style color=pink italic]Daddy[/style]— I mean— yes. Sorry.\"\n\nThe staff member blinks. Ryan’s smile widens by a fraction. Heat floods your face.<<endif>>"
+    }
+  ],
+  "choices": [
+    {
+      "label": "Keep moving toward the gate",
+      "target": "airport_gate",
+      "effects": [
+        "$humiliation += 4",
+        "$publicExposure += 3",
+        "$newName = $femName"
+      ]
+    }
+  ]
+}

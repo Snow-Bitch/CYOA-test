@@ -11,7 +11,7 @@
   "choices": [
     {
       "label": "Sleep",
-      "target": "day1_morning_stub"
+      "target": "day1_morning"
     }
   ]
 }

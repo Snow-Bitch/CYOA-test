@@ -1,0 +1,41 @@
+{
+  "id": "day1_mirror",
+  "title": "Recovery Suite",
+  "chapter": "Day 1 · Morning",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "The mirror does not negotiate.\n\n<<if $appearancePreset eq \"ryan_pink\">>A shorter woman looks back at you. Pastel pink hair, soft features, a body built to read as cute and available at the same time. The proportions are deliberate — narrow waist, fuller chest and hips, a face that would look natural making the exact expression Ryan demanded in a bathroom stall later. Nothing about the reflection belongs to the engineer who argued with Ryan across a desk yesterday.<<elseif $appearancePreset eq \"company_blonde\">>A polished blonde woman looks back at you. Long styled hair, refined features, the kind of face and body that photograph cleanly under booth lights and make people listen while they stare. The recovery clothes do nothing to hide the new chest or the curve of hips that did not exist twenty-four hours ago. She looks expensive. She looks like she works for the company.<<else>>A woman with your black hair and your glasses looks back at you. The face is yours if yours had been run through a careful feminization pass — softer jaw, fuller mouth, eyes that read as female even while the intelligence behind them is still the same. The body is proportionate and naturalistic, but it is still completely, irrevocably female. The continuity makes it worse somehow. There is no costume to blame.<<endif>>\n\nYou raise a hand. The woman in the mirror raises it too. The breasts move when you breathe. Between your legs there is nothing left of what used to be there.\n\nThe mind that is still yours has nowhere to stand."
+    },
+    {
+      "type": "divider",
+      "label": "How long do you look?"
+    }
+  ],
+  "choices": [
+    {
+      "label": "Force yourself to study every detail",
+      "target": "day1_clothes",
+      "effects": [
+        "$humiliation += 8",
+        "$arousal += 6",
+        "$submission += 3"
+      ]
+    },
+    {
+      "label": "Look long enough to accept it is real, then turn away",
+      "target": "day1_clothes",
+      "effects": [
+        "$humiliation += 5",
+        "$arousal += 3"
+      ]
+    },
+    {
+      "label": "Turn away as soon as you can",
+      "target": "day1_clothes",
+      "effects": [
+        "$humiliation += 4"
+      ]
+    }
+  ]
+}

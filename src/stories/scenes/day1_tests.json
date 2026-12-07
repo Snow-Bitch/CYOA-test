@@ -1,0 +1,28 @@
+{
+  "id": "day1_tests",
+  "title": "Recovery Suite",
+  "chapter": "Day 1 · Morning",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "Sitting up makes the new weight distribution impossible to ignore. Your breasts shift. Your balance has to be renegotiated from scratch.\n\nOne assistant takes blood pressure and a quick neural scan. The other asks you to stand, walk a straight line, turn, and speak a short diagnostic phrase. Your voice comes out higher and softer than the one you have spent years hearing in recordings and meeting rooms. The sound of it makes something in your stomach drop.\n\nDr. Voss watches the readouts without visible emotion.\n\n\"Motor function within expected parameters. Vocal cord remodeling complete. Secondary sexual characteristics stable. Cognitive baseline…\" She glances at the tablet, then at you. \"Within the selected configuration envelope.\"\n\nShe sets the tablet down.\n\n\"There is a mirror. Most subjects prefer to confront the visual result before clothing is issued. You may take a moment. We will be outside.\""
+    }
+  ],
+  "choices": [
+    {
+      "label": "Look in the mirror",
+      "target": "day1_mirror",
+      "effects": [
+        "$humiliation += 6",
+        "$arousal += 4"
+      ]
+    },
+    {
+      "label": "Ask for the clothes first",
+      "target": "day1_clothes",
+      "effects": [
+        "$humiliation += 3"
+      ]
+    }
+  ]
+}

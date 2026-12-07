@@ -42,15 +42,52 @@
     "flags": {},
     "inventory": [],
     "compulsions": [],
-    "archetype": ""
+    "archetype": "",
+    "firstName": "",
+    "lastName": "",
+    "femName": ""
   },
   "trackedStats": [
-    { "key": "transformation", "label": "Transformation", "format": "meter", "max": 100 },
-    { "key": "submission", "label": "Submission", "format": "meter", "max": 100 },
-    { "key": "humiliation", "label": "Humiliation", "format": "meter", "max": 100 },
-    { "key": "arousal", "label": "Arousal", "format": "meter", "max": 100 },
-    { "key": "ryanDominance", "label": "Ryan Dominance", "format": "meter", "max": 100 },
-    { "key": "companyStanding", "label": "Company Standing", "format": "meter", "max": 100 },
-    { "key": "iq", "label": "Effective IQ", "format": "number" }
+    {
+      "key": "transformation",
+      "label": "Transformation",
+      "format": "meter",
+      "max": 100
+    },
+    {
+      "key": "submission",
+      "label": "Submission",
+      "format": "meter",
+      "max": 100
+    },
+    {
+      "key": "humiliation",
+      "label": "Humiliation",
+      "format": "meter",
+      "max": 100
+    },
+    {
+      "key": "arousal",
+      "label": "Arousal",
+      "format": "meter",
+      "max": 100
+    },
+    {
+      "key": "ryanDominance",
+      "label": "Ryan Dominance",
+      "format": "meter",
+      "max": 100
+    },
+    {
+      "key": "companyStanding",
+      "label": "Company Standing",
+      "format": "meter",
+      "max": 100
+    },
+    {
+      "key": "iq",
+      "label": "Effective IQ",
+      "format": "number"
+    }
   ]
 }

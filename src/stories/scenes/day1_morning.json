@@ -1,0 +1,26 @@
+{
+  "id": "day1_morning",
+  "title": "Recovery Suite",
+  "chapter": "Day 1 · Morning",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "Consciousness returns in pieces.\n\nFirst the weight. Something heavy and soft rests on your chest in a way nothing ever has before. Then the absence — the missing familiar pressure between your legs, replaced by a smoother, more open geometry that makes the sheet feel wrong against your skin. Your hips are wider. Your center of gravity has moved. Even breathing feels different; the new shape of your ribcage and the soft mass of your breasts change the way air moves.\n\nYou open your eyes.\n\nThe recovery suite is quiet and pale. Soft lighting. A single chair. A full-length mirror on the far wall that you are not ready to look at yet. The gown from last night is gone. You are wearing thin recovery clothes that cling to contours you did not have when you lay down.\n\nA soft chime sounds. The door opens.\n\nDr. Voss enters with two lab assistants and a tablet. She looks exactly as composed as she did over the intercom.\n\n\"Good morning. Full transformation completed at 03:40. We need thirty minutes of functional verification before release. Please sit up.\""
+    }
+  ],
+  "choices": [
+    {
+      "label": "Sit up",
+      "target": "day1_tests",
+      "effects": [
+        "$transformation = 100",
+        "$breasts = 100",
+        "$hips = 100",
+        "$face = 100",
+        "$voice = 100",
+        "$genitals = 100",
+        "$pronouns = \"she/her\""
+      ]
+    }
+  ]
+}
