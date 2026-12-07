@@ -4,12 +4,18 @@
   "author": "Lantern Press",
   "startSceneId": "courtyard",
   "initialVariables": {
+    "investigatorName": "",
     "composure": 4,
     "notes": 0,
     "lanternLit": false,
     "clues": []
   },
   "trackedStats": [
+    {
+      "key": "investigatorName",
+      "label": "Investigator",
+      "format": "text"
+    },
     {
       "key": "composure",
       "label": "Composure",
