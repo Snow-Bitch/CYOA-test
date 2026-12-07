@@ -5,15 +5,15 @@
   "blocks": [
     {
       "type": "text",
-      "content": "The suite is colder than the rest of the building. Soft blue under-lighting. A reclined medical chair that looks more expensive than most cars. Mirrored panels along two walls so the subject can observe the process if they choose.\n\nYou change into the open-backed gown in a small anteroom. The fabric is thin. Your skin is already prickling from the temperature and from something harder to name.\n\nWhen you come out, Dr. Voss is waiting with a tray of sensors and a neural interface headset. Ryan is already seated behind the observation glass, headphones on, expression intent."
+      "content": "The suite is colder than the rest of the building. Soft blue under-lighting. A reclined medical chair that looks more expensive than most cars. Mirrored panels along two walls so the subject can observe every stage of the process.\n\nYou change into the open-backed gown in a small anteroom. The fabric is thin enough that your skin shows through in places. The air makes your nipples tighten before anything medical has even started.\n\nWhen you come out, Dr. Voss is waiting with a tray of sensors and a neural interface headset. Ryan is already seated behind the observation glass, headphones on, expression intent."
     },
     {
       "type": "text",
-      "content": "\"Lie back. The first phase is soft-tissue and surface remodeling. You will remain conscious. Discomfort is expected. Panic is optional but unhelpful.\"\n\nThe IV goes in cleanly. The headset settles over your temples with a soft magnetic click. Somewhere a low harmonic begins — felt more than heard.\n\nThe first changes are subtle. A spreading warmth under the skin of your chest. A slow, insistent pressure along your jawline and cheekbones. Your hips feel heavier against the chair, as if the bones themselves are considering a different arrangement."
+      "content": "\"Lie back. The first phase is soft-tissue and surface remodeling. You will remain conscious. Discomfort is expected. Arousal is a documented side effect of the nerve remapping. Panic is optional but unhelpful.\"\n\nThe IV goes in cleanly. The headset settles over your temples with a soft magnetic click. A low harmonic begins — felt more than heard — vibrating somewhere behind your eyes and down your spine.\n\nThe first changes are not subtle for long. Heat blooms under the skin of your chest, spreading outward. Your pectoral tissue softens and begins to swell, pushing against the thin gown. The sensation is deep, invasive, and unmistakably sexual — as if someone is slowly inflating sensitive flesh from the inside. Your nipples stiffen hard and start to ache."
     },
     {
       "type": "text",
-      "content": "Minutes stretch. The warmth in your chest concentrates, becomes an ache, then something sharper. You can feel tissue mobilizing, redistributing. Your nipples tighten against the thin gown without permission. Sensitivity climbs in a way that has nothing to do with temperature.\n\nIn the mirrors, your face is already different. Softer around the mouth. Eyes a fraction larger. The changes are still modest, but they are unmistakable.\n\nYour voice, when you test it, comes out half a step higher and slightly breathier."
+      "content": "At the same time your hips grow heavier. Bone and fat shift with a dull internal pressure that makes you want to spread your legs. Your ass fills out against the chair. Between your legs, the skin feels tighter, hotter, more exposed even though nothing has changed there yet.\n\nYour face is moving in the mirrors. Jaw softening. Lips becoming fuller. Eyes larger. Cheekbones rising into a shape that no longer belongs to the man who walked in. When you try to speak, your voice cracks upward into a higher, breathier register that makes your stomach drop.\n\nThe gown is damp where your new nipples drag against it. Your cock is half-hard from pure neurological crosstalk and there is nothing you can do about it."
     },
     {
       "type": "divider",
@@ -27,6 +27,7 @@
       "effects": [
         "$submission += 6",
         "$humiliation += 4",
+        "$arousal += 6",
         "$transformation += 12",
         "$breasts += 8",
         "$hips += 7",
@@ -39,7 +40,7 @@
       "target": "procedure_watch",
       "effects": [
         "$humiliation += 10",
-        "$arousal += 8",
+        "$arousal += 12",
         "$transformation += 12",
         "$breasts += 8",
         "$hips += 7",
@@ -53,6 +54,7 @@
       "effects": [
         "$companyStanding += 3",
         "$humiliation += 3",
+        "$arousal += 5",
         "$transformation += 12",
         "$breasts += 8",
         "$hips += 7",
@@ -66,7 +68,7 @@
       "effects": [
         "$ryanDominance += 8",
         "$humiliation += 12",
-        "$arousal += 10",
+        "$arousal += 14",
         "$submission += 7",
         "$transformation += 12",
         "$breasts += 8",
