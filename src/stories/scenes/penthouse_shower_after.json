@@ -1,0 +1,20 @@
+{
+  "id": "penthouse_shower_after",
+  "title": "Penthouse Bathroom",
+  "chapter": "Travel Day · Hotel",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "Ryan stays long enough to make the point, then steps back and leaves the door open behind him. The steam follows him out a little way.\n\n\"Food in twenty,\" he calls from the other room. \"Try to look like you belong in the suite when you open the door.\"\n\n<<if $flags.ryans_bitch_writing>>You finish scrubbing the marker off under water that has started to run lukewarm. The skin stays pink where the letters were.<<else>>You finish the shower alone, every sound from the suite audible through the open door.<<endif>>\n\nWhen you come out wrapped in one of the hotel bathrobes, Ryan is on the couch with his laptop open, looking like he has never been interrupted in his life."
+    }
+  ],
+  "choices": [
+    {
+      "label": "Wait for room service",
+      "target": "penthouse_roomservice",
+      "effects": [
+        "$flags.ryans_bitch_writing = false"
+      ]
+    }
+  ]
+}

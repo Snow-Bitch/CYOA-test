@@ -1,0 +1,17 @@
+{
+  "id": "uber_ride",
+  "title": "Company Car",
+  "chapter": "Travel Day · Arrival",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "The car is a black SUV with tinted windows. The driver has the company name on a tablet and doesn’t make small talk. Ryan takes the seat beside you without asking.\n\nLas Vegas slides past the windows — billboards, heat shimmer, other people’s neon.\n\n\"Penthouse is already under my name,\" Ryan says after a few blocks. \"Company only booked the one suite. Efficient of them.\"\n\nHe watches the side of your face.\n\n\"You can share it, or you can burn your own money on a regular room and pretend that changes anything. Either way, we’re in the same building for the next week.\"\n\nThe rest of the ride is quiet. The decision is already waiting at the front desk."
+    }
+  ],
+  "choices": [
+    {
+      "label": "Arrive at the hotel",
+      "target": "hotel_lobby"
+    }
+  ]
+}

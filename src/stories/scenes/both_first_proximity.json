@@ -1,0 +1,68 @@
+{
+  "id": "both_first_proximity",
+  "title": "First Class",
+  "chapter": "Travel Day · Flight",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "The shared armrest becomes a quiet negotiation. Ryan doesn’t ask before he adjusts the blanket over your legs, or reaches to tuck a strand of hair behind your ear when it falls forward. The contact is brief, proprietary, and completely unapologetic.\n\n<<if $appearancePreset eq \"ryan_pink\">>His fingers linger a fraction longer in the pastel hair. The look he gives you is openly pleased with his own design.<<elseif $appearancePreset eq \"company_blonde\">>The gesture is almost courtly, the kind of touch that could pass for manners if you didn’t know better.<<else>>He studies the black hair and the glasses for a second longer, as if still reconciling them with the man who used to sit across from him.<<endif>>"
+    },
+    {
+      "type": "divider",
+      "label": "Reaction"
+    }
+  ],
+  "choices": [
+    {
+      "label": "Let him do it without comment",
+      "target": "both_first_probe",
+      "effects": [
+        "$ryanDominance += 7",
+        "$submission += 5",
+        "$humiliation += 3"
+      ]
+    },
+    {
+      "label": "Softly note the boundary without heat",
+      "target": "both_first_probe",
+      "effects": [
+        "$ryanRelationship += 5",
+        "$ryanDominance += 2"
+      ]
+    },
+    {
+      "label": "Quietly correct or remove his hand",
+      "target": "both_first_probe",
+      "condition": "$appearancePreset eq \"genetics\"",
+      "whenFailed": "hide",
+      "effects": [
+        "$ryanRelationship += 4",
+        "$ryanDominance += 5",
+        "$humiliation += 2"
+      ]
+    },
+    {
+      "label": "Lean into the polished asset role",
+      "target": "both_first_probe",
+      "condition": "$appearancePreset eq \"company_blonde\"",
+      "whenFailed": "hide",
+      "effects": [
+        "$ryanDominance += 8",
+        "$companyStanding += 2",
+        "$submission += 4"
+      ]
+    },
+    {
+      "label": "React with visible fluster",
+      "target": "both_first_probe",
+      "condition": "$appearancePreset eq \"ryan_pink\"",
+      "whenFailed": "hide",
+      "effects": [
+        "$ryanDominance += 9",
+        "$arousal += 7",
+        "$humiliation += 5",
+        "$submission += 4"
+      ]
+    }
+  ]
+}

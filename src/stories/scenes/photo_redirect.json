@@ -1,0 +1,31 @@
+{
+  "id": "photo_redirect",
+  "title": "Airport Bathroom",
+  "chapter": "Travel Day · Airport",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "You walk to the bathroom with your pulse loud in your ears. Ryan doesn’t follow you in. He doesn’t need to. His instructions arrive as a short series of texts the moment the stall door closes."
+    }
+  ],
+  "choices": [
+    {
+      "label": "Continue",
+      "target": "photo_company",
+      "condition": "$appearancePreset eq \"company_blonde\"",
+      "whenFailed": "hide"
+    },
+    {
+      "label": "Continue",
+      "target": "photo_pink",
+      "condition": "$appearancePreset eq \"ryan_pink\"",
+      "whenFailed": "hide"
+    },
+    {
+      "label": "Continue",
+      "target": "photo_genetic",
+      "condition": "$appearancePreset eq \"genetics\"",
+      "whenFailed": "hide"
+    }
+  ]
+}

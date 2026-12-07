@@ -1,0 +1,34 @@
+{
+  "id": "favor_details",
+  "title": "Gate B17",
+  "chapter": "Travel Day · Airport",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "Ryan steps closer so his voice won’t carry.\n\n\"Simple. I want a photo. Taken in that bathroom before we board. I’ll tell you exactly what I want once you’re in there. You send it to me, I make sure you’re in first class.\"\n\nHe lets that sit for a second.\n\n\"You’ve already got the body. I’m just asking for proof you know who it belongs to for the next week.\"\n\nThe gate area continues around you — rolling bags, boarding announcements, the smell of coffee. None of it changes the fact that he’s waiting for an answer."
+    }
+  ],
+  "choices": [
+    {
+      "label": "Accept the favor",
+      "target": "photo_redirect",
+      "effects": [
+        "$humiliation += 8",
+        "$arousal += 6",
+        "$ryanDominance += 10",
+        "$flags.accepted_photo_favor = true",
+        "$flags.flight_alone_first = true"
+      ]
+    },
+    {
+      "label": "Refuse and stay in economy",
+      "target": "flight_techbros",
+      "effects": [
+        "$ryanRelationship -= 8",
+        "$ryanDominance += 4",
+        "$flags.flight_economy = true",
+        "$humiliation += 4"
+      ]
+    }
+  ]
+}

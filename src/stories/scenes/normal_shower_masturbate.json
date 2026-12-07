@@ -1,0 +1,21 @@
+{
+  "id": "normal_shower_masturbate",
+  "title": "Standard Room — Bathroom",
+  "chapter": "Travel Day · Hotel",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "You tell yourself it’s just curiosity. A data-gathering exercise. The kind of thing any engineer would do with a new system.\n\nYour hand finds your chest first. The breast is soft and heavy in a way that has no reference point in your old body. The nipple tightens under your thumb almost immediately, sending a clean, bright signal down your spine that makes your knees feel unreliable. You do it again, slower, and the signal gets stronger.\n\nThe dissonance is immediate and total. The mind still expects a different shape, a different set of nerves, a cock that would have responded in a familiar way. Instead there is only this — wet heat between legs that didn’t exist a day ago, a hollow, aching sensitivity that makes your hips want to move without permission.\n\nYou slide your hand down.\n\nThe new anatomy is soft, slick, and almost aggressively responsive. The first proper touch makes your breath leave in a sound you don’t recognize. Your forehead drops against the wet tile. Water runs over your back and the new curves of your ass while your fingers learn the shape of something that feels both completely foreign and already fluent in what it wants.\n\nThere is no version of this that feels like the old body. The pleasure is broader, more total, less localized. It builds in a way that makes thinking harder, not clearer. The engineer part of you tries to catalogue it and fails. The rest of you just chases the next fraction of pressure, the next small adjustment of angle, the next unwelcome spark of intensity.\n\nWhen you come, it is with your mouth open against the tile and your free hand braced hard on the wall. The sound that leaves you is high and broken and entirely female. Your legs shake. For a few seconds there is nothing but the water and the aftershocks rolling through a body that is no longer theoretical.\n\nAfterward you stand under the spray until the water starts to cool, breathing hard, staring at nothing.\n\nThe curiosity has an answer now. It does not make anything simpler."
+    }
+  ],
+  "choices": [
+    {
+      "label": "Finish showering and get dressed",
+      "target": "normal_fastfood",
+      "effects": [
+        "$arousal += 4",
+        "$corruption += 3"
+      ]
+    }
+  ]
+}

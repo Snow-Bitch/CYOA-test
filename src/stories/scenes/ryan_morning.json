@@ -14,13 +14,8 @@
   ],
   "choices": [
     {
-      "label": "Snap at him — you’re not in the mood",
-      "target": "ryan_antagonistic",
-      "effects": [
-        "$ryanRelationship -= 18",
-        "$ryanDominance += 8",
-        "$flags.ryan_cold = true"
-      ]
+      "label": "Tell him to wipe that smug look off his face before you do it for him",
+      "target": "ryan_antagonistic"
     },
     {
       "label": "Offer to grab him another coffee",

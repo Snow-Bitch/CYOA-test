@@ -1,0 +1,85 @@
+{
+  "id": "both_first_probe",
+  "title": "First Class",
+  "chapter": "Travel Day · Flight",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "Ryan orders drinks for both of you without asking what you want. When the flight attendant moves away, he turns slightly in his seat so his voice stays between the two of you.\n\n\"Be honest. How are you actually handling it? The body. The week. All of it.\"\n\nIt’s the most direct question he’s asked since the procedure. The cabin noise is low enough that the silence after it feels intentional."
+    },
+    {
+      "type": "divider",
+      "label": "How do you answer?"
+    }
+  ],
+  "choices": [
+    {
+      "label": "Answer with uncertainty or deference",
+      "target": "both_first_close",
+      "effects": [
+        "$ryanDominance += 8",
+        "$submission += 6",
+        "$humiliation += 4"
+      ]
+    },
+    {
+      "label": "Answer with residual competence and the old dynamic",
+      "target": "both_first_close",
+      "effects": [
+        "$ryanRelationship += 8",
+        "$humiliation += 2"
+      ]
+    },
+    {
+      "label": "Admit something real without performing",
+      "target": "both_first_close",
+      "effects": [
+        "$ryanRelationship += 5",
+        "$ryanDominance += 5",
+        "$humiliation += 3"
+      ]
+    },
+    {
+      "label": "Reference the cognitive change",
+      "target": "both_first_close",
+      "condition": "$appearancePreset eq \"ryan_pink\"",
+      "whenFailed": "hide",
+      "effects": [
+        "$ryanDominance += 12",
+        "$submission += 7",
+        "$humiliation += 6",
+        "$flags.acknowledged_iq_drop = true"
+      ]
+    },
+    {
+      "label": "Answer with clear technical self-assessment",
+      "target": "both_first_close",
+      "condition": "$appearancePreset eq \"genetics\"",
+      "whenFailed": "hide",
+      "effects": [
+        "$ryanRelationship += 9",
+        "$humiliation += 1",
+        "$flags.residual_competence_shown = true"
+      ]
+    },
+    {
+      "label": "Frame it as a professional assignment",
+      "target": "both_first_close",
+      "condition": "$appearancePreset eq \"company_blonde\"",
+      "whenFailed": "hide",
+      "effects": [
+        "$companyStanding += 3",
+        "$ryanDominance += 3",
+        "$humiliation += 2"
+      ]
+    },
+    {
+      "label": "Refuse to engage",
+      "target": "both_first_close",
+      "effects": [
+        "$ryanRelationship -= 6",
+        "$ryanDominance += 4"
+      ]
+    }
+  ]
+}

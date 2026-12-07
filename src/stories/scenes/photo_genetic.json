@@ -1,0 +1,26 @@
+{
+  "id": "photo_genetic",
+  "title": "Airport Bathroom",
+  "chapter": "Travel Day · Airport",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "The stall is narrow and fluorescent. Ryan’s text is short and specific:\n\n*Full nude. Write “Ryan’s bitch” across your tits. Marker’s in the side pocket of your bag — I put it there this morning. Then send the photo.*\n\nYou find the black marker exactly where he said. The residual competence in your posture makes the act feel even more deliberate. You strip, the black shoulder-length hair and glasses still framing a face that looks like a feminized version of the engineer you were.\n\nWriting the words takes longer than it should. The marker is cold. The letters come out uneven because your hand is not steady. When you’re done, the phrase sits across the new breasts in thick black ink — impossible to ignore, impossible to pretend is a joke.\n\nYou take the photo. Send it.\n\nRyan’s reply is almost gentle.\n\n*There she is. Seat’s handled. Leave the writing. I want it there when we land.*"
+    }
+  ],
+  "choices": [
+    {
+      "label": "Get dressed and head to the gate",
+      "target": "flight_alone_first",
+      "effects": [
+        "$humiliation += 15",
+        "$arousal += 11",
+        "$submission += 9",
+        "$ryanDominance += 9",
+        "$flags.photo_taken = true",
+        "$flags.photo_type = \"genetic_writing\"",
+        "$flags.ryans_bitch_writing = true"
+      ]
+    }
+  ]
+}

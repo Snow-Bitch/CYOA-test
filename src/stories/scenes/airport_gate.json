@@ -1,0 +1,53 @@
+{
+  "id": "airport_gate",
+  "title": "Gate B17",
+  "chapter": "Travel Day · Airport",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "The gate area is already crowded. Ryan drops into a seat with the easy sprawl of someone who has never worried about space. You remain standing for a moment, still adjusting to how the new center of gravity changes even the simple act of waiting.\n\nA gate agent’s voice comes over the speakers, crisp and bored.\n\n\"Paging passenger Ryan Ellison. Please see the agent at the desk. You have been upgraded to first class.\"\n\nRyan doesn’t look surprised. He stands, smooths his jacket, and glances at you.\n\n\"Looks like I’m moving up. Shame the company didn’t think to do the same for their star presentation asset.\""
+    },
+    {
+      "type": "text",
+      "content": "He watches your face for a reaction. Around you, other passengers continue their own conversations, oblivious.\n\n\"I could make a call,\" he says after a moment. \"Or you could. Company standing still counts for something. Or you could just buy it yourself if the stipend’s burning a hole.\"\n\nHis voice drops a little.\n\n\"Or… I can handle it. In exchange for a small favor before we board. Nothing that takes long. Bathroom’s right over there.\"\n\nHe doesn’t specify the favor yet. He doesn’t need to. The way he’s looking at you makes the shape of it clear enough."
+    }
+  ],
+  "choices": [
+    {
+      "label": "Use company standing to get upgraded as well",
+      "target": "flight_both_first",
+      "condition": "$companyStanding >= 55",
+      "whenFailed": "hide",
+      "effects": [
+        "$companyStanding -= 5",
+        "$flags.flight_both_first = true"
+      ]
+    },
+    {
+      "label": "Pay for the upgrade yourself",
+      "target": "flight_both_first",
+      "condition": "$money >= 400",
+      "whenFailed": "hide",
+      "effects": [
+        "$money -= 400",
+        "$flags.flight_both_first = true"
+      ]
+    },
+    {
+      "label": "Ask what the favor is",
+      "target": "favor_details",
+      "effects": [
+        "$humiliation += 2"
+      ]
+    },
+    {
+      "label": "Refuse and stay in economy",
+      "target": "flight_techbros",
+      "effects": [
+        "$ryanRelationship -= 5",
+        "$flags.flight_economy = true",
+        "$humiliation += 3"
+      ]
+    }
+  ]
+}

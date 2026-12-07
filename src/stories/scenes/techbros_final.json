@@ -1,0 +1,51 @@
+{
+  "id": "techbros_final",
+  "title": "Economy — 28B",
+  "chapter": "Travel Day · Flight",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "By the time the plane begins its descent, the wet fabric has dried into stiff, uncomfortable patches. The two of them make one last attempt — number, Instagram, a drink once you’re both in Vegas.\n\nThe aisle-side one holds his phone out like the answer is inevitable."
+    },
+    {
+      "type": "divider",
+      "label": "Final response"
+    }
+  ],
+  "choices": [
+    {
+      "label": "Hard no",
+      "target": "landing_arrival",
+      "effects": [
+        "$humiliation += 2"
+      ]
+    },
+    {
+      "label": "Vague non-committal answer",
+      "target": "landing_arrival",
+      "effects": [
+        "$humiliation += 3"
+      ]
+    },
+    {
+      "label": "Give contact info",
+      "target": "landing_arrival",
+      "effects": [
+        "$corruption += 4",
+        "$humiliation += 6",
+        "$flags.techbros_has_contact = true"
+      ]
+    },
+    {
+      "label": "Use the moment to extract one more piece of intel",
+      "target": "landing_arrival",
+      "condition": "$appearancePreset eq \"ryan_pink\"",
+      "whenFailed": "hide",
+      "effects": [
+        "$flags.techbros_intel_quality = \"high\"",
+        "$corruption += 2",
+        "$humiliation += 5"
+      ]
+    }
+  ]
+}

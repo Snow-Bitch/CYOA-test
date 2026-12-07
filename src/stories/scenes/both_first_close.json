@@ -1,0 +1,20 @@
+{
+  "id": "both_first_close",
+  "title": "First Class",
+  "chapter": "Travel Day · Flight",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "Ryan listens without interrupting. When you’re finished he nods once, as if filing the answer away for later use.\n\n<<if $flags.compulsion_daddy>>The flight attendant returns to refresh drinks. When she asks if you need anything else, the compulsion slips its leash.\n\n\"No, thank you, [style color=pink italic]Daddy[/style]—\"\n\nThe word is out before you can kill it. The attendant’s professional smile freezes for half a second. Ryan’s expression doesn’t change much, but the satisfaction in his eyes is unmistakable.<<endif>>\n\nHe spends the rest of the flight in comfortable silence, occasionally checking his phone, occasionally looking at you like he’s already planning the hotel. When the seatbelt light comes on for descent, he speaks again, quiet and certain.\n\n\"Room situation when we land. We’re going to settle that before we even leave the terminal. Try not to make it complicated.\""
+    }
+  ],
+  "choices": [
+    {
+      "label": "Continue to landing",
+      "target": "landing_arrival",
+      "effects": [
+        "$flags.flight_both_first = true"
+      ]
+    }
+  ]
+}

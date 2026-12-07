@@ -1,0 +1,58 @@
+{
+  "id": "penthouse_shower",
+  "title": "Penthouse Bathroom",
+  "chapter": "Travel Day · Hotel",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "The bathroom is all stone and glass. You lock the door out of habit. The water takes a moment to run hot. When you step under it, the new body reports every sensation with unnecessary clarity — the weight of your chest, the unfamiliar way soap slides over softer skin, the absence of anything that used to be between your legs.\n\n<<if $flags.ryans_bitch_writing>>The marker on your chest has survived the flight. Black letters, slightly smeared at the edges, still perfectly readable under the water. You start to scrub at them.<<endif>>\n\nThe lock was never going to matter.\n\nRyan opens the door like he expected it to be open. He doesn’t announce himself. By the time you register the movement he is already inside, already looking, already closing the distance to the glass.\n\nHe is hard. The size of it is deliberate and obvious. He makes no effort to hide it or apologize for it.\n\n\"You can stop pretending you didn’t know this was part of the arrangement,\" he says. His voice is calm, almost conversational over the water. \"I sat through the whole redesign. I watched the scans. I know exactly what you used to be working with.\"\n\nHis gaze drops, then returns to your face.\n\n\"This is better. For everyone involved.\"\n\n<<if $flags.ryans_bitch_writing>>His eyes land on the writing still visible on your chest. Something in his posture changes — sharper, more proprietary.\n\n\"You left my name on. Good. Keep it there a little longer.\"\n\nHe doesn’t step back.<<endif>>"
+    },
+    {
+      "type": "divider",
+      "label": "You can’t initiate. You can only react."
+    }
+  ],
+  "choices": [
+    {
+      "label": "Freeze and look away",
+      "target": "penthouse_shower_after",
+      "effects": [
+        "$humiliation += 10",
+        "$submission += 6",
+        "$arousal += 5",
+        "$ryanDominance += 7"
+      ]
+    },
+    {
+      "label": "Try to cover yourself",
+      "target": "penthouse_shower_after",
+      "effects": [
+        "$humiliation += 8",
+        "$submission += 4",
+        "$arousal += 4",
+        "$ryanDominance += 5"
+      ]
+    },
+    {
+      "label": "Tell him to get out",
+      "target": "penthouse_shower_after",
+      "effects": [
+        "$humiliation += 6",
+        "$ryanRelationship -= 3",
+        "$ryanDominance += 4",
+        "$arousal += 3"
+      ]
+    },
+    {
+      "label": "Look at it despite yourself",
+      "target": "penthouse_shower_after",
+      "effects": [
+        "$humiliation += 12",
+        "$arousal += 9",
+        "$submission += 5",
+        "$ryanDominance += 8",
+        "$corruption += 3"
+      ]
+    }
+  ]
+}

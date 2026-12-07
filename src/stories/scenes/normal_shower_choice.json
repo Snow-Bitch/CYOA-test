@@ -1,0 +1,38 @@
+{
+  "id": "normal_shower_choice",
+  "title": "Standard Room — Bathroom",
+  "chapter": "Travel Day · Hotel",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "The bathroom is small and brightly lit. You lock the door even though no one else has a key. The mirror shows the full result of the procedure under unforgiving hotel light — face, chest, waist, hips, the absence of everything that used to define the outline.\n\nThe water runs hot. Steam starts to fill the space.\n\nFor the first time since the medical suite, there is no audience. No Ryan. No observers. No one to perform for or against.\n\nThe body is simply there, warm under the spray, and the mind that still thinks of itself as male is left alone with it."
+    },
+    {
+      "type": "divider",
+      "label": "What do you do?"
+    }
+  ],
+  "choices": [
+    {
+      "label": "Just shower. Wash. Get out.",
+      "target": "normal_shower_clean",
+      "effects": [
+        "$humiliation += 2",
+        "$flags.ryans_bitch_writing = false"
+      ]
+    },
+    {
+      "label": "Give in to the curiosity. Touch yourself.",
+      "target": "normal_shower_masturbate",
+      "effects": [
+        "$corruption += 12",
+        "$arousal += 14",
+        "$libido += 6",
+        "$humiliation += 6",
+        "$submission += 3",
+        "$flags.ryans_bitch_writing = false",
+        "$flags.explored_body_alone = true"
+      ]
+    }
+  ]
+}

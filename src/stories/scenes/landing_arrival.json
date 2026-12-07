@@ -1,0 +1,17 @@
+{
+  "id": "landing_arrival",
+  "title": "Las Vegas — Arrival",
+  "chapter": "Travel Day · Arrival",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "The plane touches down under hard desert light. Around you, people start standing before the seatbelt light is even off.\n\n<<if $flags.flight_economy>>Your clothes still carry the faint sticky memory of the spilled drink. The two men from your row are already comparing hotel recommendations in voices that carry.<<elseif $flags.flight_both_first>>Ryan stands with the unhurried patience of someone who has never rushed for a bag. He waits for you to move first.<<else>>The first-class cabin empties in a different rhythm. Somewhere behind you, Elias Kade collects a leather briefcase. Ryan is waiting near the jet bridge with his phone still in his hand.<<endif>>"
+    }
+  ],
+  "choices": [
+    {
+      "label": "Move into the terminal",
+      "target": "terminal_arrival"
+    }
+  ]
+}

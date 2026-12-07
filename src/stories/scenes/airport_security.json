@@ -1,0 +1,29 @@
+{
+  "id": "airport_security",
+  "title": "Security Checkpoint",
+  "chapter": "Travel Day · Airport",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "The line moves in fits. Your new body is already drawing glances — some brief, some longer. The clothes the company provided sit differently than anything you used to wear: tighter in the chest and hips, softer at the waist. Every step reports the change in balance and weight distribution.\n\nWhen it’s your turn, you place your bag in the bin and step into the body scanner. The machine hums. A moment later the agent on the other side studies the screen, then looks at you with professional neutrality that still manages to linger."
+    },
+    {
+      "type": "text",
+      "content": "<<if $appearancePreset eq \"ryan_pink\">>The agent’s eyes flick over your shorter frame and the way the clothes emphasize the new proportions. There’s a faint, almost unconscious upward twitch at the corner of their mouth before the mask of procedure returns.\n\n\"Arms out. You’re clear, miss.\"<<elseif $appearancePreset eq \"company_blonde\">>The agent gives you the quick, polished once-over reserved for attractive women who look like they belong in business class. No suspicion. Just quiet registration.\n\n\"You’re all set. Have a good flight.\"<<else>>The agent glances from the scanner image to your face, then to the ID photo that still shows the man you were. There’s a fractional pause.\n\n\"ID says… right. Go ahead.\"<<endif>>"
+    },
+    {
+      "type": "text",
+      "content": "Ryan is already through, waiting on the other side with his carry-on and an expression of mild entertainment. He watches you collect your things.\n\n<<if $flags.compulsion_daddy>>When a second agent asks you to confirm your boarding pass, the word leaves your mouth before you can stop it.\n\n\"Yes, [style color=pink italic]Daddy[/style]— I mean— yes. Sorry.\"\n\nThe agent blinks. Ryan’s smile widens by a fraction. Heat floods your face.<<endif>>"
+    }
+  ],
+  "choices": [
+    {
+      "label": "Keep moving toward the gate",
+      "target": "airport_gate",
+      "effects": [
+        "$humiliation += 4",
+        "$publicExposure += 3"
+      ]
+    }
+  ]
+}

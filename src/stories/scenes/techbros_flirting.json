@@ -1,0 +1,49 @@
+{
+  "id": "techbros_flirting",
+  "title": "Economy — 28B",
+  "chapter": "Travel Day · Flight",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "The business talk eventually loops back to you. Names. What you’re doing in Vegas. Whether you’re traveling alone. The aisle-side one leans in a little too close when he asks for your number.\n\n<<if $flags.techbros_encouraged>>They’ve already decided you’re approachable. The questions come faster and with less pretense.<<else>>Your earlier coldness only slows them down. It doesn’t stop them.<<endif>>"
+    },
+    {
+      "type": "divider",
+      "label": "How do you handle it?"
+    }
+  ],
+  "choices": [
+    {
+      "label": "Give a fake name and shut it down",
+      "target": "techbros_spill",
+      "effects": [
+        "$flags.techbros_rebuffed = true",
+        "$humiliation += 2"
+      ]
+    },
+    {
+      "label": "Give your real first name only",
+      "target": "techbros_spill",
+      "effects": [
+        "$humiliation += 4"
+      ]
+    },
+    {
+      "label": "Engage and give more information",
+      "target": "techbros_spill",
+      "effects": [
+        "$humiliation += 7",
+        "$corruption += 3",
+        "$flags.techbros_has_contact = true"
+      ]
+    },
+    {
+      "label": "Try to flag a flight attendant",
+      "target": "techbros_spill",
+      "effects": [
+        "$humiliation += 3",
+        "$flags.techbros_interrupted = true"
+      ]
+    }
+  ]
+}
