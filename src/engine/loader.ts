@@ -17,11 +17,15 @@ export function resolveMediaSrc(src: string): string {
   if (src in mediaRegistry) {
     return mediaRegistry[src];
   }
+  if (src.startsWith('/stories/')) {
+    const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+    return `${base}${src}`;
+  }
   return src;
 }
 
 export function loadStory(): LoadedStory {
-  const config = storyConfigJson as StoryConfig;
+  const config = storyConfigJson as unknown as StoryConfig;
   const scenes: Record<string, Scene> = {};
   const diagnostics: StoryDiagnostic[] = [];
 
@@ -60,6 +64,15 @@ export function loadStory(): LoadedStory {
           sceneId: scene.id,
           severity: 'warning',
           message: `Choice "${choice.label}" points to missing scene "${choice.target}".`,
+        });
+      }
+    }
+    for (const block of scene.blocks ?? []) {
+      if (block.type === 'input' && block.target && !scenes[block.target]) {
+        diagnostics.push({
+          sceneId: scene.id,
+          severity: 'warning',
+          message: `Input "${block.label}" points to missing scene "${block.target}".`,
         });
       }
     }
