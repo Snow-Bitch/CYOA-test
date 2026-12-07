@@ -5,18 +5,18 @@
   "blocks": [
     {
       "type": "text",
-      "content": "The woman behind the reception desk is new. Young, polished, the kind of corporate pretty that looks like it was assembled from a style guide. Her nameplate reads *Mira*. She looks up with a practiced smile that doesn’t quite reach her eyes.\n\n\"Good morning. Badge issue?\"\n\nYou explain. She types something, then frowns at her screen.\n\n\"Your access was flagged overnight. I can issue a temporary day pass, but I’ll need your full legal name for the system.\"\n\nShe turns the tablet toward you. A clean text field waits."
+      "content": "The woman behind the reception desk is new. Young, polished, the kind of corporate pretty that looks like it was assembled from a style guide. Her nameplate reads *Mira*. She looks up with a practiced smile that doesn’t quite reach her eyes.\n\n\"Good morning. Badge issue?\"\n\nYou explain. She types something, then frowns at her screen.\n\n\"Your access was flagged overnight. I can issue a temporary day pass, but I’ll need your full legal name for the system. First name first.\""
     },
     {
       "type": "input",
-      "var": "name",
-      "label": "Full legal name",
-      "placeholder": "e.g. Alex Mercer",
-      "helpText": "This name will be used throughout the story.",
+      "var": "firstName",
+      "label": "First name",
+      "placeholder": "e.g. Alex",
+      "helpText": "Your legal first name.",
       "required": true,
-      "maxLength": 40,
-      "submitLabel": "Submit Name",
-      "target": "reception_archetype"
+      "maxLength": 24,
+      "submitLabel": "Continue",
+      "target": "reception_lastname"
     }
   ],
   "choices": []

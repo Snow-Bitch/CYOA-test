@@ -1,0 +1,20 @@
+{
+  "id": "reception_name_confirm",
+  "title": "Reception Desk",
+  "chapter": "Day 0 · Morning",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "Mira finishes typing and the printer behind her starts to whine.\n\n\"{{firstName}} {{lastName}}. Temporary pass will be ready in a moment. Policy says I have to ask a couple of verification questions while it prints.\""
+    }
+  ],
+  "choices": [
+    {
+      "label": "Wait while it prints",
+      "target": "reception_archetype",
+      "effects": [
+        "$name = $firstName"
+      ]
+    }
+  ]
+}

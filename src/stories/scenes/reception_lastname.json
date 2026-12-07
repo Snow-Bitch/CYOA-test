@@ -1,0 +1,23 @@
+{
+  "id": "reception_lastname",
+  "title": "Reception Desk",
+  "chapter": "Day 0 · Morning",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "Mira types the first name in without comment, then looks up again.\n\n\"And last name?\""
+    },
+    {
+      "type": "input",
+      "var": "lastName",
+      "label": "Last name",
+      "placeholder": "e.g. Mercer",
+      "helpText": "Your legal last name.",
+      "required": true,
+      "maxLength": 24,
+      "submitLabel": "Submit",
+      "target": "reception_name_confirm"
+    }
+  ],
+  "choices": []
+}
