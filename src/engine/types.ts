@@ -58,6 +58,21 @@ export type SceneBlock =
       type: 'divider';
       label?: string;
       condition?: ConditionRule;
+    }
+  | {
+      type: 'input';
+      var: string;
+      label: string;
+      placeholder?: string;
+      defaultValue?: string;
+      helpText?: string;
+      multiline?: boolean;
+      maxLength?: number;
+      required?: boolean;
+      submitLabel?: string;
+      target?: string;
+      effects?: VariableOperation[];
+      condition?: ConditionRule;
     };
 
 export interface SceneChoice {

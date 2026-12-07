@@ -177,12 +177,17 @@ export function enterScene(
     vars = applyOperations(targetScene.onEnter, vars, nextVisits);
   }
 
-  // Run inline <<set ...>> directives on visible blocks so state is finalized in the snapshot
+  // Run inline <<set ...>> directives and initialize unset input defaults on visible blocks
   for (const block of targetScene.blocks) {
     if (!evaluateCondition(block.condition, vars, nextVisits)) continue;
     if (block.type === 'text' || block.type === 'note') {
       const res = processPassageDirectives(block.content, vars, nextVisits);
       vars = res.variables;
+    } else if (block.type === 'input' && block.defaultValue !== undefined) {
+      const cleanKey = block.var.startsWith('$') ? block.var.slice(1) : block.var;
+      if (cleanKey && vars[cleanKey] === undefined) {
+        vars[cleanKey] = block.defaultValue;
+      }
     }
   }
 
@@ -195,7 +200,7 @@ export function enterScene(
 }
 
 export function formatVariableValue(val: VariableValue | undefined): string {
-  if (val === undefined) return '—';
+  if (val === undefined || val === '') return '—';
   if (typeof val === 'boolean') return val ? 'Yes' : 'No';
   if (Array.isArray(val)) return val.length === 0 ? 'Empty' : val.join(', ');
   return String(val);
