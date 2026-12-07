@@ -1,0 +1,21 @@
+{
+  "id": "day1_clothes",
+  "title": "Recovery Suite",
+  "chapter": "Day 1 · Morning",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "One of the assistants returns with a folded set of clothes and a small travel bag. Everything is already sized.\n\n<<if $appearancePreset eq \"ryan_pink\">>The outfit is soft, short, and fitted in ways that make the new proportions obvious. Cute first, professional second, and only barely.<<elseif $appearancePreset eq \"company_blonde\">>A structured blouse and a fitted skirt. Travel-appropriate, camera-ready, and cut to make the body look intentional under convention lighting.<<else>>Practical pieces that still have to accommodate a chest and hips you did not have yesterday. The most neutral option the company was willing to issue.<<endif>>\n\nPutting them on is its own small confrontation. Hooks, straps, the way fabric sits on breasts, the absence of any structure that used to belong to male clothing. When you are done, Dr. Voss gives you a final glance over the tablet.\n\n\"Functional clearance is complete. A car is downstairs to take you to the airport. Your colleague is already en route and will meet you there. Travel documents are in the bag.\"\n\nShe pauses at the door.\n\n\"The changes are stable. Do not attempt to reverse or modify anything on your own. We will see you after the convention for the scheduled evaluation.\"\n\nThen she is gone. The assistants follow. The suite is quiet again except for the sound of your own unfamiliar breathing."
+    }
+  ],
+  "choices": [
+    {
+      "label": "Take the bag and go downstairs",
+      "target": "day1_to_airport",
+      "effects": [
+        "$currentOutfit = $wardrobeStyle",
+        "$publicExposure += 2"
+      ]
+    }
+  ]
+}

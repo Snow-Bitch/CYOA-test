@@ -1,0 +1,22 @@
+{
+  "id": "day1_to_airport",
+  "title": "Company Car",
+  "chapter": "Day 1 · Morning",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "The car is waiting at the curb with a driver who does not ask questions. The ride to the airport is quiet. Every stoplight gives you another reflected fragment of the new face in the window. The clothes move when you breathe. The seatbelt sits differently across a chest that did not exist yesterday.\n\nBy the time the terminal comes into view, the fact of the body has stopped being theoretical. It is simply what is going to walk through security and board a plane.\n\nRyan is already there when you step out at departures, carry-on at his feet, phone in one hand. He looks up. For a moment he does not say anything. He just takes in the finished result in daylight, in clothes, standing on a public curb.\n\nThen he smiles — small, controlled, and thoroughly satisfied.\n\n\"There she is,\" he says. \"On time. Let’s go. Security line’s moving.\""
+    }
+  ],
+  "choices": [
+    {
+      "label": "Follow him into the terminal",
+      "target": "airport_security",
+      "effects": [
+        "$ryanDominance += 4",
+        "$humiliation += 4",
+        "$arousal += 2"
+      ]
+    }
+  ]
+}
