@@ -1,0 +1,33 @@
+{
+  "id": "lobby",
+  "title": "Aether Dynamics — Main Lobby",
+  "chapter": "Day 0 · Morning",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "The glass doors of Aether Dynamics slide shut behind you with a soft hydraulic sigh. Cool, filtered air carries the faint scent of citrus cleaner and expensive electronics. The lobby is all pale stone, brushed steel, and floor-to-ceiling windows that turn the early morning light into something clinical.\n\nYour badge hangs around your neck the same way it has every morning for the last three years. Senior systems engineer. One of the two people in the building who can still debug the core inference stack without looking at the documentation.\n\nYou swipe it at the turnstile.\n\n*Denied.*\n\nA low red pulse. The barrier stays locked. You try again, slower. Same result."
+    },
+    {
+      "type": "divider",
+      "label": "What do you do?"
+    }
+  ],
+  "choices": [
+    {
+      "label": "Keep swiping, harder",
+      "target": "lobby_swipe",
+      "effects": [
+        "$humiliation += 3",
+        "$flags.lobby_swipe_fail = true"
+      ]
+    },
+    {
+      "label": "Wave the security guard over",
+      "target": "lobby_guard"
+    },
+    {
+      "label": "Go straight to reception without making a scene",
+      "target": "reception"
+    }
+  ]
+}
