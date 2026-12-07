@@ -92,6 +92,17 @@ Current gold: {{gold}}`}
 }`}
             </pre>
           </section>
+
+          <section className="space-y-2">
+            <h3 className="font-display text-base font-semibold">5. Text Formatting</h3>
+            <p className="text-xs text-[var(--cyoa-text-secondary)]">
+              Use inline tags like <code className="font-mono-code">[red]...[/red]</code>, <code className="font-mono-code">[lg]...[/lg]</code>, <code className="font-mono-code">[sm]...[/sm]</code>, <code className="font-mono-code">**bold**</code>, <code className="font-mono-code">*italic*</code>, <code className="font-mono-code">__underline__</code>, or <code className="font-mono-code">[style color=red size=lg bold]...[/style]</code>, or add a <code className="font-mono-code">"style"</code> object on any text or note block.
+            </p>
+            <pre className="font-mono-code overflow-x-auto rounded-xl border border-[var(--cyoa-border)] bg-[var(--cyoa-surface)] p-3.5 text-xs leading-relaxed text-[var(--cyoa-text)]">
+{`[red]**Denied.**[/red] [sm][muted]Badge #402 invalid[/muted][/sm]
+[style color=blue size=xl bold]Chapter Two[/style]`}
+            </pre>
+          </section>
         </div>
       </div>
     </div>

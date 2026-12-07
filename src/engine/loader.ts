@@ -25,7 +25,7 @@ export function resolveMediaSrc(src: string): string {
 }
 
 export function loadStory(): LoadedStory {
-  const config = storyConfigJson as StoryConfig;
+  const config = storyConfigJson as unknown as StoryConfig;
   const scenes: Record<string, Scene> = {};
   const diagnostics: StoryDiagnostic[] = [];
 

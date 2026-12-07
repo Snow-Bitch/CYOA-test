@@ -299,7 +299,71 @@ Add an `"input"` block anywhere inside a scene's `"blocks"` array to let players
 
 ---
 
-## 7. Testing Your Scenes in the App
+## 7. Text Formatting in Scenes
+
+You can control text color, weight, italics, size, alignment, and font family inside any `"text"` or `"note"` block using **inline formatting tags** or a **block-level `"style"` object**.
+
+### A. Inline Markdown & Headings
+| Syntax | Result |
+| :--- | :--- |
+| `**bold text**` | **Bold** |
+| `*italic text*` | *Italic* |
+| `__underlined text__` | Underlined |
+| `~~struck text~~` | ~~Strikethrough~~ |
+| `` `monospace` `` | Inline code styling |
+| `# Heading` / `## Subheading` / `### Small Heading` | Display serif headings on their own paragraph |
+
+### B. Inline Color, Size & Style Tags
+Wrap any phrase inside `[tag]...[/tag]`—tags can be nested together (for example, `[red]**Denied.**[/red]` or `[lg][blue]Chapter Two[/blue][/lg]`):
+
+- **Theme-Aware Colors** (automatically adjust contrast across Light, Sepia, and Dark modes):
+  - `[red]...[/red]` (also `[crimson]`), `[blue]...[/blue]`, `[green]...[/green]`
+  - `[amber]...[/amber]` (also `[gold]`, `[yellow]`), `[purple]...[/purple]` (also `[violet]`), `[pink]...[/pink]` (also `[rose]`)
+  - `[muted]...[/muted]` (also `[gray]`), `[accent]...[/accent]` (uses the current theme accent)
+  - Custom colors: `[color=#e11d48]...[/color]` or `[color=rgb(220, 38, 38)]...[/color]`
+- **Text Size Presets & Custom Sizes:**
+  - Smaller: `[xs]...[/xs]` (`0.78em`), `[sm]...[/sm]` or `[small]...[/small]` (`0.875em`)
+  - Larger: `[lg]...[/lg]` or `[large]...[/large]` (`1.2em`), `[xl]...[/xl]` or `[huge]...[/huge]` (`1.45em`), `[2xl]...[/2xl]` (`1.75em`)
+  - Custom sizes: `[size=lg]...[/size]`, `[size=20px]...[/size]`, `[size=1.35em]...[/size]`
+- **Font, Emphasis & Alignment Tags:**
+  - `[b]...[/b]`, `[i]...[/i]`, `[u]...[/u]`, `[s]...[/s]`
+  - `[mono]...[/mono]` (monospace), `[serif]...[/serif]` (display serif), `[highlight]...[/highlight]`
+  - Paragraph alignment: `[center]...[/center]`, `[right]...[/right]`
+
+### C. Combined `[style ...]` Tag
+Apply multiple properties in one tag:
+```text
+[style color=red size=lg bold]ACCESS DENIED[/style]
+[style color=#2563eb size=1.15em italic]System calibration complete.[/style]
+```
+
+### D. Block-Level `"style"` Object
+Style an entire `"text"` or `"note"` block in JSON without wrapping every paragraph in tags:
+```json
+{
+  "type": "text",
+  "content": "Badge verification failed. Report to reception immediately.",
+  "style": {
+    "color": "red",
+    "size": "lg",
+    "align": "center",
+    "bold": true,
+    "italic": false,
+    "underline": false,
+    "font": "mono"
+  }
+}
+```
+Supported `"style"` fields:
+- `color`: Any named color (`"red"`, `"blue"`, `"green"`, `"amber"`, `"purple"`, `"pink"`, `"muted"`, `"accent"`) or hex/rgb/hsl color.
+- `size`: `"xs"`, `"sm"`, `"md"`, `"lg"`, `"xl"`, `"2xl"`, or CSS size like `"22px"` / `"1.3em"`.
+- `align`: `"left"`, `"center"`, or `"right"`.
+- `bold`, `italic`, `underline`: `true` or `false`.
+- `font`: `"sans"`, `"serif"`, or `"mono"`.
+
+---
+
+## 8. Testing Your Scenes in the App
 
 1. Run `npm run dev` to launch the app on port `3000`.
 2. Open **Variables & Scenes** in the left sidebar to inspect all live variables, create/modify test variables on the fly, check for broken choice links, and jump directly to any scene in `src/stories/scenes/`.

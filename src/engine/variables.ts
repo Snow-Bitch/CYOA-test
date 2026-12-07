@@ -203,5 +203,9 @@ export function formatVariableValue(val: VariableValue | undefined): string {
   if (val === undefined || val === '') return '—';
   if (typeof val === 'boolean') return val ? 'Yes' : 'No';
   if (Array.isArray(val)) return val.length === 0 ? 'Empty' : val.join(', ');
+  if (typeof val === 'object') {
+    const keys = Object.keys(val);
+    return keys.length === 0 ? 'Empty' : JSON.stringify(val);
+  }
   return String(val);
 }

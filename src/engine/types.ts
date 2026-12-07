@@ -1,6 +1,10 @@
 export type ThemeMode = 'light' | 'sepia' | 'dark';
 
-export type VariableValue = string | number | boolean | string[];
+export interface VariableMap {
+  [key: string]: VariableValue;
+}
+
+export type VariableValue = string | number | boolean | string[] | VariableMap;
 
 export type VariableStore = Record<string, VariableValue>;
 
@@ -33,10 +37,21 @@ export interface SceneImageAsset {
   aspect?: ImageAspect;
 }
 
+export interface TextBlockStyle {
+  color?: string;
+  size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | string;
+  align?: 'left' | 'center' | 'right';
+  bold?: boolean;
+  italic?: boolean;
+  underline?: boolean;
+  font?: 'sans' | 'serif' | 'mono';
+}
+
 export type SceneBlock =
   | {
       type: 'text';
       content: string;
+      style?: TextBlockStyle;
       condition?: ConditionRule;
     }
   | {
@@ -52,6 +67,7 @@ export type SceneBlock =
       type: 'note';
       title?: string;
       content: string;
+      style?: TextBlockStyle;
       condition?: ConditionRule;
     }
   | {

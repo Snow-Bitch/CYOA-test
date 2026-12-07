@@ -97,6 +97,7 @@ export const PassageView: React.FC<PassageViewProps> = ({
                 content={block.content}
                 variables={variables}
                 visits={visits}
+                blockStyle={block.style}
                 onZoomImage={onZoomImage}
               />
             );
@@ -132,6 +133,7 @@ export const PassageView: React.FC<PassageViewProps> = ({
                     content={block.content}
                     variables={variables}
                     visits={visits}
+                    blockStyle={block.style}
                     onZoomImage={onZoomImage}
                   />
                 </div>
