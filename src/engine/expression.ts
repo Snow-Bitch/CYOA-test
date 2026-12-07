@@ -4,10 +4,22 @@ function stripDollar(name: string): string {
   return name.startsWith('$') ? name.slice(1) : name;
 }
 
+function deepCloneValue(val: VariableValue): VariableValue {
+  if (Array.isArray(val)) return [...val];
+  if (typeof val === 'object' && val !== null) {
+    const copy: Record<string, VariableValue> = {};
+    for (const [k, v] of Object.entries(val)) {
+      copy[k] = deepCloneValue(v);
+    }
+    return copy;
+  }
+  return val;
+}
+
 export function cloneVariables(vars: VariableStore): VariableStore {
   const next: VariableStore = {};
   for (const [key, val] of Object.entries(vars)) {
-    next[key] = Array.isArray(val) ? [...val] : val;
+    next[key] = deepCloneValue(val);
   }
   return next;
 }
@@ -38,6 +50,54 @@ function parseLiteral(raw: string): VariableValue | undefined {
   return undefined;
 }
 
+function getByPath(variables: VariableStore, path: string): VariableValue | undefined {
+  if (path in variables) return variables[path];
+  if (!path.includes('.')) return undefined;
+  const parts = path.split('.');
+  let current: unknown = variables;
+  for (const part of parts) {
+    if (typeof current !== 'object' || current === null || Array.isArray(current)) {
+      return undefined;
+    }
+    current = (current as Record<string, unknown>)[part];
+  }
+  return current as VariableValue | undefined;
+}
+
+function setByPath(variables: VariableStore, path: string, value: VariableValue): void {
+  if (!path.includes('.')) {
+    variables[path] = value;
+    return;
+  }
+  const parts = path.split('.');
+  let current: Record<string, VariableValue> = variables;
+  for (let i = 0; i < parts.length - 1; i++) {
+    const key = parts[i];
+    const existing = current[key];
+    if (typeof existing !== 'object' || existing === null || Array.isArray(existing)) {
+      current[key] = {};
+    }
+    current = current[key] as Record<string, VariableValue>;
+  }
+  current[parts[parts.length - 1]] = value;
+}
+
+function deleteByPath(variables: VariableStore, path: string): void {
+  if (!path.includes('.')) {
+    delete variables[path];
+    return;
+  }
+  const parts = path.split('.');
+  let current: unknown = variables;
+  for (let i = 0; i < parts.length - 1; i++) {
+    if (typeof current !== 'object' || current === null || Array.isArray(current)) return;
+    current = (current as Record<string, unknown>)[parts[i]];
+  }
+  if (typeof current === 'object' && current !== null && !Array.isArray(current)) {
+    delete (current as Record<string, unknown>)[parts[parts.length - 1]];
+  }
+}
+
 export function resolveIdentifier(
   rawName: string,
   variables: VariableStore,
@@ -52,14 +112,14 @@ export function resolveIdentifier(
 
   if (clean.endsWith('.length')) {
     const base = clean.slice(0, -'.length'.length);
-    const val = variables[base];
+    const val = getByPath(variables, base);
     if (Array.isArray(val) || typeof val === 'string') {
       return val.length;
     }
     return 0;
   }
 
-  return variables[clean];
+  return getByPath(variables, clean);
 }
 
 function resolveValueOrIdentifier(
@@ -78,6 +138,7 @@ export function isTruthy(val: VariableValue | undefined): boolean {
   if (typeof val === 'number') return val !== 0;
   if (typeof val === 'string') return val.length > 0;
   if (Array.isArray(val)) return val.length > 0;
+  if (typeof val === 'object') return Object.keys(val).length > 0;
   return Boolean(val);
 }
 
@@ -248,46 +309,51 @@ export function applyStatementString(
   if (!trimmed) return next;
 
   // unset $var
-  const unsetMatch = trimmed.match(/^unset\s+(\$?[a-zA-Z_][a-zA-Z0-9_]*)$/);
+  const unsetMatch = trimmed.match(/^unset\s+(\$?[a-zA-Z_][a-zA-Z0-9_.]*)$/);
   if (unsetMatch) {
-    delete next[stripDollar(unsetMatch[1])];
+    deleteByPath(next, stripDollar(unsetMatch[1]));
     return next;
   }
 
   // $arr.push("val") or $arr.remove("val")
-  const arrMethod = trimmed.match(/^(\$?[a-zA-Z_][a-zA-Z0-9_]*)\.(push|remove)\((.+)\)$/);
+  const arrMethod = trimmed.match(/^(\$?[a-zA-Z_][a-zA-Z0-9_.]*)\.(push|remove)\((.+)\)$/);
   if (arrMethod) {
     const varName = stripDollar(arrMethod[1]);
     const method = arrMethod[2];
     const argVal = resolveValueOrIdentifier(arrMethod[3], next, visits);
     const item = String(argVal ?? '');
-    const current = Array.isArray(next[varName]) ? [...(next[varName] as string[])] : [];
+    const existing = getByPath(next, varName);
+    const current = Array.isArray(existing) ? [...existing] : [];
     if (method === 'push') {
       if (!current.includes(item)) current.push(item);
-      next[varName] = current;
+      setByPath(next, varName, current);
     } else {
-      next[varName] = current.filter((x) => x !== item);
+      setByPath(
+        next,
+        varName,
+        current.filter((x) => x !== item)
+      );
     }
     return next;
   }
 
   // Compound numeric assignment: +=, -=, *=
-  const compoundMatch = trimmed.match(/^(\$?[a-zA-Z_][a-zA-Z0-9_]*)\s*(\+=|-=|\*=)\s*(.+)$/);
+  const compoundMatch = trimmed.match(/^(\$?[a-zA-Z_][a-zA-Z0-9_.]*)\s*(\+=|-=|\*=)\s*(.+)$/);
   if (compoundMatch) {
     const varName = stripDollar(compoundMatch[1]);
     const op = compoundMatch[2];
     const rhsVal = Number(resolveValueOrIdentifier(compoundMatch[3], next, visits) ?? 0);
-    const curVal = Number(next[varName] ?? 0);
+    const curVal = Number(getByPath(next, varName) ?? 0);
     if (!Number.isNaN(rhsVal)) {
-      if (op === '+=') next[varName] = curVal + rhsVal;
-      else if (op === '-=') next[varName] = curVal - rhsVal;
-      else if (op === '*=') next[varName] = curVal * rhsVal;
+      if (op === '+=') setByPath(next, varName, curVal + rhsVal);
+      else if (op === '-=') setByPath(next, varName, curVal - rhsVal);
+      else if (op === '*=') setByPath(next, varName, curVal * rhsVal);
     }
     return next;
   }
 
   // Simple assignment: $var = expr
-  const assignMatch = trimmed.match(/^(\$?[a-zA-Z_][a-zA-Z0-9_]*)\s*=\s*(.+)$/);
+  const assignMatch = trimmed.match(/^(\$?[a-zA-Z_][a-zA-Z0-9_.]*)\s*=\s*(.+)$/);
   if (assignMatch) {
     const varName = stripDollar(assignMatch[1]);
     const rhsRaw = assignMatch[2].trim();
@@ -295,7 +361,7 @@ export function applyStatementString(
     // Toggle check: !$var or not $var
     if (rhsRaw.startsWith('!') || /^not\s+/i.test(rhsRaw)) {
       const target = rhsRaw.replace(/^(!|not\s+)/i, '').trim();
-      next[varName] = !isTruthy(resolveValueOrIdentifier(target, next, visits));
+      setByPath(next, varName, !isTruthy(resolveValueOrIdentifier(target, next, visits)));
       return next;
     }
 
@@ -307,16 +373,16 @@ export function applyStatementString(
       if (typeof left === 'number' || typeof right === 'number') {
         const lNum = Number(left ?? 0);
         const rNum = Number(right ?? 0);
-        if (arithMatch[2] === '+') next[varName] = lNum + rNum;
-        else if (arithMatch[2] === '-') next[varName] = lNum - rNum;
-        else if (arithMatch[2] === '*') next[varName] = lNum * rNum;
+        if (arithMatch[2] === '+') setByPath(next, varName, lNum + rNum);
+        else if (arithMatch[2] === '-') setByPath(next, varName, lNum - rNum);
+        else if (arithMatch[2] === '*') setByPath(next, varName, lNum * rNum);
         return next;
       }
     }
 
     const val = resolveValueOrIdentifier(rhsRaw, next, visits);
     if (val !== undefined) {
-      next[varName] = Array.isArray(val) ? [...val] : val;
+      setByPath(next, varName, deepCloneValue(val));
     }
   }
 
@@ -335,9 +401,9 @@ export function interpolateText(
     const trimmed = expr.trim();
 
     // Support {{arr.join(", ")}}
-    const joinMatch = trimmed.match(/^(\$?[a-zA-Z_][a-zA-Z0-9_]*)\.join\((['"])(.*?)\2\)$/);
+    const joinMatch = trimmed.match(/^(\$?[a-zA-Z_][a-zA-Z0-9_.]*)\.join\((['"])(.*?)\2\)$/);
     if (joinMatch) {
-      const val = variables[stripDollar(joinMatch[1])];
+      const val = getByPath(variables, stripDollar(joinMatch[1]));
       if (Array.isArray(val)) {
         return val.length > 0 ? val.join(joinMatch[3]) : 'none';
       }
@@ -347,6 +413,7 @@ export function interpolateText(
     const resolved = resolveOperand(trimmed, variables, visits);
     if (resolved === undefined) return '';
     if (Array.isArray(resolved)) return resolved.join(', ');
+    if (typeof resolved === 'object') return JSON.stringify(resolved);
     return String(resolved);
   });
 }

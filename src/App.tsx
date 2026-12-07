@@ -1,13 +1,14 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Menu, Moon, ScrollText, Sun } from 'lucide-react';
 import { loadStory } from './engine/loader';
-import { enterScene } from './engine/variables';
+import { applyOperations, enterScene } from './engine/variables';
 import { cloneVariables } from './engine/expression';
 import type {
   HistoryFrame,
   SaveSlot,
   SceneChoice,
   ThemeMode,
+  VariableOperation,
   VariableValue,
 } from './engine/types';
 import { AuthorGuideModal } from './components/AuthorGuideModal';
@@ -305,6 +306,46 @@ export function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleSubmitInputBlock = (
+    key: string,
+    value: string,
+    effects?: VariableOperation[],
+    target?: string
+  ) => {
+    const baseVars = {
+      ...cloneVariables(currentFrame.variables),
+      [key]: value,
+    };
+    const updatedVars = applyOperations(effects, baseVars, currentFrame.visits);
+
+    if (target && scenes[target]) {
+      const targetScene = scenes[target];
+      const nextFrame = enterScene(
+        targetScene,
+        updatedVars,
+        currentFrame.visits,
+        currentFrame.step
+      );
+      const truncated = timeline.history.slice(0, timeline.index + 1);
+      setTimeline({
+        history: [...truncated, nextFrame],
+        index: truncated.length,
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    setTimeline((prev) => {
+      const nextHistory = [...prev.history];
+      const active = nextHistory[prev.index];
+      nextHistory[prev.index] = {
+        ...active,
+        variables: updatedVars,
+      };
+      return { ...prev, history: nextHistory };
+    });
+  };
+
   const cycleMobileTheme = () => {
     const order: ThemeMode[] = ['light', 'sepia', 'dark'];
     const idx = order.indexOf(theme);
@@ -387,6 +428,8 @@ export function App() {
               fontSize={fontSize}
               canGoBack={timeline.index > 0}
               onSelectChoice={handleSelectChoice}
+              onChangeVariable={handleSetVariable}
+              onSubmitInputBlock={handleSubmitInputBlock}
               onGoBack={handleGoBack}
               onRestart={handleRestart}
               onZoomImage={(src, alt, caption) => setLightboxImage({ src, alt, caption })}

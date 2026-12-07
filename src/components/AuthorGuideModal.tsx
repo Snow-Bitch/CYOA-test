@@ -76,6 +76,33 @@ export const AuthorGuideModal: React.FC<AuthorGuideModalProps> = ({ open, onClos
 Current gold: {{gold}}`}
             </pre>
           </section>
+
+          <section className="space-y-2">
+            <h3 className="font-display text-base font-semibold">4. Free Text Input Into Variables</h3>
+            <p className="text-xs text-[var(--cyoa-text-secondary)]">
+              Add an <code className="font-mono-code">{'{ "type": "input" }'}</code> block to save player-typed text directly into any variable (supports <code className="font-mono-code">multiline</code>, <code className="font-mono-code">required</code>, <code className="font-mono-code">submitLabel</code>, and optional <code className="font-mono-code">target</code> scene jump).
+            </p>
+            <pre className="font-mono-code overflow-x-auto rounded-xl border border-[var(--cyoa-border)] bg-[var(--cyoa-surface)] p-3.5 text-xs leading-relaxed text-[var(--cyoa-text)]">
+{`{
+  "type": "input",
+  "var": "playerName",
+  "label": "Enter your name",
+  "placeholder": "e.g., Clara Vance",
+  "submitLabel": "Confirm"
+}`}
+            </pre>
+          </section>
+
+          <section className="space-y-2">
+            <h3 className="font-display text-base font-semibold">5. Text Formatting</h3>
+            <p className="text-xs text-[var(--cyoa-text-secondary)]">
+              Use inline tags like <code className="font-mono-code">[red]...[/red]</code>, <code className="font-mono-code">[lg]...[/lg]</code>, <code className="font-mono-code">[sm]...[/sm]</code>, <code className="font-mono-code">**bold**</code>, <code className="font-mono-code">*italic*</code>, <code className="font-mono-code">__underline__</code>, or <code className="font-mono-code">[style color=red size=lg bold]...[/style]</code>, or add a <code className="font-mono-code">"style"</code> object on any text or note block.
+            </p>
+            <pre className="font-mono-code overflow-x-auto rounded-xl border border-[var(--cyoa-border)] bg-[var(--cyoa-surface)] p-3.5 text-xs leading-relaxed text-[var(--cyoa-text)]">
+{`[red]**Denied.**[/red] [sm][muted]Badge #402 invalid[/muted][/sm]
+[style color=blue size=xl bold]Chapter Two[/style]`}
+            </pre>
+          </section>
         </div>
       </div>
     </div>

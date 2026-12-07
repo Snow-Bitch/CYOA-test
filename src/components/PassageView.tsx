@@ -2,9 +2,10 @@ import React from 'react';
 import { ArrowRight, Lock, RotateCcw, Undo2 } from 'lucide-react';
 import { interpolateText } from '../engine/expression';
 import { evaluateCondition } from '../engine/variables';
-import type { Scene, SceneChoice, VariableStore } from '../engine/types';
+import type { Scene, SceneChoice, VariableOperation, VariableStore } from '../engine/types';
 import { RichText } from './RichText';
 import { SceneImage } from './SceneImage';
+import { SceneInput } from './SceneInput';
 
 interface PassageViewProps {
   scene: Scene;
@@ -13,6 +14,13 @@ interface PassageViewProps {
   fontSize: 'sm' | 'md' | 'lg';
   canGoBack: boolean;
   onSelectChoice: (choice: SceneChoice) => void;
+  onChangeVariable: (key: string, value: string) => void;
+  onSubmitInputBlock: (
+    key: string,
+    value: string,
+    effects?: VariableOperation[],
+    target?: string
+  ) => void;
   onGoBack: () => void;
   onRestart: () => void;
   onZoomImage: (src: string, alt: string, caption?: string) => void;
@@ -31,6 +39,8 @@ export const PassageView: React.FC<PassageViewProps> = ({
   fontSize,
   canGoBack,
   onSelectChoice,
+  onChangeVariable,
+  onSubmitInputBlock,
   onGoBack,
   onRestart,
   onZoomImage,
@@ -87,6 +97,7 @@ export const PassageView: React.FC<PassageViewProps> = ({
                 content={block.content}
                 variables={variables}
                 visits={visits}
+                blockStyle={block.style}
                 onZoomImage={onZoomImage}
               />
             );
@@ -122,6 +133,7 @@ export const PassageView: React.FC<PassageViewProps> = ({
                     content={block.content}
                     variables={variables}
                     visits={visits}
+                    blockStyle={block.style}
                     onZoomImage={onZoomImage}
                   />
                 </div>
@@ -140,6 +152,19 @@ export const PassageView: React.FC<PassageViewProps> = ({
                 )}
                 <div className="h-px flex-1 bg-[var(--cyoa-border)]" />
               </div>
+            );
+          }
+
+          if (block.type === 'input') {
+            return (
+              <SceneInput
+                key={index}
+                block={block}
+                variables={variables}
+                visits={visits}
+                onChangeVariable={onChangeVariable}
+                onSubmitBlock={onSubmitInputBlock}
+              />
             );
           }
 
