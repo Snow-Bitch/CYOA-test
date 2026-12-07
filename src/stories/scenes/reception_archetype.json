@@ -1,0 +1,59 @@
+{
+  "id": "reception_archetype",
+  "title": "Reception Desk",
+  "chapter": "Day 0 · Morning",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "Mira takes the tablet back and starts the day-pass print. The little machine whirrs. While it works she glances up at you, curious in that mild, professional way receptionists perfect.\n\n\"Long week ahead? Convention prep is eating everyone alive upstairs.\"\n\nShe says it lightly, making conversation the way people do when the silence would otherwise feel awkward. The pass is still printing."
+    },
+    {
+      "type": "divider",
+      "label": "How do you answer?"
+    }
+  ],
+  "choices": [
+    {
+      "label": "Flirt a little — give her a crooked smile and something charming",
+      "target": "archetype_flirt",
+      "effects": [
+        "$archetype = \"flirt\"",
+        "$libido += 5",
+        "$charisma += 4",
+        "$arousal += 3",
+        "$flags.archetype_flirt = true"
+      ]
+    },
+    {
+      "label": "Keep it quiet and a little awkward",
+      "target": "archetype_shy",
+      "effects": [
+        "$archetype = \"shy\"",
+        "$subservience += 6",
+        "$cuteness += 5",
+        "$submission += 4",
+        "$charisma -= 3",
+        "$flags.archetype_shy = true"
+      ]
+    },
+    {
+      "label": "Make a dry, slightly sexist comment about the new hire quotas",
+      "target": "archetype_misogyny",
+      "effects": [
+        "$archetype = \"misogyny\"",
+        "$corruption += 8",
+        "$charisma -= 5",
+        "$companyStanding -= 4",
+        "$flags.archetype_misogyny = true"
+      ]
+    },
+    {
+      "label": "Stay professional and neutral",
+      "target": "archetype_normal",
+      "effects": [
+        "$archetype = \"normal\"",
+        "$flags.archetype_normal = true"
+      ]
+    }
+  ]
+}
