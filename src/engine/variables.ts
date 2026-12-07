@@ -11,6 +11,7 @@ import type {
 import {
   applyStatementString,
   cloneVariables,
+  createSeededRng,
   evaluateConditionString,
   isTruthy,
   processPassageDirectives,
@@ -60,14 +61,15 @@ export function evaluateStructuredCondition(
 export function evaluateCondition(
   rule: ConditionRule | undefined,
   variables: VariableStore,
-  visits: Record<string, number>
+  visits: Record<string, number>,
+  rng: () => number = Math.random
 ): boolean {
   if (!rule) return true;
   if (typeof rule === 'string') {
-    return evaluateConditionString(rule, variables, visits);
+    return evaluateConditionString(rule, variables, visits, rng);
   }
   if (Array.isArray(rule)) {
-    return rule.every((item) => evaluateCondition(item, variables, visits));
+    return rule.every((item) => evaluateCondition(item, variables, visits, rng));
   }
   return evaluateStructuredCondition(rule, variables);
 }
@@ -121,7 +123,8 @@ export function applyStructuredOperation(
 export function applyOperations(
   operations: VariableOperation[] | undefined,
   variables: VariableStore,
-  visits: Record<string, number>
+  visits: Record<string, number>,
+  rng: () => number = Math.random
 ): VariableStore {
   if (!operations || operations.length === 0) return cloneVariables(variables);
 
@@ -129,17 +132,17 @@ export function applyOperations(
   for (const op of operations) {
     if (typeof op === 'string') {
       const trimmed = op.trim();
-      const condWrap = trimmed.match(/^<<if\s+([^>]+)>>([\s\S]+)<<\/if>>$/i);
+      const condWrap = trimmed.match(/^<<if\s+([^>]+)>>([\s\S]+)<<(?:\/if|endif)>>$/i);
       if (condWrap) {
         const [, condExpr, innerStmt] = condWrap;
-        if (evaluateConditionString(condExpr, next, visits)) {
-          next = applyStatementString(innerStmt, next, visits);
+        if (evaluateConditionString(condExpr, next, visits, rng)) {
+          next = applyStatementString(innerStmt, next, visits, rng);
         }
       } else {
-        next = applyStatementString(trimmed, next, visits);
+        next = applyStatementString(trimmed, next, visits, rng);
       }
     } else {
-      if (op.condition && !evaluateCondition(op.condition, next, visits)) {
+      if (op.condition && !evaluateCondition(op.condition, next, visits, rng)) {
         continue;
       }
       next = applyStructuredOperation(op, next);
@@ -177,11 +180,15 @@ export function enterScene(
     vars = applyOperations(targetScene.onEnter, vars, nextVisits);
   }
 
+  const seed = Math.floor(Math.random() * 0x7fffffff) + 1;
+
   // Run inline <<set ...>> directives and initialize unset input defaults on visible blocks
-  for (const block of targetScene.blocks) {
-    if (!evaluateCondition(block.condition, vars, nextVisits)) continue;
+  for (let idx = 0; idx < targetScene.blocks.length; idx++) {
+    const block = targetScene.blocks[idx];
+    const blockRng = createSeededRng(seed + idx * 7919);
+    if (!evaluateCondition(block.condition, vars, nextVisits, blockRng)) continue;
     if (block.type === 'text' || block.type === 'note') {
-      const res = processPassageDirectives(block.content, vars, nextVisits);
+      const res = processPassageDirectives(block.content, vars, nextVisits, blockRng);
       vars = res.variables;
     } else if (block.type === 'input' && block.defaultValue !== undefined) {
       const cleanKey = block.var.startsWith('$') ? block.var.slice(1) : block.var;
@@ -196,6 +203,7 @@ export function enterScene(
     variables: vars,
     visits: nextVisits,
     step: prevStep + 1,
+    seed,
   };
 }
 

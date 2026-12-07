@@ -103,6 +103,17 @@ Current gold: {{gold}}`}
 [style color=blue size=xl bold]Chapter Two[/style]`}
             </pre>
           </section>
+
+          <section className="space-y-2">
+            <h3 className="font-display text-base font-semibold">6. Math in Conditionals &amp; Randomness</h3>
+            <p className="text-xs text-[var(--cyoa-text-secondary)]">
+              Use <code className="font-mono-code">+ - * / % ( )</code> and math helpers (<code className="font-mono-code">round</code>, <code className="font-mono-code">floor</code>, <code className="font-mono-code">ceil</code>, <code className="font-mono-code">abs</code>, <code className="font-mono-code">min</code>, <code className="font-mono-code">max</code>, <code className="font-mono-code">clamp</code>) plus randomness (<code className="font-mono-code">random</code>, <code className="font-mono-code">chance</code>, <code className="font-mono-code">either</code>, <code className="font-mono-code">roll</code>, <code className="font-mono-code">dice</code>) in conditions, <code className="font-mono-code">effects</code>, <code className="font-mono-code">{'<<set ...>>'}</code>, and <code className="font-mono-code">{'{{...}}'}</code>.
+            </p>
+            <pre className="font-mono-code overflow-x-auto rounded-xl border border-[var(--cyoa-border)] bg-[var(--cyoa-surface)] p-3.5 text-xs leading-relaxed text-[var(--cyoa-text)]">
+{`<<if ($iq + $bonus) >= 120 and chance(60)>>You spot the hidden flaw.<<endif>>
+"effects": ["$damage = dice(2, 6) + floor($strength / 2)"]`}
+            </pre>
+          </section>
         </div>
       </div>
     </div>

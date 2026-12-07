@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowRight, Lock, RotateCcw, Undo2 } from 'lucide-react';
-import { interpolateText } from '../engine/expression';
+import { createSeededRng, interpolateText } from '../engine/expression';
 import { evaluateCondition } from '../engine/variables';
 import type { Scene, SceneChoice, VariableOperation, VariableStore } from '../engine/types';
 import { RichText } from './RichText';
@@ -11,6 +11,7 @@ interface PassageViewProps {
   scene: Scene;
   variables: VariableStore;
   visits: Record<string, number>;
+  frameSeed?: number;
   fontSize: 'sm' | 'md' | 'lg';
   canGoBack: boolean;
   onSelectChoice: (choice: SceneChoice) => void;
@@ -36,6 +37,7 @@ export const PassageView: React.FC<PassageViewProps> = ({
   scene,
   variables,
   visits,
+  frameSeed = 1,
   fontSize,
   canGoBack,
   onSelectChoice,
@@ -45,10 +47,12 @@ export const PassageView: React.FC<PassageViewProps> = ({
   onRestart,
   onZoomImage,
 }) => {
+  const headerRng = createSeededRng(frameSeed + 200000);
   const visibleChoices = scene.choices
-    .map((choice) => {
-      const passed = evaluateCondition(choice.condition, variables, visits);
-      return { choice, passed };
+    .map((choice, idx) => {
+      const choiceRng = createSeededRng(frameSeed + 100000 + idx * 7919);
+      const passed = evaluateCondition(choice.condition, variables, visits, choiceRng);
+      return { choice, passed, choiceRng };
     })
     .filter(({ choice, passed }) => passed || choice.whenFailed === 'disable');
 
@@ -61,11 +65,11 @@ export const PassageView: React.FC<PassageViewProps> = ({
       <header className="mb-7 border-b border-[var(--cyoa-border)] pb-5">
         {scene.chapter && (
           <p className="mb-2 text-xs font-medium tracking-wide text-[var(--cyoa-text-muted)]">
-            {interpolateText(scene.chapter, variables, visits)}
+            {interpolateText(scene.chapter, variables, visits, headerRng)}
           </p>
         )}
         <h1 className="font-display text-balance text-3xl font-semibold tracking-tight text-[var(--cyoa-text)] sm:text-[2.25rem] sm:leading-[1.18]">
-          {interpolateText(scene.title, variables, visits)}
+          {interpolateText(scene.title, variables, visits, headerRng)}
         </h1>
       </header>
 
@@ -86,7 +90,8 @@ export const PassageView: React.FC<PassageViewProps> = ({
       {/* Scene Content Blocks */}
       <div className={`space-y-5 clearfix ${FONT_SIZE_CLASS[fontSize]}`}>
         {scene.blocks.map((block, index) => {
-          if (!evaluateCondition(block.condition, variables, visits)) {
+          const blockRng = createSeededRng(frameSeed + index * 7919);
+          if (!evaluateCondition(block.condition, variables, visits, blockRng)) {
             return null;
           }
 
@@ -98,6 +103,7 @@ export const PassageView: React.FC<PassageViewProps> = ({
                 variables={variables}
                 visits={visits}
                 blockStyle={block.style}
+                rng={blockRng}
                 onZoomImage={onZoomImage}
               />
             );
@@ -118,6 +124,7 @@ export const PassageView: React.FC<PassageViewProps> = ({
           }
 
           if (block.type === 'note') {
+            const noteTitleRng = createSeededRng(frameSeed + 300000 + index * 7919);
             return (
               <aside
                 key={index}
@@ -125,7 +132,7 @@ export const PassageView: React.FC<PassageViewProps> = ({
               >
                 {block.title && (
                   <p className="mb-2 text-xs font-semibold tracking-wide text-[var(--cyoa-text-secondary)]">
-                    {interpolateText(block.title, variables, visits)}
+                    {interpolateText(block.title, variables, visits, noteTitleRng)}
                   </p>
                 )}
                 <div className="text-[15px] text-[var(--cyoa-text)]">
@@ -134,6 +141,7 @@ export const PassageView: React.FC<PassageViewProps> = ({
                     variables={variables}
                     visits={visits}
                     blockStyle={block.style}
+                    rng={blockRng}
                     onZoomImage={onZoomImage}
                   />
                 </div>
@@ -142,12 +150,13 @@ export const PassageView: React.FC<PassageViewProps> = ({
           }
 
           if (block.type === 'divider') {
+            const dividerRng = createSeededRng(frameSeed + 300000 + index * 7919);
             return (
               <div key={index} className="clear-both my-8 flex items-center gap-4">
                 <div className="h-px flex-1 bg-[var(--cyoa-border)]" />
                 {block.label && (
                   <span className="text-xs font-medium text-[var(--cyoa-text-muted)]">
-                    {interpolateText(block.label, variables, visits)}
+                    {interpolateText(block.label, variables, visits, dividerRng)}
                   </span>
                 )}
                 <div className="h-px flex-1 bg-[var(--cyoa-border)]" />
@@ -205,10 +214,10 @@ export const PassageView: React.FC<PassageViewProps> = ({
           </div>
         ) : (
           <div className="space-y-3">
-            {visibleChoices.map(({ choice, passed }, idx) => {
-              const label = interpolateText(choice.label, variables, visits);
+            {visibleChoices.map(({ choice, passed, choiceRng }, idx) => {
+              const label = interpolateText(choice.label, variables, visits, choiceRng);
               const sublabel = choice.sublabel
-                ? interpolateText(choice.sublabel, variables, visits)
+                ? interpolateText(choice.sublabel, variables, visits, choiceRng)
                 : undefined;
 
               if (!passed) {
@@ -224,7 +233,7 @@ export const PassageView: React.FC<PassageViewProps> = ({
                       </p>
                       {choice.lockedReason && (
                         <p className="mt-1 text-xs text-[var(--cyoa-text-muted)]">
-                          {interpolateText(choice.lockedReason, variables, visits)}
+                          {interpolateText(choice.lockedReason, variables, visits, choiceRng)}
                         </p>
                       )}
                     </div>

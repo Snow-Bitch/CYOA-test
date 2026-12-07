@@ -12,6 +12,7 @@ import type {
   VariableValue,
 } from './engine/types';
 import { AuthorGuideModal } from './components/AuthorGuideModal';
+import { DevUnlockModal } from './components/DevUnlockModal';
 import { ImageLightbox } from './components/ImageLightbox';
 import { InspectorModal } from './components/InspectorModal';
 import { PassageView } from './components/PassageView';
@@ -22,6 +23,8 @@ const THEME_STORAGE_KEY = 'cyoa_theme_mode';
 const FONT_SIZE_STORAGE_KEY = 'cyoa_font_size';
 const SESSION_STORAGE_KEY = 'cyoa_active_session_v1';
 const SAVES_STORAGE_KEY = 'cyoa_save_slots_v1';
+const DEV_MODE_STORAGE_KEY = 'cyoa_dev_mode_unlocked';
+const DEV_MODE_PASSWORD = 'password';
 const SAVE_SLOT_COUNT = 4;
 
 function readStoredTheme(): ThemeMode {
@@ -73,6 +76,7 @@ export function App() {
             variables: cloneVariables(config.initialVariables),
             visits: {},
             step: 1,
+            seed: Math.floor(Math.random() * 0x7fffffff) + 1,
           },
         ],
         index: 0,
@@ -115,6 +119,14 @@ export function App() {
   const [savesOpen, setSavesOpen] = useState(false);
   const [inspectorOpen, setInspectorOpen] = useState(false);
   const [guideOpen, setGuideOpen] = useState(false);
+  const [devUnlockOpen, setDevUnlockOpen] = useState(false);
+  const [devModeUnlocked, setDevModeUnlocked] = useState<boolean>(() => {
+    try {
+      return sessionStorage.getItem(DEV_MODE_STORAGE_KEY) === 'true';
+    } catch {
+      return false;
+    }
+  });
   const [lightboxImage, setLightboxImage] = useState<{
     src: string;
     alt: string;
@@ -379,11 +391,29 @@ export function App() {
         }}
         onOpenInspector={() => {
           setMobileMenuOpen(false);
-          setInspectorOpen(true);
+          if (devModeUnlocked) {
+            setInspectorOpen(true);
+          } else {
+            setDevUnlockOpen(true);
+          }
         }}
         onOpenGuide={() => {
           setMobileMenuOpen(false);
           setGuideOpen(true);
+        }}
+        devModeUnlocked={devModeUnlocked}
+        onOpenDevUnlock={() => {
+          setMobileMenuOpen(false);
+          setDevUnlockOpen(true);
+        }}
+        onLockDevMode={() => {
+          setDevModeUnlocked(false);
+          setInspectorOpen(false);
+          try {
+            sessionStorage.removeItem(DEV_MODE_STORAGE_KEY);
+          } catch {
+            // ignore
+          }
         }}
       />
 
@@ -425,6 +455,7 @@ export function App() {
               scene={currentScene}
               variables={currentFrame.variables}
               visits={currentFrame.visits}
+              frameSeed={currentFrame.seed ?? 1}
               fontSize={fontSize}
               canGoBack={timeline.index > 0}
               onSelectChoice={handleSelectChoice}
@@ -469,7 +500,7 @@ export function App() {
       />
 
       <InspectorModal
-        open={inspectorOpen}
+        open={devModeUnlocked && inspectorOpen}
         variables={currentFrame.variables}
         currentSceneId={currentFrame.sceneId}
         scenes={scenes}
@@ -478,6 +509,23 @@ export function App() {
         onSetVariable={handleSetVariable}
         onDeleteVariable={handleDeleteVariable}
         onJumpToScene={handleJumpToScene}
+      />
+
+      <DevUnlockModal
+        open={devUnlockOpen}
+        onClose={() => setDevUnlockOpen(false)}
+        onUnlock={(attempt) => {
+          if (attempt === DEV_MODE_PASSWORD) {
+            setDevModeUnlocked(true);
+            try {
+              sessionStorage.setItem(DEV_MODE_STORAGE_KEY, 'true');
+            } catch {
+              // ignore
+            }
+            return true;
+          }
+          return false;
+        }}
       />
 
       <AuthorGuideModal open={guideOpen} onClose={() => setGuideOpen(false)} />

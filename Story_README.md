@@ -204,7 +204,9 @@ Use inside `onEnter`, `onFirstVisit`, `effects`, or inline `<<set ...>>` tags:
 | Action | Example |
 | :--- | :--- |
 | Create or overwrite text/boolean/number | `"$playerName = \"Clara\""`, `"$hasKey = true"`, `"$gold = 25"` |
-| Add / subtract / multiply numbers | `"$gold += 10"`, `"$composure -= 1"`, `"$score *= 2"` |
+| Add / subtract / multiply / divide / modulo | `"$gold += 10"`, `"$composure -= 1"`, `"$score *= 2"`, `"$half /= 2"`, `"$turn %= 3"` |
+| Compute with math & functions | `"$total = ($base + $bonus) * 2"`, `"$hp = clamp($hp - 15, 0, 100)"` |
+| Roll & store random values | `"$roll = roll(20)"`, `"$loot = either(\"Key\", \"Coin\", \"Note\")"` |
 | Toggle a boolean | `"$lanternLit = !$lanternLit"` |
 | Add an item to a list (avoids duplicates) | `"$clues.push(\"Meridian Motto\")"` |
 | Remove an item from a list | `"$clues.remove(\"Rusty Key\")"` |
@@ -229,7 +231,7 @@ Inside `"text"` and `"note"` blocks, you can display variables and branch prose 
 
 - **Print a variable:** `{{gold}}`, `{{clues.length}}`, or `{{clues.join(", ")}}`
 - **Mutate inline on scene entry:** `<<set $seenNote = true>>`
-- **Conditional prose:**
+- **Conditional prose:** Both `<</if>>` / `<<endif>>` and `<<elseif ...>>` / `<<elif ...>>` are supported:
   ```text
   <<if $gold >= 20>>
   You slide a heavy gold coin across the counter.
@@ -239,23 +241,66 @@ Inside `"text"` and `"note"` blocks, you can display variables and branch prose 
   Your pockets are completely empty.
   <</if>>
   ```
-- **Visit count check:** `$visits.courtyard > 1` (automatically tracked for every scene ID).
+- **Visit count check:** `$visits.courtyard > 1` or `visits("courtyard") > 1` (automatically tracked for every scene ID).
 
 ### D. Conditional Blocks and Choices
-Every block (`text`, `image`, `note`, `divider`) and every `choice` accepts an optional `"condition"`:
+Every block (`text`, `image`, `note`, `divider`, `input`) and every `choice` accepts an optional `"condition"`:
 
 ```json
 {
   "label": "Unlock the iron vault",
-  "condition": "$hasVaultKey && $composure >= 2",
+  "condition": "$hasVaultKey && ($composure + $bonus) >= 4",
   "whenFailed": "disable",
-  "lockedReason": "Requires the Vault Key and at least 2 Composure.",
+  "lockedReason": "Requires the Vault Key and at least 4 total Composure.",
   "target": "vault_interior"
 }
 ```
 - `"whenFailed": "hide"` (default) — Hides the choice unless the condition is true.
 - `"whenFailed": "disable"` — Shows the choice in a locked state with your `lockedReason` hint.
-- Condition operators supported: `==`, `!=`, `>`, `>=`, `<`, `<=`, `&&`, `||`, `!` / `not`, `includes`, `excludes`, parentheses `(...)`, and `visits('scene_id')`.
+- **Comparison & logical operators:**
+  - Symbols: `==`, `!=`, `>`, `>=`, `<`, `<=`, `&&`, `||`, `!`
+  - SugarCube keywords: `eq` / `is`, `neq` / `isnot`, `gt`, `gte`, `lt`, `lte`, `and`, `or`, `not`
+  - List/string checks: `includes`, `contains`, `excludes`
+  - Grouping & functions: parentheses `(...)`, `.length`, and `visits('scene_id')`
+
+### E. Math in Conditionals, Assignments & Text
+You can perform arithmetic directly inside `<<if ...>>`, JSON `"condition"` fields, `onEnter` / `onFirstVisit` / `effects` / `<<set ...>>`, and `{{...}}` text interpolation:
+
+- **Arithmetic operators:** `+` (addition or string concatenation), `-` (subtraction / negative numbers), `*` (multiplication), `/` (division), `%` (modulo / remainder), and parentheses `(...)` for precedence.
+- **Math functions:**
+  - `round(n)`, `floor(n)`, `ceil(n)`, `abs(n)`
+  - `min(a, b, ...)`, `max(a, b, ...)`
+  - `clamp(value, min, max)` — keeps `value` within `[min, max]`
+
+**Examples:**
+```text
+<<if ($iq + $bonus) * 2 >= 240>>
+Your deductions outpace the room.
+<</if>>
+
+<<if $turn % 3 eq 0>>Every third hour, the clocktower chimes.<</if>>
+
+<<set $damage = max(1, $attack - floor($armor / 2))>>
+Remaining health: {{clamp($hp - $damage, 0, 100)}} / 100
+```
+
+### F. Randomness Functions
+Use built-in randomness helpers anywhere you can write an expression (`<<if ...>>`, JSON `"condition"`, `onEnter`, `onFirstVisit`, `effects`, `<<set ...>>`, or `{{...}}`):
+
+| Function | Returns | Example |
+| :--- | :--- | :--- |
+| `random()` | Decimal from `0` (inclusive) to `1` (exclusive) | `random() < 0.25` |
+| `random(max)` | Whole integer from `0` to `max` (inclusive) | `"$bonus = random(5)"` |
+| `random(min, max)` | Whole integer from `min` to `max` (inclusive) | `"$iq = random(95, 130)"` |
+| `randomFloat(min, max)` | Decimal between `min` and `max` | `"$drift = round(randomFloat(1, 3) * 10)"` |
+| `chance(percent)` | `true` `percent`% of the time (`0–100`) | `"<<if chance(35)>>You spot a glint.<</if>>"` |
+| `either(a, b, ...)` | One randomly chosen item (also accepts an array) | `"$mood = either(\"calm\", \"tense\", \"eager\")"` |
+| `roll(sides)` | Single die roll from `1` to `sides` (default `6`) | `"<<if roll(20) + $dex >= 15>>Success!<</if>>"` |
+| `dice(count, sides)` | Sum of rolling `count` dice with `sides` faces | `"$damage = dice(2, 6) + 3"` |
+
+> **Stability & History Behavior:**
+> - Random rolls saved into variables via `onFirstVisit`, `onEnter`, `effects`, or `<<set ...>>` stay stored in the timeline frame—so stepping **Back** / **Forward** restores the exact rolled value.
+> - Passage-level rolls inside `<<if ...>>`, `"condition"`, or `{{...}}` are deterministically seeded per scene visit, so toggling themes, changing font size, or typing into an input field will **not** re-roll or flicker the passage. Leaving and re-entering the scene produces a fresh roll.
 
 ---
 
