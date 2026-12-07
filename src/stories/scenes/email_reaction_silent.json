@@ -1,0 +1,17 @@
+{
+  "id": "email_reaction_silent",
+  "title": "Your Desk",
+  "chapter": "Day 0 · Morning",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "You don’t say anything. The words on the screen keep rearranging themselves every time you try to read them as a joke.\n\nRyan watches the silence stretch. He seems to enjoy it.\n\n\"Ten o’clock, Conference Room B,\" he says eventually, almost gentle. \"I’ll walk you down if you want. Or you can go alone. Either way, you’re going.\"\n\nThe worst part is how certain he sounds."
+    }
+  ],
+  "choices": [
+    {
+      "label": "Stand up and head to Conference Room B",
+      "target": "conference_room_b"
+    }
+  ]
+}
