@@ -1,0 +1,17 @@
+{
+  "id": "email_reaction_demand",
+  "title": "Your Desk",
+  "chapter": "Day 0 · Morning",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "\"What the fuck is this?\"\n\nRyan’s smile widens, just a little.\n\n\"Language. And you already know what it is. The company needs a face that can still answer architecture questions when the press starts poking. You and I were the only ones who qualified. The lottery happened. You lost.\"\n\nHe says *lost* like it’s a private joke.\n\n\"Conference Room B. Ten o’clock. I’d hate for you to be late on your first day as the new booth attraction.\""
+    }
+  ],
+  "choices": [
+    {
+      "label": "Go to Conference Room B",
+      "target": "conference_room_b"
+    }
+  ]
+}
