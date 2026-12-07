@@ -1,0 +1,17 @@
+{
+  "id": "elevator",
+  "title": "Elevator",
+  "chapter": "Day 0 · Morning",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "The elevator is empty. You ride it alone, watching the floor numbers climb. The day pass feels thinner than your usual badge. Temporary. Provisional.\n\nThe engineering floor opens with its usual low hum of servers, quiet keyboards, and the occasional frustrated sigh from someone deep in a stack trace. Your desk is in the far corner by the windows — the one with the dual ultrawides and the small, carefully organized constellation of sticky notes.\n\nRyan is already there."
+    }
+  ],
+  "choices": [
+    {
+      "label": "Walk over to your desk",
+      "target": "ryan_morning"
+    }
+  ]
+}
