@@ -8,6 +8,7 @@ interface RichTextProps {
   variables: VariableStore;
   visits: Record<string, number>;
   blockStyle?: TextBlockStyle;
+  rng?: () => number;
   onZoomImage?: (src: string, alt: string, caption?: string) => void;
 }
 
@@ -467,9 +468,10 @@ export const RichText: React.FC<RichTextProps> = ({
   variables,
   visits,
   blockStyle,
+  rng,
   onZoomImage,
 }) => {
-  const { text } = processPassageDirectives(content, variables, visits);
+  const { text } = processPassageDirectives(content, variables, visits, rng);
   if (!text) return null;
 
   const paragraphs = text

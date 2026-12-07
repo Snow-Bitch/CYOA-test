@@ -6,11 +6,13 @@ import {
   Bookmark,
   ChevronLeft,
   ChevronRight,
+  Lock,
   Moon,
   RotateCcw,
   ScrollText,
   SlidersHorizontal,
   Sun,
+  Unlock,
   X,
 } from 'lucide-react';
 import { formatVariableValue } from '../engine/variables';
@@ -37,6 +39,9 @@ interface SidebarProps {
   onOpenSaves: () => void;
   onOpenInspector: () => void;
   onOpenGuide: () => void;
+  devModeUnlocked: boolean;
+  onOpenDevUnlock: () => void;
+  onLockDevMode: () => void;
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({
@@ -60,6 +65,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
   onOpenSaves,
   onOpenInspector,
   onOpenGuide,
+  devModeUnlocked,
+  onOpenDevUnlock,
+  onLockDevMode,
 }) => {
   const [confirmRestart, setConfirmRestart] = useState(false);
 
@@ -265,17 +273,19 @@ export const Sidebar: React.FC<SidebarProps> = ({
           Saves
         </button>
 
-        <button
-          type="button"
-          onClick={onOpenInspector}
-          className="flex min-h-[40px] w-full items-center gap-2.5 rounded-lg border border-[var(--cyoa-border)] bg-[var(--cyoa-surface-elevated)] px-3.5 py-2 text-xs font-medium text-[var(--cyoa-text)] transition-colors hover:bg-[var(--cyoa-surface-hover)] whitespace-nowrap"
-        >
-          <SlidersHorizontal
-            className="h-3.5 w-3.5 text-[var(--cyoa-text-muted)]"
-            aria-hidden="true"
-          />
-          Variables & Scenes
-        </button>
+        {devModeUnlocked && (
+          <button
+            type="button"
+            onClick={onOpenInspector}
+            className="flex min-h-[40px] w-full items-center gap-2.5 rounded-lg border border-[var(--cyoa-border)] bg-[var(--cyoa-surface-elevated)] px-3.5 py-2 text-xs font-medium text-[var(--cyoa-text)] transition-colors hover:bg-[var(--cyoa-surface-hover)] whitespace-nowrap"
+          >
+            <SlidersHorizontal
+              className="h-3.5 w-3.5 text-[var(--cyoa-text-muted)]"
+              aria-hidden="true"
+            />
+            Variables & Scenes
+          </button>
+        )}
 
         <button
           type="button"
@@ -285,6 +295,26 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <BookOpen className="h-3.5 w-3.5 text-[var(--cyoa-text-muted)]" aria-hidden="true" />
           Author Guide
         </button>
+
+        {devModeUnlocked ? (
+          <button
+            type="button"
+            onClick={onLockDevMode}
+            className="flex min-h-[40px] w-full items-center gap-2.5 rounded-lg border border-[var(--cyoa-border)] bg-transparent px-3.5 py-2 text-xs font-medium text-[var(--cyoa-text-secondary)] transition-colors hover:bg-[var(--cyoa-surface-hover)] hover:text-[var(--cyoa-text)] whitespace-nowrap"
+          >
+            <Unlock className="h-3.5 w-3.5 text-[var(--cyoa-accent)]" aria-hidden="true" />
+            Lock Dev Mode
+          </button>
+        ) : (
+          <button
+            type="button"
+            onClick={onOpenDevUnlock}
+            className="flex min-h-[40px] w-full items-center gap-2.5 rounded-lg border border-[var(--cyoa-border)] bg-transparent px-3.5 py-2 text-xs font-medium text-[var(--cyoa-text-secondary)] transition-colors hover:bg-[var(--cyoa-surface-hover)] hover:text-[var(--cyoa-text)] whitespace-nowrap"
+          >
+            <Lock className="h-3.5 w-3.5 text-[var(--cyoa-text-muted)]" aria-hidden="true" />
+            Dev Mode
+          </button>
+        )}
 
         {!confirmRestart ? (
           <button

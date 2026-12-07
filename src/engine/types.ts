@@ -136,6 +136,7 @@ export interface HistoryFrame {
   variables: VariableStore;
   visits: Record<string, number>;
   step: number;
+  seed?: number;
 }
 
 export interface SaveSlot {
