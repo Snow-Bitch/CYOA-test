@@ -1,0 +1,17 @@
+{
+  "id": "procedure_watch",
+  "title": "Restricted Medical Suite",
+  "chapter": "Day 0 · Evening",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "You keep your eyes open. The mirrors do not lie.\n\nYou watch your jaw soften. Watch the subtle swell beginning beneath the thin gown. Watch your own face become something that would turn heads in a different way than it used to. Every small change registers twice — once in the body, once in the reflection — until the feedback loop of watching yourself transform becomes its own kind of intensity.\n\nYour breathing has gone shallow. The gown clings in places it didn’t before.\n\nDr. Voss’s voice eventually cuts through.\n\n\"First wave complete. Sedation for the deeper work.\"\n\nYou are still watching the mirror when the darkness takes you."
+    }
+  ],
+  "choices": [
+    {
+      "label": "Sleep",
+      "target": "day1_morning_stub"
+    }
+  ]
+}
