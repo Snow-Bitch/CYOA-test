@@ -5,7 +5,7 @@
   "blocks": [
     {
       "type": "text",
-      "content": "The elevator is empty. You ride it alone, watching the floor numbers climb. The day pass feels thinner than your usual badge. Temporary. Provisional.\n\nThe engineering floor opens with its usual low hum of servers, quiet keyboards, and the occasional frustrated sigh from someone deep in a stack trace. Your desk is in the far corner by the windows — the one with the dual ultrawides and the small, carefully organized constellation of sticky notes.\n\nRyan is already there."
+      "content": "The elevator is empty. You ride it alone, watching the floor numbers climb.\n\nThe day pass is thinner than your usual badge. Temporary. Provisional. It sits wrong against your chest, a reminder that the building let you in on sufferance this morning instead of by right.\n\nThe engineering floor opens with its usual low hum — servers, keyboards, the occasional frustrated sound from someone buried in a stack trace. Your desk is still in the far corner by the windows: dual ultrawides, the careful constellation of sticky notes, the mug that has survived three years of late builds.\n\nRyan is already there."
     }
   ],
   "choices": [

@@ -5,12 +5,12 @@
   "blocks": [
     {
       "type": "text",
-      "content": "You give a short, professional nod.\n\n\"Same as every other week before a major event. We’ll get it done.\"\n\nMira accepts the non-answer with the ease of someone used to engineers who treat small talk like a mildly annoying API. She hands over the day pass with a clean, neutral smile.\n\n\"Elevators are behind you to the left. Have a good one.\""
+      "content": "You give a short, professional nod.\n\n\"Same as always. Ship the release, survive the week.\"\n\nMira accepts the boundary without friction. The pass finishes printing. She hands it over cleanly, already halfway back to her screen.\n\n\"Good luck up there.\"\n\nNeutral. Efficient. The kind of exchange that leaves no residue — which, this morning, almost feels like a gift."
     }
   ],
   "choices": [
     {
-      "label": "Take the pass and head upstairs",
+      "label": "Take the pass and head for the elevators",
       "target": "elevator"
     }
   ]

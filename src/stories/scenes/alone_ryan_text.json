@@ -1,11 +1,11 @@
 {
   "id": "alone_ryan_text",
   "title": "First Class — Solo",
-  "chapter": "Travel Day · Flight",
+  "chapter": "Day 1 · Flight",
   "blocks": [
     {
       "type": "text",
-      "content": "Your phone vibrates against your thigh. Ryan.\n\n<<if $flags.photo_type eq \"pink_ahegao\">>*Still thinking about that face you made. The two idiots in economy got a look too. They were very appreciative.*<<elseif $flags.photo_type eq \"company_kneel\">>*You kneel well. I showed the economy boys. They agreed the company made a solid investment.*<<else>>*The writing photographs nicely. Shared it with the two in economy. They thought “Ryan’s bitch” was a nice touch. Don’t wash it off.*<<endif>>\n\nThe message sits on the screen while the cabin continues its quiet luxury around you. Somewhere behind you in the main cabin, two men now have a mental image of what you look like naked and performing. The knowledge is specific and ugly.\n\nElias glances over once, notices your expression, and thoughtfully returns to his own screen without comment."
+      "content": "Your phone vibrates against your thigh. Ryan.\n\n<<if $flags.photo_type eq \"pink_ahegao\">>*Still thinking about that face you made. The two idiots in economy got a look too. They were very appreciative.*<<elseif $flags.photo_type eq \"company_kneel\">>*You kneel well. I showed the economy boys. They agreed the company made a solid investment.*<<else>>*The writing photographs nicely. Shared it with the two in economy. They thought “Ryan’s bitch” was a nice touch. Don’t wash it off.*<<endif>>\n\nThe message sits on the screen while the cabin continues its quiet luxury around you. Somewhere behind you in the main cabin, two men now have a mental image of what you look like naked and performing. The knowledge is specific and ugly. It sinks low in your stomach and lower still.\n\nElias glances over once, notices your expression, and thoughtfully returns to his own screen without comment."
     },
     {
       "type": "divider",
@@ -19,8 +19,8 @@
       "effects": [
         "$ryanDominance += 7",
         "$submission += 5",
-        "$humiliation += 8",
-        "$publicExposure += 6",
+        "$humiliation += 9",
+        "$publicExposure += 7",
         "$flags.photo_shared_with_bros = true"
       ]
     },
@@ -30,8 +30,8 @@
       "effects": [
         "$ryanRelationship -= 4",
         "$ryanDominance += 3",
-        "$humiliation += 8",
-        "$publicExposure += 6",
+        "$humiliation += 9",
+        "$publicExposure += 7",
         "$flags.photo_shared_with_bros = true"
       ]
     },
@@ -40,8 +40,8 @@
       "target": "landing_arrival",
       "effects": [
         "$ryanDominance += 2",
-        "$humiliation += 7",
-        "$publicExposure += 6",
+        "$humiliation += 8",
+        "$publicExposure += 7",
         "$flags.photo_shared_with_bros = true"
       ]
     },
@@ -50,8 +50,8 @@
       "target": "landing_arrival",
       "effects": [
         "$ryanRelationship -= 3",
-        "$humiliation += 6",
-        "$publicExposure += 6",
+        "$humiliation += 7",
+        "$publicExposure += 7",
         "$flags.photo_shared_with_bros = true"
       ]
     }

@@ -5,13 +5,17 @@
   "blocks": [
     {
       "type": "text",
-      "content": "You don’t say anything. The words on the screen keep rearranging themselves every time you try to read them as a joke.\n\nRyan watches the silence stretch. He seems to enjoy it.\n\n\"Ten o’clock, Conference Room B,\" he says eventually, almost gentle. \"I’ll walk you down if you want. Or you can go alone. Either way, you’re going.\"\n\nThe worst part is how certain he sounds."
+      "content": "You do not answer him. You read the memorandum again, as if a second pass might change the verbs.\n\nRyan lets the silence stretch. When he finally speaks, his voice is almost gentle.\n\n\"Ten o’clock. Don’t be late. They’re very particular about consent timestamps.\"\n\nThe word *consent* sits wrong in the air. You close the email. Your hands are steady. Your pulse is not."
     }
   ],
   "choices": [
     {
-      "label": "Stand up and head to Conference Room B",
-      "target": "conference_room_b"
+      "label": "Get up and head to Conference Room B",
+      "target": "conference_room_b",
+      "effects": [
+        "$submission += 3",
+        "$ryanDominance += 3"
+      ]
     }
   ]
 }

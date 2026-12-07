@@ -1,11 +1,11 @@
 {
   "id": "terminal_arrival",
   "title": "McCarran Terminal",
-  "chapter": "Travel Day · Arrival",
+  "chapter": "Day 1 · Arrival",
   "blocks": [
     {
       "type": "text",
-      "content": "The terminal is bright, cold, and full of other people’s vacations. Slot machines chirp near the exits. The air smells like recycled air and carpet cleaner.\n\n<<if $flags.flight_economy>>Ryan is waiting just past the security exit, phone in hand, expression unreadable. As you reach him, you catch a glimpse of a polished older man in a well-cut suit being met by a driver near the premium doors — the kind of quiet, high-status exit you never got close to.<<elseif $flags.flight_both_first>>You and Ryan move together through the flow of passengers. Near baggage claim you catch sight of the two tech bros from economy, still loud, one of them pointing at something on his phone and laughing. When he looks up and notices you, his expression flickers with recognition and something uglier.<<else>>Ryan is waiting at the end of the jet bridge. As you walk with him toward the exits, you pass the two men from economy standing near a charging station. One of them sees you, elbows the other, and both of them stare with open, knowing amusement. The photo is no longer private.<<endif>>\n\nRyan doesn’t comment on any of it. He just tilts his head toward the exits.\n\n\"Car’s already here. Company arranged it. Try not to look like you’re being marched.\""
+      "content": "The terminal is bright, cold, and full of other people’s vacations. Slot machines chirp near the exits. The air smells like recycled air and carpet cleaner.\n\n<<if $flags.flight_economy>>Ryan is waiting just past the security exit, phone in hand, expression unreadable. As you reach him, you catch a glimpse of a polished older man in a well-cut suit being met by a driver near the premium doors — the kind of quiet, high-status exit you never got close to.<<elseif $flags.flight_both_first>>You and Ryan move together through the flow of passengers. Near baggage claim you catch sight of the two tech bros from economy, still loud, one of them pointing at something on his phone and laughing. When he looks up and notices you, his expression flickers with recognition and something uglier.<<else>>Ryan is waiting at the end of the jet bridge. As you walk with him toward the exits, you pass the two men from economy standing near a charging station. One of them sees you, elbows the other, and both of them stare with open, knowing amusement. The photo is no longer private.<<endif>>\n\nRyan does not comment on any of it. He just tilts his head toward the exits.\n\n\"Car’s already here. Company arranged it. Try not to look like you’re being marched.\""
     }
   ],
   "choices": [
@@ -13,7 +13,8 @@
       "label": "Follow him to the car",
       "target": "uber_ride",
       "effects": [
-        "$publicExposure += 2"
+        "$publicExposure += 3",
+        "$humiliation += 2"
       ]
     }
   ]

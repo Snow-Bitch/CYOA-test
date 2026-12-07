@@ -1,11 +1,15 @@
 {
   "id": "hotel_lobby",
   "title": "Hotel Lobby",
-  "chapter": "Travel Day · Hotel",
+  "chapter": "Day 1 · Hotel",
+  "heroImage": {
+    "src": "/stories/images/hotel_lobby.jpg",
+    "alt": "Marble and glass hotel lobby with convention banners"
+  },
   "blocks": [
     {
       "type": "text",
-      "content": "The lobby is all marble, glass, and carefully directed light. Convention banners for the week’s events are already up. The woman at the front desk looks up as Ryan approaches and has the suite key packets ready before he finishes saying his name.\n\n\"Ellison. Penthouse. Two keys, as requested.\"\n\nShe slides them across. Ryan takes both, then glances at you.\n\n\"Last chance to be expensive and difficult,\" he says, quiet enough that only you hear it. \"Or you can stop performing independence and take the suite.\""
+      "content": "The lobby is marble, glass, and carefully directed light. Convention banners for the week’s events are already up. The woman at the front desk looks up as Ryan approaches and has the suite key packets ready before he finishes saying his name.\n\n\"Ellison. Penthouse. Two keys, as requested.\"\n\nShe slides them across. Ryan takes both, then glances at you.\n\n\"Last chance to be expensive and difficult,\" he says, quiet enough that only you hear it. \"Or you can stop performing independence and take the suite.\""
     },
     {
       "type": "divider",
@@ -19,7 +23,7 @@
       "effects": [
         "$flags.shared_penthouse = true",
         "$ryanDominance += 6",
-        "$humiliation += 3"
+        "$humiliation += 4"
       ]
     },
     {
@@ -32,7 +36,7 @@
         "$flags.own_room = true",
         "$ryanRelationship -= 4",
         "$ryanDominance += 3",
-        "$humiliation += 2"
+        "$humiliation += 3"
       ]
     },
     {

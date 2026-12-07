@@ -5,7 +5,7 @@
   "blocks": [
     {
       "type": "text",
-      "content": "You swipe again. And again. The red light blinks with the same bored finality each time. A couple of early arrivals glance over. One of the junior data scientists pretends not to notice as she glides through the adjacent turnstile without issue.\n\nThe third failed attempt makes a soft, humiliating *beep* that seems louder than it should be in the quiet lobby.\n\nYour face feels warm."
+      "content": "You swipe again. And again. The red light answers with the same bored finality each time.\n\nA couple of early arrivals glance over. One of the junior data scientists pretends not to notice as she glides through the adjacent lane without breaking stride. The third failed attempt produces a soft, precise *beep* that seems designed to carry.\n\nHeat crawls up the back of your neck. The badge has been an extension of your hand for years. Standing here, locked out of your own building, feels like a small public demotion you have not earned."
     }
   ],
   "choices": [
@@ -13,12 +13,15 @@
       "label": "Swallow it and go to reception",
       "target": "reception",
       "effects": [
-        "$humiliation += 2"
+        "$humiliation += 3"
       ]
     },
     {
       "label": "Call the guard over, trying to sound casual",
-      "target": "lobby_guard"
+      "target": "lobby_guard",
+      "effects": [
+        "$humiliation += 1"
+      ]
     }
   ]
 }

@@ -1,7 +1,11 @@
 {
   "id": "penthouse_enter",
   "title": "Penthouse Suite",
-  "chapter": "Travel Day · Hotel",
+  "chapter": "Day 1 · Hotel",
+  "heroImage": {
+    "src": "/stories/images/penthouse.jpg",
+    "alt": "Luxury hotel penthouse with city view at dusk"
+  },
   "blocks": [
     {
       "type": "text",

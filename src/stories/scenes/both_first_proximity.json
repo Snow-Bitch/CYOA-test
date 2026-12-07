@@ -1,11 +1,11 @@
 {
   "id": "both_first_proximity",
   "title": "First Class",
-  "chapter": "Travel Day · Flight",
+  "chapter": "Day 1 · Flight",
   "blocks": [
     {
       "type": "text",
-      "content": "The shared armrest becomes a quiet negotiation. Ryan doesn’t ask before he adjusts the blanket over your legs, or reaches to tuck a strand of hair behind your ear when it falls forward. The contact is brief, proprietary, and completely unapologetic.\n\n<<if $appearancePreset eq \"ryan_pink\">>His fingers linger a fraction longer in the pastel hair. The look he gives you is openly pleased with his own design.<<elseif $appearancePreset eq \"company_blonde\">>The gesture is almost courtly, the kind of touch that could pass for manners if you didn’t know better.<<else>>He studies the black hair and the glasses for a second longer, as if still reconciling them with the man who used to sit across from him.<<endif>>"
+      "content": "The shared armrest becomes a quiet negotiation. Ryan does not ask before he adjusts the blanket over your legs, or reaches to tuck a strand of hair behind your ear when it falls forward. The contact is brief, proprietary, and completely unapologetic.\n\n<<if $appearancePreset eq \"ryan_pink\">>His fingers linger a fraction longer in the pastel hair. The look he gives you is openly pleased with his own design — as if the flight is just another chance to inspect the finished product.<<elseif $appearancePreset eq \"company_blonde\">>The gesture is almost courtly, the kind of touch that could pass for manners if you did not know better. His eyes still track the line of the blouse where the new chest changes the fall of the fabric.<<else>>He studies the black hair and the glasses for a second longer, as if still reconciling them with the man who used to sit across from him. The recognition does not make him gentler.<<endif>>"
     },
     {
       "type": "divider",
@@ -19,7 +19,7 @@
       "effects": [
         "$ryanDominance += 7",
         "$submission += 5",
-        "$humiliation += 3"
+        "$humiliation += 4"
       ]
     },
     {
@@ -38,7 +38,7 @@
       "effects": [
         "$ryanRelationship += 4",
         "$ryanDominance += 5",
-        "$humiliation += 2"
+        "$humiliation += 3"
       ]
     },
     {
@@ -59,8 +59,8 @@
       "whenFailed": "hide",
       "effects": [
         "$ryanDominance += 9",
-        "$arousal += 7",
-        "$humiliation += 5",
+        "$arousal += 8",
+        "$humiliation += 6",
         "$submission += 4"
       ]
     }

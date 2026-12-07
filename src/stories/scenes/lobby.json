@@ -2,10 +2,14 @@
   "id": "lobby",
   "title": "Aether Dynamics — Main Lobby",
   "chapter": "Day 0 · Morning",
+  "heroImage": {
+    "src": "/stories/images/lobby.jpg",
+    "alt": "Glass and stone corporate lobby in early morning light"
+  },
   "blocks": [
     {
       "type": "text",
-      "content": "The glass doors of Aether Dynamics slide shut behind you with a soft hydraulic sigh. Cool, filtered air carries the faint scent of citrus cleaner and expensive electronics. The lobby is all pale stone, brushed steel, and floor-to-ceiling windows that turn the early morning light into something clinical.\n\nYour badge hangs around your neck the same way it has every morning for the last three years. Senior systems engineer. One of the two people in the building who can still debug the core inference stack without looking at the documentation.\n\nYou swipe it at the turnstile.\n\n*Denied.*\n\nA low red pulse. The barrier stays locked. You try again, slower. Same result."
+      "content": "The glass doors of Aether Dynamics close behind you with a soft hydraulic sigh. Cool filtered air. Citrus cleaner. The low electrical hum of a building that never fully sleeps.\n\nYou have walked this lobby for three years. Senior systems engineer. One of two people in the company who can still debug the core inference stack without opening the documentation. The badge around your neck has never been a question.\n\nYou swipe it at the turnstile.\n\n*Denied.*\n\nA low red pulse. The barrier does not move. You try again, slower, the way you would reseat a cable. Same result. The light feels louder than it should in the quiet of early morning."
     },
     {
       "type": "divider",
@@ -14,7 +18,7 @@
   ],
   "choices": [
     {
-      "label": "Keep swiping, harder",
+      "label": "Keep swiping — this is ridiculous",
       "target": "lobby_swipe",
       "effects": [
         "$humiliation += 3",

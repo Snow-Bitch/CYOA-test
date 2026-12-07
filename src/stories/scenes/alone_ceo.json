@@ -1,11 +1,11 @@
 {
   "id": "alone_ceo",
   "title": "First Class — Solo",
-  "chapter": "Travel Day · Flight",
+  "chapter": "Day 1 · Flight",
   "blocks": [
     {
       "type": "text",
-      "content": "An older man in the seat across the aisle notices you after the meal service. Mid-fifties, well-cut suit, the quiet confidence of someone who no longer needs to perform status. When he speaks, the tone is measured and genuinely respectful.\n\n<<if $appearancePreset eq \"company_blonde\">>\"Forgive the interruption. You look like someone who actually understands the product side of this circus. I’m heading to the same convention. Elias Kade.\"<<elseif $appearancePreset eq \"ryan_pink\">>He smiles in a way that is warm without being predatory. \"You seem like you might be having a longer day than the rest of us. Elias Kade. If you’d rather sit quietly I won’t be offended.\"<<else>>His gaze is assessing but not hungry. \"You have the look of someone who got dragged into the presentation track against their preferred work. Elias Kade. I run infrastructure for a fund that actually reads the technical papers.\"<<endif>>"
+      "content": "An older man in the seat across the aisle notices you after the meal service. Mid-fifties, well-cut suit, the quiet confidence of someone who no longer needs to perform status. When he speaks, the tone is measured and genuinely respectful — a different species of attention from the tech bros or from Ryan.\n\n<<if $appearancePreset eq \"company_blonde\">>\"Forgive the interruption. You look like someone who actually understands the product side of this circus. I’m heading to the same convention. Elias Kade.\"<<elseif $appearancePreset eq \"ryan_pink\">>He smiles in a way that is warm without being predatory. \"You seem like you might be having a longer day than the rest of us. Elias Kade. If you’d rather sit quietly I won’t be offended.\"<<else>>His gaze is assessing but not hungry. \"You have the look of someone who got dragged into the presentation track against their preferred work. Elias Kade. I run infrastructure for a fund that actually reads the technical papers.\"<<endif>>"
     },
     {
       "type": "divider",
@@ -24,7 +24,7 @@
       "label": "Engage professionally / network",
       "target": "alone_ryan_text",
       "effects": [
-        "$flags.ceo_affection += 8",
+        "$flags.ceo_affection = 8",
         "$flags.ceo_contact = true",
         "$charisma += 2"
       ]
@@ -33,9 +33,9 @@
       "label": "Engage with light reciprocal warmth",
       "target": "alone_ryan_text",
       "effects": [
-        "$flags.ceo_affection += 12",
+        "$flags.ceo_affection = 12",
         "$flags.ceo_contact = true",
-        "$arousal += 2",
+        "$arousal += 3",
         "$charisma += 3"
       ]
     },
@@ -43,11 +43,11 @@
       "label": "Lean into the new body / over-perform femininity",
       "target": "alone_ryan_text",
       "effects": [
-        "$flags.ceo_affection += 6",
+        "$flags.ceo_affection = 6",
         "$flags.ceo_contact = true",
-        "$corruption += 4",
-        "$humiliation += 3",
-        "$arousal += 3"
+        "$corruption += 5",
+        "$humiliation += 4",
+        "$arousal += 4"
       ]
     }
   ]

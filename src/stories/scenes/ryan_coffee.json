@@ -5,13 +5,16 @@
   "blocks": [
     {
       "type": "text",
-      "content": "The words leave your mouth before you’ve fully decided to say them.\n\n\"Want me to grab you another one while I’m up?\"\n\nRyan’s eyes flick to the half-empty cup on his desk, then back to you. Something pleased and faintly predatory settles into his expression.\n\n\"Yeah. Black, one sugar. You know how I take it.\"\n\nHe says it like it’s the most natural thing in the world — you fetching him coffee. Like you’ve done it a dozen times. You haven’t.\n\nBy the time you come back with the cup, the small act has already settled somewhere under your ribs. He takes it without looking up from his screen, murmuring a distracted thanks that somehow still feels like acknowledgment of a hierarchy."
+      "content": "The words leave your mouth before you have fully decided to say them.\n\n\"Want me to grab you another one while I’m up?\"\n\nRyan’s eyes flick to the half-empty cup on his desk, then back to you. Something pleased and faintly predatory settles into his expression — not surprise, recognition. As if a hypothesis just confirmed.\n\n\"Yeah. Black, one sugar. You know how I take it.\"\n\nHe says it like fact. Like you have always known. Like fetching him coffee is the most natural use of your hands this morning.\n\nBy the time you come back with the cup, the small act has already settled under your ribs. He takes it without looking up from his screen, murmuring a distracted thanks that somehow still feels like a rank being confirmed."
     }
   ],
   "choices": [
     {
       "label": "Sit down at your desk",
-      "target": "the_email"
+      "target": "the_email",
+      "effects": [
+        "$humiliation += 4"
+      ]
     }
   ]
 }

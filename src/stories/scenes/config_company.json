@@ -11,7 +11,10 @@
   "choices": [
     {
       "label": "Sign the authorization",
-      "target": "procedure_night"
+      "target": "procedure_night",
+      "effects": [
+        "$humiliation += 4"
+      ]
     }
   ]
 }

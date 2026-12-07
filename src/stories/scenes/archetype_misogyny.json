@@ -5,7 +5,7 @@
   "blocks": [
     {
       "type": "text",
-      "content": "You glance at her nameplate and give a short, dry huff.\n\n\"Yeah. Between the convention and whatever diversity hire just got the last open desk, it’s been a circus.\"\n\nThe temperature at the desk drops several degrees. Mira’s smile freezes into something purely professional. She finishes the pass without another word and sets it on the counter with precise, deliberate care.\n\n\"Have a productive day.\"\n\nThe politeness is colder than any actual insult would have been."
+      "content": "You glance at her nameplate and let out a short, dry breath.\n\n\"Yeah. Between the convention and whatever diversity hire just got the last open desk, it’s been a circus.\"\n\nThe temperature at the desk drops. Mira’s smile freezes into pure procedure. She finishes the pass without another word and sets it on the counter with precise, deliberate care — as if even the plastic should not have to touch you longer than required.\n\n\"Have a productive day.\"\n\nThe politeness is colder than an insult. Somewhere under the irritation, a small ugly part of you notes that the power in the exchange still felt like yours."
     }
   ],
   "choices": [
@@ -13,7 +13,7 @@
       "label": "Take the pass and leave",
       "target": "elevator",
       "effects": [
-        "$humiliation += 2"
+        "$humiliation += 3"
       ]
     }
   ]

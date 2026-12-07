@@ -5,54 +5,54 @@
   "blocks": [
     {
       "type": "text",
-      "content": "Mira takes the tablet back and starts the day-pass print. The little machine whirrs. While it works she glances up at you, curious in that mild, professional way receptionists perfect.\n\n\"Long week ahead? Convention prep is eating everyone alive upstairs.\"\n\nShe says it lightly, making conversation the way people do when the silence would otherwise feel awkward. The pass is still printing."
+      "content": "Mira takes the tablet back and starts the day-pass print job. The machine behind her begins to whir.\n\nWhile it works, she glances up again — less scripted this time, more like a person filling dead air.\n\n\"Long week coming with the convention, right? You look like one of the ones who actually ships things instead of just presenting them. How are you holding up?\""
     },
     {
       "type": "divider",
-      "label": "How do you answer?"
+      "label": "Something in the way you answer will set a tone"
     }
   ],
   "choices": [
     {
-      "label": "Flirt a little — give her a crooked smile and something charming",
+      "label": "Flirt a little — lean on charm",
       "target": "archetype_flirt",
       "effects": [
-        "$archetype = \"flirt\"",
-        "$libido += 5",
-        "$charisma += 4",
+        "$libido += 6",
+        "$charisma += 5",
         "$arousal += 3",
-        "$flags.archetype_flirt = true"
+        "$flags.archetype_flirt = true",
+        "$archetype = \"flirt\""
       ]
     },
     {
-      "label": "Keep it quiet and a little awkward",
+      "label": "Answer quietly, a little shy",
       "target": "archetype_shy",
       "effects": [
-        "$archetype = \"shy\"",
-        "$subservience += 6",
-        "$cuteness += 5",
-        "$submission += 4",
+        "$subservience += 8",
+        "$cuteness += 6",
+        "$submission += 5",
         "$charisma -= 3",
-        "$flags.archetype_shy = true"
+        "$flags.archetype_shy = true",
+        "$archetype = \"shy\""
       ]
     },
     {
-      "label": "Make a dry, slightly sexist comment about the new hire quotas",
+      "label": "Make a sharp, dismissive comment",
       "target": "archetype_misogyny",
       "effects": [
-        "$archetype = \"misogyny\"",
-        "$corruption += 8",
+        "$corruption += 6",
         "$charisma -= 5",
         "$companyStanding -= 4",
-        "$flags.archetype_misogyny = true"
+        "$flags.archetype_misogyny = true",
+        "$archetype = \"misogyny\""
       ]
     },
     {
-      "label": "Stay professional and neutral",
+      "label": "Keep it professional and brief",
       "target": "archetype_normal",
       "effects": [
-        "$archetype = \"normal\"",
-        "$flags.archetype_normal = true"
+        "$flags.archetype_normal = true",
+        "$archetype = \"normal\""
       ]
     }
   ]

@@ -2,18 +2,22 @@
   "id": "procedure_night",
   "title": "Restricted Medical Suite",
   "chapter": "Day 0 · Evening",
+  "heroImage": {
+    "src": "/stories/images/medical_suite.jpg",
+    "alt": "Clinical medical suite with reclined chair, mirrors, observation glass"
+  },
   "blocks": [
     {
       "type": "text",
-      "content": "The suite is colder than the rest of the building. Soft blue under-lighting. A reclined medical chair that looks more expensive than most cars. Mirrored panels along two walls so the subject can observe every stage of the process.\n\nYou change into the open-backed gown in a small anteroom. The fabric is thin enough that your skin shows through in places. The air makes your nipples tighten before anything medical has even started.\n\nWhen you come out, Dr. Voss is waiting with a tray of sensors and a neural interface headset. Ryan is already seated behind the observation glass, headphones on, expression intent."
+      "content": "The suite is colder than the rest of the building. Soft blue under-lighting. A reclined medical chair that looks more expensive than most cars. Mirrored panels along two walls so the subject can observe every stage of the process whether they want to or not.\n\nYou change into the open-backed gown in a small anteroom. The fabric is thin enough that skin shows through in places. Cool air finds your chest and makes your nipples tighten before anything medical has even started — a small, involuntary preview that already feels like a loss of jurisdiction over your own body.\n\nWhen you come out, Dr. Voss is waiting with a tray of sensors and a neural interface headset. Behind the observation glass, Ryan is already seated, headphones on, expression intent. He does not wave. He watches."
     },
     {
       "type": "text",
-      "content": "\"Lie back. The first phase is soft-tissue and surface remodeling. You will remain conscious. Discomfort is expected. Arousal is a documented side effect of the nerve remapping. Panic is optional but unhelpful.\"\n\nThe IV goes in cleanly. The headset settles over your temples with a soft magnetic click. A low harmonic begins — felt more than heard — vibrating somewhere behind your eyes and down your spine.\n\nThe first changes are not subtle for long. Heat blooms under the skin of your chest, spreading outward. Your pectoral tissue softens and begins to swell, pushing against the thin gown. The sensation is deep, invasive, and unmistakably sexual — as if someone is slowly inflating sensitive flesh from the inside. Your nipples stiffen hard and start to ache."
+      "content": "\"Lie back. The first phase is soft-tissue and surface remodeling. You will remain conscious. Discomfort is expected. Arousal is a documented side effect of the nerve remapping. Panic is optional but unhelpful.\"\n\nThe IV goes in cleanly. The headset settles over your temples with a soft magnetic click. A low harmonic begins — felt more than heard — vibrating behind your eyes and down your spine into places you do not usually think about.\n\nThe first changes are not subtle for long.\n\nHeat blooms under the skin of your chest and spreads outward. Pectoral tissue softens and begins to swell, pushing against the thin gown with a slow, invasive pressure that is unmistakably sexual — as if someone is inflating sensitive flesh from the inside while every nerve is forced to sign for the delivery. Your nipples stiffen hard and start to ache. Each breath drags fabric across them."
     },
     {
       "type": "text",
-      "content": "At the same time your hips grow heavier. Bone and fat shift with a dull internal pressure that makes you want to spread your legs. Your ass fills out against the chair. Between your legs, the skin feels tighter, hotter, more exposed even though nothing has changed there yet.\n\nYour face is moving in the mirrors. Jaw softening. Lips becoming fuller. Eyes larger. Cheekbones rising into a shape that no longer belongs to the man who walked in. When you try to speak, your voice cracks upward into a higher, breathier register that makes your stomach drop.\n\nThe gown is damp where your new nipples drag against it. Your cock is half-hard from pure neurological crosstalk and there is nothing you can do about it."
+      "content": "At the same time your hips grow heavier. Bone and fat shift with a dull internal pressure that makes you want to spread your legs just to relieve the geometry. Your ass fills out against the chair. Between your legs the skin feels tighter, hotter, more exposed even though the external change has not fully arrived yet.\n\nYour face is moving in the mirrors. Jaw softening. Lips becoming fuller. Eyes larger. Cheekbones rising into a shape that no longer belongs to the man who walked in. When you try to speak, your voice cracks upward into a higher, breathier register that makes your stomach drop.\n\nThe gown is damp where your new nipples drag against it. Your cock is half-hard from pure neurological crosstalk — arousal with no consent and no clean target — and there is nothing you can do about it.\n\nBehind the glass, Ryan has not looked away once."
     },
     {
       "type": "divider",
@@ -26,8 +30,8 @@
       "target": "procedure_endure",
       "effects": [
         "$submission += 6",
-        "$humiliation += 4",
-        "$arousal += 6",
+        "$humiliation += 5",
+        "$arousal += 7",
         "$transformation += 12",
         "$breasts += 8",
         "$hips += 7",
@@ -39,8 +43,8 @@
       "label": "Watch every change in the mirrors",
       "target": "procedure_watch",
       "effects": [
-        "$humiliation += 10",
-        "$arousal += 12",
+        "$humiliation += 11",
+        "$arousal += 13",
         "$transformation += 12",
         "$breasts += 8",
         "$hips += 7",
@@ -53,8 +57,8 @@
       "target": "procedure_technical",
       "effects": [
         "$companyStanding += 3",
-        "$humiliation += 3",
-        "$arousal += 5",
+        "$humiliation += 4",
+        "$arousal += 6",
         "$transformation += 12",
         "$breasts += 8",
         "$hips += 7",
@@ -66,10 +70,10 @@
       "label": "Fixate on Ryan watching you through the glass",
       "target": "procedure_ryan",
       "effects": [
-        "$ryanDominance += 8",
-        "$humiliation += 12",
-        "$arousal += 14",
-        "$submission += 7",
+        "$ryanDominance += 9",
+        "$humiliation += 13",
+        "$arousal += 15",
+        "$submission += 8",
         "$transformation += 12",
         "$breasts += 8",
         "$hips += 7",

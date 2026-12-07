@@ -5,13 +5,17 @@
   "blocks": [
     {
       "type": "text",
-      "content": "\"What the fuck is this?\"\n\nRyan’s smile widens, just a little.\n\n\"Language. And you already know what it is. The company needs a face that can still answer architecture questions when the press starts poking. You and I were the only ones who qualified. The lottery happened. You lost.\"\n\nHe says *lost* like it’s a private joke.\n\n\"Conference Room B. Ten o’clock. I’d hate for you to be late on your first day as the new booth attraction.\""
+      "content": "\"This is bullshit.\" Your voice stays low, but it carries. \"A lottery. With your father on the board. You expect me to believe that was random?\"\n\nRyan does not flinch. If anything, he looks more comfortable.\n\n\"I expect you to report to Conference Room B at ten. Belief is optional. Compliance isn’t.\"\n\nHe turns back to his monitors with deliberate calm, as if the conversation already bored him. The email remains open on your screen. The clock in the corner reads 9:41."
     }
   ],
   "choices": [
     {
-      "label": "Go to Conference Room B",
-      "target": "conference_room_b"
+      "label": "Get up and head to Conference Room B",
+      "target": "conference_room_b",
+      "effects": [
+        "$humiliation += 3",
+        "$ryanDominance += 4"
+      ]
     }
   ]
 }

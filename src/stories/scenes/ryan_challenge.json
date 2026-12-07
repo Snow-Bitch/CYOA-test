@@ -5,13 +5,16 @@
   "blocks": [
     {
       "type": "text",
-      "content": "You keep your voice low.\n\n\"You hear anything about access flags this morning? Mine got locked out overnight.\"\n\nRyan’s expression doesn’t change much, but something careful moves behind his eyes.\n\n\"IT’s been doing security sweeps for the convention. Probably just a glitch.\" He pauses, then adds, almost lightly, \"Or someone decided you needed a reminder of how the hierarchy works.\"\n\nHe smiles when he says it. The smile doesn’t reach his eyes."
+      "content": "You keep your voice low.\n\n\"My badge got flagged overnight. You wouldn’t know anything about that.\"\n\nRyan’s mouth curves, not quite a smile. He holds your gaze a beat too long.\n\n\"IT’s been messy all week. Convention load. Permissions churn.\" A small shrug. \"If I knew something useful, you’d be the second person I told.\"\n\nIt is almost an answer. It is also almost nothing. The suspicion sits between your desks afterward like a third monitor neither of you will acknowledge."
     }
   ],
   "choices": [
     {
-      "label": "Let it drop and sit down",
-      "target": "the_email"
+      "label": "Sit down and open your inbox",
+      "target": "the_email",
+      "effects": [
+        "$humiliation += 2"
+      ]
     }
   ]
 }

@@ -5,13 +5,16 @@
   "blocks": [
     {
       "type": "text",
-      "content": "The security guard looks up from his tablet with the mild interest of a man who has already decided this is not his problem. You hold up the badge.\n\n\"It was working Friday.\"\n\nHe takes it, scans it against his handheld, and hands it back with a small shake of his head.\n\n\"System says temporary suspension. Reception can sort you a day pass. Happens sometimes with the contractors.\"\n\nYou are not a contractor."
+      "content": "The security guard looks up from his tablet with the mild interest of a man who has already decided this is not his emergency. You hold up the badge.\n\n\"It was working Friday.\"\n\nHe takes it, scans it against a handheld, watches the same red refusal bloom on his screen, and hands it back without hurry.\n\n\"System flag. Overnight. I can’t override from here — reception has to cut a temporary.\" A pause. \"Happens more than you’d think when someone’s status changes.\"\n\nHe says it like weather. You are left holding a piece of plastic that used to mean you belonged on the other side of the barrier."
     }
   ],
   "choices": [
     {
-      "label": "Head to reception",
-      "target": "reception"
+      "label": "Go to reception",
+      "target": "reception",
+      "effects": [
+        "$humiliation += 2"
+      ]
     }
   ]
 }

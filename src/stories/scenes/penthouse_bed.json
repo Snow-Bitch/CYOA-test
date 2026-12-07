@@ -1,20 +1,20 @@
 {
   "id": "penthouse_bed",
   "title": "Penthouse Suite",
-  "chapter": "Travel Day · Night",
+  "chapter": "Day 1 · Night",
   "blocks": [
     {
       "type": "text",
-      "content": "The city is fully lit by the time the plates are cleared. Ryan claims the bathroom second and comes out in a t-shirt and shorts like this is any other work trip. He takes the left side of the bed without discussion.\n\nThere is no couch that counts as a real alternative. The suite was not designed for boundaries.\n\nYou lie down on the right side. The mattress is better than anything you owned as an engineer. The new body settles into it differently — softer points of contact, different weight distribution, a constant low awareness of shape that used to be optional.\n\nRyan turns off his lamp.\n\n\"Convention starts in thirty-six hours,\" he says to the ceiling. \"Try to get used to the parts that still feel wrong. They’re not going back.\"\n\nAfter a while his breathing slows. The suite is quiet except for the air conditioning and the distant sound of the Strip.\n\nSleep, when it comes, is shallow."
+      "content": "The city is fully lit by the time the plates are cleared. Ryan claims the bathroom second and comes out in a t-shirt and shorts like this is any other work trip. He takes the left side of the bed without discussion.\n\nThere is no couch that counts as a real alternative. The suite was not designed for boundaries.\n\nYou lie down on the right side. The mattress is better than anything you owned as an engineer. The new body settles into it differently — softer points of contact, different weight distribution, a constant low awareness of shape that used to be optional and is now simply the condition of being awake.\n\nRyan turns off his lamp.\n\n\"Convention starts in thirty-six hours,\" he says to the ceiling. \"Try to get used to the parts that still feel wrong. They’re not going back.\"\n\nAfter a while his breathing slows. The suite is quiet except for the air conditioning and the distant sound of the Strip.\n\nSleep, when it comes, is shallow — full of the wrong kind of weight, and the memory of glass, and a door that did not stay locked."
     }
   ],
   "choices": [
     {
-      "label": "[End of Travel Day — more content next]",
+      "label": "[End of Day 1 — more content next]",
       "target": "penthouse_bed",
       "condition": "false",
       "whenFailed": "disable",
-      "lockedReason": "Day 1 morning and convention prep coming next."
+      "lockedReason": "Convention morning and booth content coming next."
     }
   ]
 }

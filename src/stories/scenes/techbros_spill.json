@@ -1,11 +1,11 @@
 {
   "id": "techbros_spill",
   "title": "Economy — 28B",
-  "chapter": "Travel Day · Flight",
+  "chapter": "Day 1 · Flight",
   "blocks": [
     {
       "type": "text",
-      "content": "Somewhere over the middle of the country, the window-side one reaches for his drink and knocks the whole cup into your lap.\n\nCold liquid soaks through fabric and into skin. Both of them apologize at once — too loud, too helpful. Hands appear with napkins. The aisle-side one’s fingers press longer than necessary against your thigh and the underside of your new chest while he “helps.”\n\n<<if $appearancePreset eq \"ryan_pink\">>The wet fabric clings in a way that leaves almost nothing to the imagination. His eyes drop and stay there a second too long.<<elseif $appearancePreset eq \"company_blonde\">>You can feel the professional composure you were holding start to fray under the attention and the cold.<<else>>The residual part of you that still expects to be treated like a peer watches the whole performance with cold disgust.<<endif>>"
+      "content": "Somewhere over the middle of the country, the window-side one reaches for his drink and knocks the whole cup into your lap.\n\nCold liquid soaks through fabric and into skin. Both of them apologize at once — too loud, too helpful. Hands appear with napkins. The aisle-side one’s fingers press longer than necessary against your thigh and the underside of your new chest while he “helps.”\n\n<<if $appearancePreset eq \"ryan_pink\">>The wet fabric clings in a way that leaves almost nothing to the imagination. His eyes drop and stay there a second too long. Heat and humiliation arrive in the same wave.<<elseif $appearancePreset eq \"company_blonde\">>You can feel the professional composure you were holding start to fray under the attention and the cold. The body that was supposed to look expensive now looks marked.<<else>>The residual part of you that still expects to be treated like a peer watches the whole performance with cold disgust — and still cannot stop the new nerves from lighting up where his hand lingers.<<endif>>"
     },
     {
       "type": "divider",
@@ -17,9 +17,9 @@
       "label": "Freeze and let them “help”",
       "target": "techbros_final",
       "effects": [
-        "$humiliation += 12",
-        "$arousal += 8",
-        "$submission += 5",
+        "$humiliation += 13",
+        "$arousal += 9",
+        "$submission += 6",
         "$flags.clothes_wet = true"
       ]
     },
@@ -27,7 +27,7 @@
       "label": "Sharply tell them to stop",
       "target": "techbros_final",
       "effects": [
-        "$humiliation += 6",
+        "$humiliation += 7",
         "$flags.clothes_wet = true",
         "$flags.techbros_rebuffed = true"
       ]
@@ -36,7 +36,7 @@
       "label": "Take control of the cleanup yourself",
       "target": "techbros_final",
       "effects": [
-        "$humiliation += 5",
+        "$humiliation += 6",
         "$flags.clothes_wet = true"
       ]
     },
@@ -46,7 +46,7 @@
       "condition": "$appearancePreset eq \"genetics\"",
       "whenFailed": "hide",
       "effects": [
-        "$humiliation += 4",
+        "$humiliation += 5",
         "$charisma += 3",
         "$flags.clothes_wet = true",
         "$flags.techbros_needling = true"
@@ -58,7 +58,7 @@
       "condition": "$appearancePreset eq \"company_blonde\"",
       "whenFailed": "hide",
       "effects": [
-        "$humiliation += 4",
+        "$humiliation += 5",
         "$companyStanding += 1",
         "$flags.clothes_wet = true"
       ]

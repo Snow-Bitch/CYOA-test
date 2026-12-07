@@ -1,11 +1,11 @@
 {
   "id": "both_first_probe",
   "title": "First Class",
-  "chapter": "Travel Day · Flight",
+  "chapter": "Day 1 · Flight",
   "blocks": [
     {
       "type": "text",
-      "content": "Ryan orders drinks for both of you without asking what you want. When the flight attendant moves away, he turns slightly in his seat so his voice stays between the two of you.\n\n\"Be honest. How are you actually handling it? The body. The week. All of it.\"\n\nIt’s the most direct question he’s asked since the procedure. The cabin noise is low enough that the silence after it feels intentional."
+      "content": "Ryan orders drinks for both of you without asking what you want. When the flight attendant moves away, he turns slightly in his seat so his voice stays between the two of you.\n\n\"Be honest. How are you actually handling it? The body. The week. All of it.\"\n\nIt is the most direct question he has asked since the procedure. The cabin noise is low enough that the silence after it feels intentional — a held breath waiting to see which version of you answers."
     },
     {
       "type": "divider",
@@ -19,7 +19,7 @@
       "effects": [
         "$ryanDominance += 8",
         "$submission += 6",
-        "$humiliation += 4"
+        "$humiliation += 5"
       ]
     },
     {
@@ -36,7 +36,7 @@
       "effects": [
         "$ryanRelationship += 5",
         "$ryanDominance += 5",
-        "$humiliation += 3"
+        "$humiliation += 4"
       ]
     },
     {
@@ -47,7 +47,7 @@
       "effects": [
         "$ryanDominance += 12",
         "$submission += 7",
-        "$humiliation += 6",
+        "$humiliation += 7",
         "$flags.acknowledged_iq_drop = true"
       ]
     },
@@ -58,7 +58,7 @@
       "whenFailed": "hide",
       "effects": [
         "$ryanRelationship += 9",
-        "$humiliation += 1",
+        "$humiliation += 2",
         "$flags.residual_competence_shown = true"
       ]
     },
@@ -70,7 +70,7 @@
       "effects": [
         "$companyStanding += 3",
         "$ryanDominance += 3",
-        "$humiliation += 2"
+        "$humiliation += 3"
       ]
     },
     {

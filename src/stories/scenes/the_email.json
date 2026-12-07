@@ -5,16 +5,16 @@
   "blocks": [
     {
       "type": "text",
-      "content": "You drop into your chair and unlock the workstation. The dual monitors bloom to life. Inbox already has the usual overnight noise — build notifications, a couple of pull-request comments, the weekly security digest.\n\nAnd one message sitting at the top in bold, flagged Priority, from **Executive Leadership**.\n\nSubject: *Selection Notice — Experimental Presentation Protocol*\n\nYou open it."
+      "content": "You drop into your chair and unlock the workstation. Dual monitors bloom. The usual overnight noise fills the inbox — build notifications, pull-request comments, the weekly security digest.\n\nAnd one message at the top in bold, flagged Priority, from **Executive Leadership**.\n\nSubject: *Selection Notice — Experimental Presentation Protocol*\n\nYou open it."
     },
     {
       "type": "note",
       "title": "Internal Memorandum",
-      "content": "{{name}},\n\nYou have been selected to participate in Aether Dynamics’ experimental presentation protocol for the upcoming industry convention in Las Vegas.\n\nThe protocol involves a temporary, fully reversible physiological adaptation designed to optimize public-facing representation while retaining technical competency.\n\nYou are required to report to Conference Room B at 10:00 this morning for configuration and consent formalities. The procedure itself will begin this evening.\n\nRyan will serve as designated observer for the duration of the protocol.\n\nFailure to comply will be treated as a material breach of the senior employment agreement.\n\n— Office of the Chief Operating Officer"
+      "content": "{{firstName}} {{lastName}},\n\nYou have been selected to participate in Aether Dynamics’ experimental presentation protocol for the upcoming industry convention in Las Vegas.\n\nThe protocol involves a temporary, fully reversible physiological adaptation designed to optimize public-facing representation while retaining technical competency.\n\nYou are required to report to Conference Room B at 10:00 this morning for configuration and consent formalities. The procedure itself will begin this evening.\n\nRyan will serve as designated observer for the duration of the protocol.\n\nFailure to comply will be treated as a material breach of the senior employment agreement.\n\n— Office of the Chief Operating Officer"
     },
     {
       "type": "text",
-      "content": "The words sit on the screen like they belong to someone else’s life.\n\nAcross the narrow gap between desks, Ryan is already watching you. He doesn’t even pretend to look away. A slow, satisfied smile pulls at the corner of his mouth.\n\n\"Dad mentioned something about a lottery,\" he says quietly. \"Funny how those things work out.\""
+      "content": "The words sit on the screen like they belong to someone else’s life.\n\nAcross the narrow gap between desks, Ryan is already watching you. He does not pretend otherwise. A slow, satisfied smile pulls at the corner of his mouth.\n\n\"Dad mentioned something about a lottery,\" he says quietly. \"Funny how those things work out.\""
     }
   ],
   "choices": [
@@ -38,7 +38,8 @@
       "label": "Force a neutral acknowledgment and stand up",
       "target": "email_reaction_professional",
       "effects": [
-        "$companyStanding += 2"
+        "$companyStanding += 2",
+        "$humiliation += 2"
       ]
     }
   ]

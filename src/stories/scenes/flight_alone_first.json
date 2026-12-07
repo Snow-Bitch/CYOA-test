@@ -1,11 +1,11 @@
 {
   "id": "flight_alone_first",
   "title": "First Class — Solo",
-  "chapter": "Travel Day · Flight",
+  "chapter": "Day 1 · Flight",
   "blocks": [
     {
       "type": "text",
-      "content": "The first-class seat is wide enough that you don’t have to touch anyone. The cabin is quiet, dim, expensive. For the first time since the procedure you have a stretch of time that belongs mostly to you.\n\nThe photo is already on Ryan’s phone. That knowledge sits in the background like a second pulse.\n\nA flight attendant offers champagne, a proper meal, a blanket that actually covers everything. The amenities are real. So is the residual heat in your face and the way the new body settles into the leather."
+      "content": "The first-class seat is wide enough that you do not have to touch anyone. The cabin is quiet, dim, expensive. For the first time since the procedure you have a stretch of time that belongs mostly to you.\n\nThe photo is already on Ryan’s phone. That knowledge sits in the background like a second pulse — not loud, just constant.\n\nA flight attendant offers champagne, a proper meal, a blanket that actually covers everything. The amenities are real. So is the residual heat in your face and the way the new body settles into the leather, soft points of contact reporting themselves whether you invite the information or not."
     },
     {
       "type": "divider",
@@ -17,9 +17,9 @@
       "label": "Actually try to enjoy the amenities",
       "target": "alone_ceo",
       "effects": [
-        "$arousal += 3",
-        "$humiliation += 2",
-        "$corruption += 2",
+        "$arousal += 4",
+        "$humiliation += 3",
+        "$corruption += 3",
         "$flags.enjoyed_first_class = true"
       ]
     },
@@ -27,15 +27,15 @@
       "label": "Stay tense and hyper-aware of the body",
       "target": "alone_ceo",
       "effects": [
-        "$humiliation += 5",
-        "$arousal += 4"
+        "$humiliation += 6",
+        "$arousal += 5"
       ]
     },
     {
       "label": "Use the time to reclaim mental composure",
       "target": "alone_ceo",
       "effects": [
-        "$humiliation += 1",
+        "$humiliation += 2",
         "$flags.tried_to_recenter = true"
       ]
     }
