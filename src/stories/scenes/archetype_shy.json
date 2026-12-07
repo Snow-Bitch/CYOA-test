@@ -1,0 +1,17 @@
+{
+  "id": "archetype_shy",
+  "title": "Reception Desk",
+  "chapter": "Day 0 · Morning",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "You clear your throat and keep your eyes mostly on the counter.\n\n\"Yeah. Pretty busy. Same as always.\"\n\nYour voice comes out quieter than you intended. Mira softens almost immediately, the corporate polish giving way to something gentler.\n\n\"Hey, don’t let them work you to death up there. You look like you could use a real lunch break one of these days.\"\n\nShe slides the finished day pass across with a small, encouraging smile. The kind of look people give a slightly overwhelmed dog. It should feel condescending. Somehow it mostly just feels warm."
+    }
+  ],
+  "choices": [
+    {
+      "label": "Murmur a thank-you and head for the elevators",
+      "target": "elevator"
+    }
+  ]
+}
