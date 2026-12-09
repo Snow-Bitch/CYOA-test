@@ -17,6 +17,12 @@ import {
   isTruthy,
   processPassageDirectives,
 } from './expression';
+import {
+  addOrUpdateQuest,
+  completeQuestEntry,
+  removeQuestEntry,
+  updateQuestEntry,
+} from './quests';
 
 export function evaluateStructuredCondition(
   cond: StructuredCondition,
@@ -80,27 +86,28 @@ export function applyStructuredOperation(
   variables: VariableStore
 ): VariableStore {
   const next = cloneVariables(variables);
-  const { var: key, op, value } = operation;
+  const { var: key = '', op, value } = operation;
 
   switch (op) {
     case 'set':
-      if (value !== undefined) {
+      if (key && value !== undefined) {
         next[key] = Array.isArray(value) ? [...value] : value;
       }
       break;
     case 'add':
-      next[key] = Number(next[key] ?? 0) + Number(value ?? 0);
+      if (key) next[key] = Number(next[key] ?? 0) + Number(value ?? 0);
       break;
     case 'sub':
-      next[key] = Number(next[key] ?? 0) - Number(value ?? 0);
+      if (key) next[key] = Number(next[key] ?? 0) - Number(value ?? 0);
       break;
     case 'mul':
-      next[key] = Number(next[key] ?? 0) * Number(value ?? 1);
+      if (key) next[key] = Number(next[key] ?? 0) * Number(value ?? 1);
       break;
     case 'toggle':
-      next[key] = !isTruthy(next[key]);
+      if (key) next[key] = !isTruthy(next[key]);
       break;
     case 'push': {
+      if (!key) break;
       const item = String(value ?? '');
       const list = Array.isArray(next[key]) ? [...(next[key] as string[])] : [];
       if (item && !list.includes(item)) list.push(item);
@@ -108,13 +115,43 @@ export function applyStructuredOperation(
       break;
     }
     case 'remove': {
+      if (!key) break;
       const item = String(value ?? '');
       const list = Array.isArray(next[key]) ? [...(next[key] as string[])] : [];
       next[key] = list.filter((entry) => entry !== item);
       break;
     }
     case 'unset':
-      delete next[key];
+      if (key) delete next[key];
+      break;
+    case 'questAdd':
+      if (operation.id) {
+        next.quests = addOrUpdateQuest(next, {
+          id: operation.id,
+          title: operation.title,
+          summary: operation.summary,
+          hint: operation.hint,
+        });
+      }
+      break;
+    case 'questUpdate':
+      if (operation.id) {
+        next.quests = updateQuestEntry(next, operation.id, {
+          ...(operation.title !== undefined ? { title: operation.title } : {}),
+          ...(operation.summary !== undefined ? { summary: operation.summary } : {}),
+          ...(operation.hint !== undefined ? { hint: operation.hint } : {}),
+        });
+      }
+      break;
+    case 'questComplete':
+      if (operation.id) {
+        next.quests = completeQuestEntry(next, operation.id, operation.hint);
+      }
+      break;
+    case 'questRemove':
+      if (operation.id) {
+        next.quests = removeQuestEntry(next, operation.id);
+      }
       break;
   }
 
@@ -607,7 +644,20 @@ export function enterScene(
 export function formatVariableValue(val: VariableValue | undefined): string {
   if (val === undefined || val === '') return '—';
   if (typeof val === 'boolean') return val ? 'Yes' : 'No';
-  if (Array.isArray(val)) return val.length === 0 ? 'Empty' : val.join(', ');
+  if (Array.isArray(val)) {
+    if (val.length === 0) return 'Empty';
+    return val
+      .map((item) => {
+        if (typeof item === 'object' && item !== null) {
+          if ('title' in item && item.title) {
+            return String(item.title);
+          }
+          return JSON.stringify(item);
+        }
+        return String(item);
+      })
+      .join(', ');
+  }
   if (typeof val === 'object') {
     const keys = Object.keys(val);
     return keys.length === 0 ? 'Empty' : JSON.stringify(val);

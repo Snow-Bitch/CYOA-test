@@ -1,0 +1,44 @@
+{
+  "id": "day1_card",
+  "title": "Medical Wing Exit",
+  "chapter": "Day 1 · Morning",
+  "onFirstVisit": [
+    "$money += $dailyStipend",
+    "$inventory.push(\"Company Card\")"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "content": "You carry the travel bag down the quiet corridor toward the private exit, where a black sedan is already idling at the curb.\n\nDr. Voss is waiting beside the glass doors with a slim matte-black card case in her hand, as poised and unhurried as if issuing corporate credentials were simply the final line on your chart."
+    },
+    {
+      "type": "speech",
+      "speaker": "voss",
+      "content": "One last administrative item before the car leaves for the airport."
+    },
+    {
+      "type": "text",
+      "content": "She extends a matte-black company debit card stamped with Aether Dynamics’ emblem. It sits cool and surprisingly heavy between two fingers."
+    },
+    {
+      "type": "speech",
+      "speaker": "voss",
+      "content": "This is your company card for the week. Your daily stipend will be transferred onto it automatically each morning. Day one’s allocation of ${{dailyStipend}} is already loaded<<if $appearancePreset eq \"ryan_pink\">> — the base allowance plus Mr. Ellison’s approved adjustment<<elseif $appearancePreset eq \"company_blonde\">> — including the Company Standard presentation adjustment<<endif>>."
+    },
+    {
+      "type": "speech",
+      "speaker": "voss",
+      "content": "Use it for meals, incidentals, or any discretionary changes outside the company-booked itinerary. The stipend refreshes daily, and there will be other opportunities to earn additional compensation later in the convention."
+    }
+  ],
+  "choices": [
+    {
+      "label": "Ask about the stipend limits and those extra opportunities",
+      "target": "day1_card_stipend"
+    },
+    {
+      "label": "Take the card and head out to the car",
+      "target": "day1_to_airport"
+    }
+  ]
+}

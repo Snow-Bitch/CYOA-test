@@ -29,7 +29,7 @@
   "choices": [
     {
       "label": "Take the bag and go downstairs",
-      "target": "day1_to_airport",
+      "target": "day1_card",
       "effects": [
         "$currentOutfit = $wardrobeStyle",
         "$publicExposure += 3",

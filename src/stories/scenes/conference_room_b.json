@@ -14,7 +14,22 @@
     },
     {
       "type": "text",
-      "content": "The display blooms to life. Three life-sized holographic figures rotate slowly."
+      "content": "The display blooms to life. Three life-sized holographic figures rotate slowly. Dr. Voss taps her tablet and gestures to each in turn."
+    },
+    {
+      "type": "speech",
+      "speaker": "voss",
+      "content": "Option one — Company Standard — is the configuration the company carefully selected and recommends. It is an image curated specifically for the company’s benefit. Selecting it will increase your standing in the company, and they are willing to increase your daily stipend as well."
+    },
+    {
+      "type": "speech",
+      "speaker": "voss",
+      "content": "Option two is one that Ryan hand-picked. It was approved by the board, and Ryan will personally greatly increase your daily stipend if you choose it. However, it is unusual, to say the least."
+    },
+    {
+      "type": "speech",
+      "speaker": "voss",
+      "content": "Option three lets your existing genetics take the reins. It applies no curated modifications, but it also offers no additional benefits — no increase to standing or stipend."
     },
     {
       "type": "divider",
@@ -50,7 +65,7 @@
         "$hairColor = \"blonde\"",
         "$hairStyle = \"styled-long\"",
         "$companyStanding += 15",
-        "$money += 40",
+        "$dailyStipend += 200",
         "$submission += 8",
         "$flags.look_company = true",
         "$flags.compulsion_company = true",
@@ -66,7 +81,7 @@
         "$hairColor = \"pastel pink\"",
         "$hairStyle = \"short-cute\"",
         "$heightChange = -8",
-        "$money += 65",
+        "$dailyStipend += 500",
         "$ryanDominance += 22",
         "$intelligenceModifier = -12",
         "$iq += -12",
@@ -88,7 +103,6 @@
         "$hairColor = \"black\"",
         "$hairStyle = \"shoulder-length\"",
         "$wearsGlasses = true",
-        "$money += 15",
         "$companyStanding -= 8",
         "$corruption -= 3",
         "$flags.look_genetics = true"

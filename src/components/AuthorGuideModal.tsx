@@ -114,6 +114,20 @@ Current gold: {{gold}}`}
 "effects": ["$damage = dice(2, 6) + floor($strength / 2)"]`}
             </pre>
           </section>
+
+          <section className="space-y-2">
+            <h3 className="font-display text-base font-semibold">7. Journal &amp; Active Quests</h3>
+            <p className="text-xs text-[var(--cyoa-text-secondary)]">
+              Track ongoing objectives in the sidebar Journal with <code className="font-mono-code">questAdd</code>, <code className="font-mono-code">questHint</code>, <code className="font-mono-code">questUpdate</code>, and <code className="font-mono-code">questComplete</code> (or structured JSON ops). Quests show a summary and a progression hint.
+            </p>
+            <pre className="font-mono-code overflow-x-auto rounded-xl border border-[var(--cyoa-border)] bg-[var(--cyoa-surface)] p-3.5 text-xs leading-relaxed text-[var(--cyoa-text)]">
+{`"effects": [
+  "questAdd(\\"hotel\\", \\"Hotel Stay\\", \\"Pick a room for the week.\\", \\"Meet Ryan in the lobby.\\")",
+  "questHint(\\"hotel\\", \\"Save $280 for a separate room.\\")",
+  "questComplete(\\"hotel\\")"
+]`}
+            </pre>
+          </section>
         </div>
       </div>
     </div>

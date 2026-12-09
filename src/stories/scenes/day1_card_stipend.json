@@ -1,0 +1,44 @@
+{
+  "id": "day1_card_stipend",
+  "title": "Medical Wing Exit",
+  "chapter": "Day 1 · Morning",
+  "blocks": [
+    {
+      "type": "speech",
+      "speaker": "player",
+      "content": "And if ${{dailyStipend}} a day doesn’t stretch far enough — say, for separate travel or a different room?"
+    },
+    {
+      "type": "text",
+      "content": "Dr. Voss does not blink. Her tone stays entirely matter-of-fact."
+    },
+    {
+      "type": "speech",
+      "speaker": "voss",
+      "content": "Standard economy transit and company-assigned lodging are already arranged at no cost to you. Anything beyond that is discretionary."
+    },
+    {
+      "type": "speech",
+      "speaker": "voss",
+      "content": "As for supplemental funds: once convention duties begin, promotional assignments, private client briefings, and special requests can pay out above your daily transfer. Everything settles directly to the card."
+    },
+    {
+      "type": "text",
+      "content": "She taps the edge of her tablet once and glances toward the idling sedan outside the glass."
+    },
+    {
+      "type": "speech",
+      "speaker": "voss",
+      "content": "Your driver is waiting. Do not keep Mr. Ellison at the terminal."
+    }
+  ],
+  "choices": [
+    {
+      "label": "Pocket the card and get in the car",
+      "target": "day1_to_airport",
+      "effects": [
+        "$submission += 1"
+      ]
+    }
+  ]
+}

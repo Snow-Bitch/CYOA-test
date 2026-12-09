@@ -99,6 +99,58 @@ describe('expression engine', () => {
     expect(interpolateText('HP: {{clamp($hp - 15, 0, 100)}}', baseVars, visits)).toBe('HP: 25');
     expect(interpolateText('Clues: {{clues.join(", ")}}', baseVars, visits)).toBe('Clues: badge, keycard');
   });
+
+  it('supports adding, updating, completing, removing, and checking quests', () => {
+    let vars = applyStatementString(
+      'questAdd("vip_upgrade", "First-Class Upgrade", "Secure a first-class seat.", "Talk to Ryan at Gate B17, or call travel.")',
+      baseVars,
+      visits
+    );
+    expect(evaluateConditionString('hasQuest("vip_upgrade")', vars, visits)).toBe(true);
+    expect(evaluateConditionString('questCompleted("vip_upgrade")', vars, visits)).toBe(false);
+
+    vars = applyStatementString(
+      'questHint("vip_upgrade", "Pay $300 at the desk or hear Ryan out.")',
+      vars,
+      visits
+    );
+    expect(vars.quests).toEqual([
+      {
+        id: 'vip_upgrade',
+        title: 'First-Class Upgrade',
+        summary: 'Secure a first-class seat.',
+        hint: 'Pay $300 at the desk or hear Ryan out.',
+        status: 'active',
+      },
+    ]);
+
+    vars = applyStatementString(
+      'questUpdate("vip_upgrade", "Board first class before closing.", "Walk to the desk.")',
+      vars,
+      visits
+    );
+    expect((vars.quests as Array<{ summary: string; hint: string }>)[0]).toMatchObject({
+      summary: 'Board first class before closing.',
+      hint: 'Walk to the desk.',
+    });
+
+    const inlineRes = processPassageDirectives(
+      '<<questAdd("hotel", "Hotel Room", "Decide where to stay.", "Meet Ryan in the lobby.")>>Ready.',
+      vars,
+      visits
+    );
+    expect(inlineRes.text).toBe('Ready.');
+    expect(evaluateConditionString('hasQuest("hotel")', inlineRes.variables, visits)).toBe(true);
+    // Original frame must remain unmutated (deep cloned)
+    expect(evaluateConditionString('hasQuest("hotel")', vars, visits)).toBe(false);
+
+    const completed = applyStatementString('questComplete("vip_upgrade")', inlineRes.variables, visits);
+    expect(evaluateConditionString('hasQuest("vip_upgrade")', completed, visits)).toBe(false);
+    expect(evaluateConditionString('questCompleted("vip_upgrade")', completed, visits)).toBe(true);
+
+    const removed = applyStatementString('questRemove("vip_upgrade")', completed, visits);
+    expect(evaluateConditionString('questCompleted("vip_upgrade")', removed, visits)).toBe(false);
+  });
 });
 
 describe('name capitalization helpers', () => {

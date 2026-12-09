@@ -1,15 +1,27 @@
 import type { VariableStore, VariableValue } from './types';
+import {
+  addOrUpdateQuest,
+  completeQuestEntry,
+  hasActiveQuest,
+  isQuestCompleted,
+  removeQuestEntry,
+  updateQuestEntry,
+} from './quests';
 
 function stripDollar(name: string): string {
   return name.startsWith('$') ? name.slice(1) : name;
 }
 
 function deepCloneValue(val: VariableValue): VariableValue {
-  if (Array.isArray(val)) return [...val];
+  if (Array.isArray(val)) {
+    return val.map((item) => deepCloneValue(item));
+  }
   if (typeof val === 'object' && val !== null) {
-    const copy: Record<string, VariableValue> = {};
+    const copy: Record<string, VariableValue | undefined> = {};
     for (const [k, v] of Object.entries(val)) {
-      copy[k] = deepCloneValue(v);
+      if (v !== undefined) {
+        copy[k] = deepCloneValue(v);
+      }
     }
     return copy;
   }
@@ -429,6 +441,7 @@ function findTopLevelBinaryOp(
 function evaluateBuiltinFunction(
   fnName: string,
   args: Array<VariableValue | undefined>,
+  variables: VariableStore,
   visits: Record<string, number>,
   rng: () => number
 ): VariableValue | undefined {
@@ -438,6 +451,14 @@ function evaluateBuiltinFunction(
     case 'visits': {
       const sceneKey = String(args[0] ?? '');
       return visits[sceneKey] ?? 0;
+    }
+    case 'hasquest': {
+      const questId = String(args[0] ?? '');
+      return hasActiveQuest(variables, questId);
+    }
+    case 'questcompleted': {
+      const questId = String(args[0] ?? '');
+      return isQuestCompleted(variables, questId);
     }
     case 'random': {
       if (args.length === 0) return rng();
@@ -566,7 +587,7 @@ export function evaluateValueExpression(
     const argStr = fnMatch[2].trim();
     const rawArgs = argStr ? splitTopLevelCommas(argStr) : [];
     const evalArgs = rawArgs.map((arg) => evaluateValueExpression(arg, variables, visits, rng));
-    return evaluateBuiltinFunction(fnName, evalArgs, visits, rng);
+    return evaluateBuiltinFunction(fnName, evalArgs, variables, visits, rng);
   }
 
   // Variable / dotted path / visits.x / .length
@@ -615,6 +636,40 @@ export function applyStatementString(
   const next = cloneVariables(variables);
   const trimmed = statement.trim();
   if (!trimmed) return next;
+
+  // Quest helper calls: questAdd(...), questUpdate(...), questHint(...), questComplete(...), questRemove(...)
+  const questCall = trimmed.match(/^(questAdd|questUpdate|questHint|questComplete|questRemove)\(([\s\S]*)\)$/i);
+  if (questCall) {
+    const fn = questCall[1].toLowerCase();
+    const rawArgs = questCall[2].trim() ? splitTopLevelCommas(questCall[2].trim()) : [];
+    const args = rawArgs.map((arg) => {
+      const v = evaluateValueExpression(arg, next, visits, rng);
+      return v === undefined ? undefined : String(v);
+    });
+
+    if (fn === 'questadd' && args[0]) {
+      next.quests = addOrUpdateQuest(next, {
+        id: args[0],
+        title: args[1] ?? args[0],
+        summary: args[2] ?? '',
+        hint: args[3],
+      });
+    } else if (fn === 'questhint' && args[0]) {
+      next.quests = updateQuestEntry(next, args[0], {
+        hint: args[1] ?? '',
+      });
+    } else if (fn === 'questupdate' && args[0]) {
+      next.quests = updateQuestEntry(next, args[0], {
+        ...(args[1] !== undefined && args[1] !== '' ? { summary: args[1] } : {}),
+        ...(args[2] !== undefined ? { hint: args[2] } : {}),
+      });
+    } else if (fn === 'questcomplete' && args[0]) {
+      next.quests = completeQuestEntry(next, args[0], args[1]);
+    } else if (fn === 'questremove' && args[0]) {
+      next.quests = removeQuestEntry(next, args[0]);
+    }
+    return next;
+  }
 
   // unset $var
   const unsetMatch = trimmed.match(/^unset\s+(\$?[a-zA-Z_][a-zA-Z0-9_.]*)$/);
@@ -729,15 +784,74 @@ export function processPassageDirectives(
   // First, recursively resolve conditional <<if ...>> blocks
   const resolvedConditionals = resolveConditionalBlocks(rawText, vars, visits, rng);
 
-  // Next, execute any remaining <<set ...>> statements in order
-  const cleaned = resolvedConditionals.replace(/<<set\s+([^>]+)>>/gi, (_m, stmt: string) => {
+  // Next, execute any remaining <<set ...>> or <<quest* ...>> statements in order
+  const cleaned = executeInlineStatements(resolvedConditionals, (stmt) => {
     vars = applyStatementString(stmt, vars, visits, rng);
-    return '';
   });
 
   // Finally, interpolate {{var}} placeholders
   const interpolated = interpolateText(cleaned, vars, visits, rng);
   return { text: interpolated.trim(), variables: vars };
+}
+
+function executeInlineStatements(
+  input: string,
+  onStatement: (stmt: string) => void
+): string {
+  let out = '';
+  let cursor = 0;
+
+  while (cursor < input.length) {
+    const tagStart = input.indexOf('<<', cursor);
+    if (tagStart === -1) {
+      out += input.slice(cursor);
+      break;
+    }
+
+    const afterOpen = input.slice(tagStart + 2);
+    const setMatch = afterOpen.match(/^set\s+/i);
+    const questMatch = afterOpen.match(/^(quest(?:Add|Update|Hint|Complete|Remove)\s*\()/i);
+    if (!setMatch && !questMatch) {
+      out += input.slice(cursor, tagStart + 2);
+      cursor = tagStart + 2;
+      continue;
+    }
+
+    // Scan for closing >> while respecting quoted strings
+    let quote: string | null = null;
+    let tagEnd = -1;
+    for (let i = tagStart + 2; i < input.length - 1; i++) {
+      const ch = input[i];
+      if (quote) {
+        if (ch === quote && input[i - 1] !== '\\') quote = null;
+        continue;
+      }
+      if (ch === '"' || ch === "'") {
+        quote = ch;
+        continue;
+      }
+      if (ch === '>' && input[i + 1] === '>') {
+        tagEnd = i;
+        break;
+      }
+    }
+
+    if (tagEnd === -1) {
+      out += input.slice(cursor);
+      break;
+    }
+
+    out += input.slice(cursor, tagStart);
+    const inner = setMatch
+      ? input.slice(tagStart + 2 + setMatch[0].length, tagEnd).trim()
+      : input.slice(tagStart + 2, tagEnd).trim();
+    if (inner) {
+      onStatement(inner);
+    }
+    cursor = tagEnd + 2;
+  }
+
+  return out;
 }
 
 function findNextMatch(

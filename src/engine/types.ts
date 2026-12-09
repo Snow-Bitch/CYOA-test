@@ -1,19 +1,44 @@
 export type ThemeMode = 'light' | 'sepia' | 'dark';
 
-export interface VariableMap {
-  [key: string]: VariableValue;
+export interface QuestEntry {
+  id: string;
+  title: string;
+  summary: string;
+  hint?: string;
+  status?: 'active' | 'completed';
+  [key: string]: VariableValue | undefined;
 }
 
-export type VariableValue = string | number | boolean | string[] | VariableMap;
+export interface VariableMap {
+  [key: string]: VariableValue | undefined;
+}
+
+export type VariableValue = string | number | boolean | VariableValue[] | VariableMap;
 
 export type VariableStore = Record<string, VariableValue>;
 
-export type VariableOpType = 'set' | 'add' | 'sub' | 'mul' | 'toggle' | 'push' | 'remove' | 'unset';
+export type VariableOpType =
+  | 'set'
+  | 'add'
+  | 'sub'
+  | 'mul'
+  | 'toggle'
+  | 'push'
+  | 'remove'
+  | 'unset'
+  | 'questAdd'
+  | 'questUpdate'
+  | 'questComplete'
+  | 'questRemove';
 
 export interface StructuredVariableOperation {
-  var: string;
+  var?: string;
   op: VariableOpType;
   value?: VariableValue;
+  id?: string;
+  title?: string;
+  summary?: string;
+  hint?: string;
   condition?: ConditionRule;
 }
 
@@ -128,7 +153,7 @@ export interface Scene {
 export interface TrackedStatConfig {
   key: string;
   label: string;
-  format?: 'number' | 'text' | 'boolean' | 'list' | 'meter';
+  format?: 'number' | 'text' | 'boolean' | 'list' | 'meter' | 'currency';
   max?: number;
 }
 

@@ -63,6 +63,7 @@ This file controls the title shown in the sidebar, which scene loads first, the 
 
 ### Supported `trackedStats` Formats
 - `"number"` — Displays a numeric value (e.g. `3`).
+- `"currency"` — Displays a formatted dollar amount (e.g. `$300`).
 - `"text"` — Displays a string value.
 - `"boolean"` — Displays `Yes` or `No`.
 - `"list"` — Displays an array of strings as a clean bulleted list.
@@ -459,9 +460,71 @@ Supported `"style"` fields:
 
 ---
 
-## 9. Testing Your Scenes in the App
+## 9. Journal & Active Quests
 
-1. Run `npm test` to execute the automated unit and scene-rendering regression suite (checks expression math, randomness, cross-block conditionals, React rendering, name capitalization, and all scenes in `src/stories/scenes/`).
+The sidebar includes a scrollable **Journal** panel that reminds players of active quests they have started. Each quest displays:
+- **Title** — Short quest name shown as the entry heading.
+- **Summary** — What the quest is about.
+- **Hint** — A highlighted tip on how to progress it.
+
+Quests are stored inside `$quests`, so stepping **Back** / **Forward** or saving/loading slots preserves the exact quest state for that timeline step.
+
+### A. Starting & Updating Quests (Shorthand Statements — Recommended)
+Use these inside `onFirstVisit`, `onEnter`, choice `effects`, or inline `<<...>>` tags inside prose:
+
+| Action | Syntax | Example |
+| :--- | :--- | :--- |
+| Start (or overwrite) a quest | `questAdd(id, title, summary, hint)` | `"questAdd(\"vip_upgrade\", \"First-Class Upgrade\", \"Secure a first-class seat before Gate B17 closes.\", \"Call the executive travel desk or speak with Ryan.\")"` |
+| Update only the progression hint | `questHint(id, hint)` | `"questHint(\"vip_upgrade\", \"The travel desk denied you. Pay $300 at the gate or hear Ryan out.\")"` |
+| Update summary and/or hint | `questUpdate(id, summary, hint)` | `"questUpdate(\"vip_upgrade\", \"Board first class alongside Ryan.\", \"Head to the gate desk with your card.\")"` *(pass `\"\"` as `summary` to keep the existing summary)* |
+| Mark a quest completed (removes from active Journal) | `questComplete(id)` | `"questComplete(\"vip_upgrade\")"` |
+| Delete a quest completely | `questRemove(id)` | `"questRemove(\"vip_upgrade\")"` |
+
+**Inline Passage Example:**
+```text
+<<questAdd("hotel_decision", "Evening Accommodations", "Decide where you are staying during the convention.", "Check in with Ryan at the hotel front desk.")>>
+```
+
+### B. Structured JSON Quest Operations
+If you prefer structured JSON objects in `onFirstVisit`, `onEnter`, or choice `effects`:
+
+```json
+"effects": [
+  {
+    "op": "questAdd",
+    "id": "hotel_decision",
+    "title": "Evening Accommodations",
+    "summary": "Decide whether to share the penthouse or pay for your own room.",
+    "hint": "Speak with the front desk or save at least $280."
+  },
+  {
+    "op": "questUpdate",
+    "id": "hotel_decision",
+    "summary": "Your stipend covers a private room if you want distance from Ryan.",
+    "hint": "Choose 'Book a regular room out of pocket' in the lobby."
+  },
+  {
+    "op": "questComplete",
+    "id": "hotel_decision"
+  }
+]
+```
+
+> **Tip:** Both `"questUpdate"` and `questUpdate(...)` update only the fields you supply—so you can refresh just the `"hint"` without rewriting the `"summary"`. Both structured operations and `questAdd(...)` also work conditionally (e.g., `"condition": "$money < 280"`).
+
+### C. Checking Quests in Conditionals
+- `hasQuest("vip_upgrade")` — `true` while the quest is active in the Journal.
+- `questCompleted("vip_upgrade")` — `true` after `questComplete("vip_upgrade")` has been called.
+
+```text
+<<if hasQuest("hotel_decision")>>You still haven't settled where you're sleeping tonight.<<endif>>
+```
+
+---
+
+## 10. Testing Your Scenes in the App
+
+1. Run `npm test` to execute the automated unit and scene-rendering regression suite (checks expression math, randomness, cross-block conditionals, React rendering, name capitalization, quests, and all scenes in `src/stories/scenes/`).
 2. Run `npm run dev` to launch the app on port `3000`.
-3. Open **Variables & Scenes** in the left sidebar to inspect all live variables, create/modify test variables on the fly, check for broken choice links, and jump directly to any scene in `src/stories/scenes/`.
-4. Switch between **Light**, **Sepia**, and **Dark** modes in the sidebar to verify how your scene prose and illustrations look in every theme.
+3. Open **Variables & Scenes** in the left sidebar (after unlocking **Dev Mode**) to inspect all live variables, create/modify test variables on the fly, check for broken choice links, and jump directly to any scene in `src/stories/scenes/`.
+4. Switch between **Light**, **Sepia**, and **Dark** modes at the bottom of the sidebar to verify how your scene prose and illustrations look in every theme.

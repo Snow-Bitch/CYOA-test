@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Scene, SceneBlock } from '../types';
-import { enterScene, resolveSceneBlocks } from '../variables';
+import { getActiveQuests } from '../quests';
+import { applyOperations, enterScene, resolveSceneBlocks } from '../variables';
 
 describe('resolveSceneBlocks & cross-block conditionals', () => {
   const crossBlockScene: SceneBlock[] = [
@@ -98,5 +99,60 @@ describe('resolveSceneBlocks & cross-block conditionals', () => {
 
     const frameB = enterScene(scene, { pick: 'b' }, {}, 0);
     expect(frameB.variables.chosen).toBe('B');
+  });
+
+  it('applies structured questAdd, questUpdate, questComplete, and questRemove operations', () => {
+    const added = applyOperations(
+      [
+        {
+          op: 'questAdd',
+          id: 'badge_fix',
+          title: 'Fix Access Badge',
+          summary: 'Your security badge was flagged overnight.',
+          hint: 'Speak with Mira at reception.',
+        },
+      ],
+      { quests: [] },
+      {}
+    );
+
+    expect(getActiveQuests(added)).toEqual([
+      {
+        id: 'badge_fix',
+        title: 'Fix Access Badge',
+        summary: 'Your security badge was flagged overnight.',
+        hint: 'Speak with Mira at reception.',
+        status: 'active',
+      },
+    ]);
+
+    const updated = applyOperations(
+      [
+        {
+          op: 'questUpdate',
+          id: 'badge_fix',
+          hint: 'Collect your temporary pass and head upstairs.',
+        },
+      ],
+      added,
+      {}
+    );
+
+    expect(getActiveQuests(updated)[0].summary).toBe('Your security badge was flagged overnight.');
+    expect(getActiveQuests(updated)[0].hint).toBe('Collect your temporary pass and head upstairs.');
+
+    const completed = applyOperations(
+      [{ op: 'questComplete', id: 'badge_fix' }],
+      updated,
+      {}
+    );
+    expect(getActiveQuests(completed)).toEqual([]);
+
+    const removed = applyOperations(
+      [{ op: 'questRemove', id: 'badge_fix' }],
+      completed,
+      {}
+    );
+    expect(removed.quests).toEqual([]);
   });
 });

@@ -33,6 +33,7 @@
     "ryanDominance": 10,
     "companyStanding": 60,
     "money": 0,
+    "dailyStipend": 300,
     "publicExposure": 0,
     "appearancePreset": "",
     "wardrobeStyle": "",
@@ -42,6 +43,7 @@
     "flags": {},
     "inventory": [],
     "compulsions": [],
+    "quests": [],
     "archetype": "",
     "firstName": "",
     "lastName": "",
@@ -49,10 +51,9 @@
   },
   "trackedStats": [
     {
-      "key": "transformation",
-      "label": "Transformation",
-      "format": "meter",
-      "max": 100
+      "key": "money",
+      "label": "Money",
+      "format": "currency"
     },
     {
       "key": "submission",

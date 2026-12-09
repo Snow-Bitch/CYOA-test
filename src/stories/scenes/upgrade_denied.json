@@ -54,10 +54,11 @@
     {
       "label": "Pay for the upgrade yourself",
       "target": "upgrade_paid_after_deny",
-      "condition": "$money >= 400",
-      "whenFailed": "hide",
+      "condition": "$money >= 300",
+      "whenFailed": "disable",
+      "lockedReason": "Costs $300.",
       "effects": [
-        "$money -= 400",
+        "$money -= 300",
         "$flags.flight_both_first = true",
         "$flags.paid_upgrade_after_deny = true"
       ]

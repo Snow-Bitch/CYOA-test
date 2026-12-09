@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -13,10 +13,14 @@ import {
   SlidersHorizontal,
   Sun,
   Unlock,
+  Wallet,
   X,
 } from 'lucide-react';
+import { getActiveQuests } from '../engine/quests';
+import { formatNameCapitalization } from '../engine/textFormat';
 import { formatVariableValue } from '../engine/variables';
 import type { StoryConfig, ThemeMode, VariableStore } from '../engine/types';
+import { resolveCharacter } from '../stories/characters';
 
 interface SidebarProps {
   config: StoryConfig;
@@ -42,6 +46,12 @@ interface SidebarProps {
   devModeUnlocked: boolean;
   onOpenDevUnlock: () => void;
   onLockDevMode: () => void;
+}
+
+function formatMoney(rawVal: unknown): string {
+  const amount = Number(rawVal ?? 0);
+  if (!Number.isFinite(amount)) return '$0';
+  return `${amount < 0 ? '-' : ''}$${Math.abs(amount).toLocaleString()}`;
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({
@@ -70,6 +80,26 @@ export const Sidebar: React.FC<SidebarProps> = ({
   onLockDevMode,
 }) => {
   const [confirmRestart, setConfirmRestart] = useState(false);
+  const [portraitFailed, setPortraitFailed] = useState(false);
+
+  const playerCharacter = resolveCharacter('player', variables);
+  const rawLastName =
+    typeof variables.lastName === 'string' && variables.lastName.trim()
+      ? formatNameCapitalization(variables.lastName)
+      : '';
+  const displayName =
+    playerCharacter.name !== 'You' && rawLastName
+      ? `${playerCharacter.name} ${rawLastName}`
+      : playerCharacter.name;
+  const formattedMoney = formatMoney(variables.money);
+  const visibleStats = config.trackedStats.filter(
+    (stat) => stat.key !== 'money' && stat.key !== 'transformation'
+  );
+  const activeQuests = getActiveQuests(variables);
+
+  useEffect(() => {
+    setPortraitFailed(false);
+  }, [playerCharacter.portrait]);
 
   const themeOptions: Array<{ id: ThemeMode; label: string; icon: React.ReactNode }> = [
     { id: 'light', label: 'Light', icon: <Sun className="h-3.5 w-3.5" aria-hidden="true" /> },
@@ -78,8 +108,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
   ];
 
   const sidebarContent = (
-    <div className="flex h-full flex-col justify-between overflow-y-auto px-5 py-6">
-      <div className="space-y-6">
+    <div className="flex h-full flex-col justify-between overflow-y-auto px-5 py-5">
+      <div className="space-y-5">
         {/* Story Identity + Collapse */}
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
@@ -87,13 +117,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
               {config.title}
             </h2>
             {config.subtitle && (
-              <p className="mt-1 text-xs leading-relaxed text-[var(--cyoa-text-muted)]">
+              <p className="mt-0.5 text-xs leading-relaxed text-[var(--cyoa-text-muted)]">
                 {config.subtitle}
-              </p>
-            )}
-            {config.author && (
-              <p className="mt-1 text-xs text-[var(--cyoa-text-secondary)]">
-                By {config.author}
               </p>
             )}
           </div>
@@ -112,7 +137,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </div>
 
         {/* SugarCube History Navigation */}
-        <div className="space-y-2 border-t border-[var(--cyoa-border)] pt-5">
+        <div
+          data-testid="sidebar-history-controls"
+          className="space-y-2 border-t border-[var(--cyoa-border)] pt-4"
+        >
           <div className="flex items-center justify-between text-xs text-[var(--cyoa-text-muted)]">
             <span className="font-medium text-[var(--cyoa-text-secondary)]">History</span>
             <span className="tabular-nums">
@@ -141,65 +169,52 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </div>
         </div>
 
-        {/* Reading Appearance: 3 Modes (Light, Sepia, Dark) + Text Size */}
-        <div className="space-y-3 border-t border-[var(--cyoa-border)] pt-5">
-          <p className="text-xs font-medium text-[var(--cyoa-text-secondary)]">Reading Mode</p>
-          <div
-            role="radiogroup"
-            aria-label="Reading theme"
-            className="grid grid-cols-3 gap-1 rounded-lg border border-[var(--cyoa-border)] bg-[var(--cyoa-bg)] p-1"
-          >
-            {themeOptions.map((opt) => {
-              const active = theme === opt.id;
-              return (
-                <button
-                  key={opt.id}
-                  type="button"
-                  role="radio"
-                  aria-checked={active}
-                  onClick={() => onChangeTheme(opt.id)}
-                  className={`inline-flex min-h-[34px] items-center justify-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium transition-colors whitespace-nowrap ${
-                    active
-                      ? 'bg-[var(--cyoa-surface-elevated)] text-[var(--cyoa-text)] shadow-xs border border-[var(--cyoa-border)]'
-                      : 'text-[var(--cyoa-text-muted)] hover:text-[var(--cyoa-text)]'
-                  }`}
-                >
-                  {opt.icon}
-                  {opt.label}
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="flex items-center justify-between pt-1">
-            <span className="text-xs text-[var(--cyoa-text-muted)]">Text Size</span>
-            <div className="flex items-center gap-1 rounded-lg border border-[var(--cyoa-border)] bg-[var(--cyoa-bg)] p-0.5">
-              {(['sm', 'md', 'lg'] as const).map((sz) => (
-                <button
-                  key={sz}
-                  type="button"
-                  onClick={() => onChangeFontSize(sz)}
-                  className={`rounded px-2.5 py-1 text-xs font-medium transition-colors ${
-                    fontSize === sz
-                      ? 'bg-[var(--cyoa-surface-elevated)] text-[var(--cyoa-text)]'
-                      : 'text-[var(--cyoa-text-muted)] hover:text-[var(--cyoa-text)]'
-                  }`}
-                >
-                  {sz === 'sm' ? 'Small' : sz === 'md' ? 'Medium' : 'Large'}
-                </button>
-              ))}
+        {/* Player Portrait, Name & Prominent Money Counter */}
+        <div className="flex flex-col items-center border-t border-[var(--cyoa-border)] pt-5 text-center">
+          {playerCharacter.portrait && !portraitFailed ? (
+            <img
+              src={playerCharacter.portrait}
+              alt={displayName}
+              onError={() => setPortraitFailed(true)}
+              className="h-24 w-24 rounded-2xl border border-[var(--cyoa-border-strong)] object-cover shadow-xs"
+            />
+          ) : (
+            <div
+              className="flex h-24 w-24 items-center justify-center rounded-2xl border border-[var(--cyoa-border-strong)] bg-[var(--cyoa-surface-elevated)] font-display text-2xl font-semibold text-[var(--cyoa-text-secondary)] shadow-xs"
+              aria-hidden="true"
+            >
+              {displayName.slice(0, 2).toUpperCase()}
             </div>
+          )}
+
+          <p
+            data-testid="sidebar-player-name"
+            className="font-display mt-3 text-base font-semibold leading-tight text-[var(--cyoa-text)]"
+          >
+            {displayName}
+          </p>
+
+          <div
+            data-testid="sidebar-money-counter"
+            aria-label={`Money: ${formattedMoney}`}
+            className="mt-2.5 flex w-full items-center justify-between rounded-xl border border-[var(--cyoa-border-strong)] bg-[var(--cyoa-surface-elevated)] px-3.5 py-2.5"
+          >
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--cyoa-text-secondary)]">
+              <Wallet className="h-4 w-4 text-[var(--cyoa-accent)]" aria-hidden="true" />
+              Money
+            </span>
+            <span className="font-mono-code text-lg font-bold tabular-nums tracking-tight text-[var(--cyoa-text)]">
+              {formattedMoney}
+            </span>
           </div>
         </div>
 
-        {/* Tracked Story Variables */}
-        {config.trackedStats.length > 0 && (
-          <div className="space-y-3 border-t border-[var(--cyoa-border)] pt-5">
-            <p className="text-xs font-medium text-[var(--cyoa-text-secondary)]">
-              Journal & State
-            </p>
+        {/* Stats */}
+        {visibleStats.length > 0 && (
+          <div className="space-y-3 border-t border-[var(--cyoa-border)] pt-4">
+            <p className="text-xs font-medium text-[var(--cyoa-text-secondary)]">Stats</p>
             <div className="space-y-3">
-              {config.trackedStats.map((stat) => {
+              {visibleStats.map((stat) => {
                 const rawVal = variables[stat.key];
                 if (stat.format === 'meter') {
                   const num = Number(rawVal ?? 0);
@@ -236,10 +251,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       {list.length === 0 ? (
                         <p className="text-xs italic text-[var(--cyoa-text-muted)]">None yet</p>
                       ) : (
-                        <ul className="space-y-1 pl-3 text-xs text-[var(--cyoa-text)] border-l border-[var(--cyoa-border)]">
-                          {list.map((item) => (
-                            <li key={item} className="leading-snug">
-                              {item}
+                        <ul className="space-y-1 border-l border-[var(--cyoa-border)] pl-3 text-xs text-[var(--cyoa-text)]">
+                          {list.map((item, idx) => (
+                            <li key={`${idx}-${String(item)}`} className="leading-snug">
+                              {typeof item === 'object' && item !== null && 'title' in item
+                                ? String(item.title)
+                                : String(item)}
                             </li>
                           ))}
                         </ul>
@@ -248,10 +265,21 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   );
                 }
 
+                if (stat.format === 'currency') {
+                  return (
+                    <div key={stat.key} className="flex items-center justify-between text-xs">
+                      <span className="text-[var(--cyoa-text-secondary)]">{stat.label}</span>
+                      <span className="font-mono-code font-medium tabular-nums text-[var(--cyoa-text)]">
+                        {formatMoney(rawVal)}
+                      </span>
+                    </div>
+                  );
+                }
+
                 return (
                   <div key={stat.key} className="flex items-center justify-between text-xs">
                     <span className="text-[var(--cyoa-text-secondary)]">{stat.label}</span>
-                    <span className="font-mono-code tabular-nums font-medium text-[var(--cyoa-text)]">
+                    <span className="font-mono-code font-medium tabular-nums text-[var(--cyoa-text)]">
                       {formatVariableValue(rawVal)}
                     </span>
                   </div>
@@ -260,97 +288,196 @@ export const Sidebar: React.FC<SidebarProps> = ({
             </div>
           </div>
         )}
+
+        {/* Scrollable Journal / Active Quests */}
+        <div className="space-y-2.5 border-t border-[var(--cyoa-border)] pt-4">
+          <div className="flex items-center justify-between text-xs">
+            <span className="font-medium text-[var(--cyoa-text-secondary)]">Journal</span>
+            <span className="tabular-nums text-[var(--cyoa-text-muted)]">
+              {activeQuests.length === 0
+                ? 'Empty'
+                : `${activeQuests.length} active`}
+            </span>
+          </div>
+          <div
+            aria-label="Journal entries"
+            className="max-h-44 overflow-y-auto rounded-xl border border-[var(--cyoa-border)] bg-[var(--cyoa-bg)]/60 p-3"
+          >
+            {activeQuests.length === 0 ? (
+              <p className="py-2 text-xs italic text-[var(--cyoa-text-muted)]">
+                No ongoing quests yet.
+              </p>
+            ) : (
+              <ul className="divide-y divide-[var(--cyoa-border)]">
+                {activeQuests.map((quest) => (
+                  <li key={quest.id} className="py-2.5 first:pt-0 last:pb-0">
+                    <p className="text-xs font-semibold leading-snug text-[var(--cyoa-text)]">
+                      {quest.title}
+                    </p>
+                    {quest.summary && (
+                      <p className="mt-1 text-xs leading-relaxed text-[var(--cyoa-text-secondary)]">
+                        {quest.summary}
+                      </p>
+                    )}
+                    {quest.hint && (
+                      <p className="mt-1.5 border-l-2 border-[var(--cyoa-accent)] pl-2 text-[11px] leading-snug text-[var(--cyoa-accent)]">
+                        Hint: {quest.hint}
+                      </p>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </div>
       </div>
 
-      {/* Bottom Action Menu */}
-      <div className="mt-8 space-y-2 border-t border-[var(--cyoa-border)] pt-5">
-        <button
-          type="button"
-          onClick={onOpenSaves}
-          className="flex min-h-[40px] w-full items-center gap-2.5 rounded-lg border border-[var(--cyoa-border)] bg-[var(--cyoa-surface-elevated)] px-3.5 py-2 text-xs font-medium text-[var(--cyoa-text)] transition-colors hover:bg-[var(--cyoa-surface-hover)] whitespace-nowrap"
-        >
-          <Bookmark className="h-3.5 w-3.5 text-[var(--cyoa-text-muted)]" aria-hidden="true" />
-          Saves
-        </button>
-
-        {devModeUnlocked && (
+      {/* Bottom Controls + Reading Appearance at the Very Bottom */}
+      <div className="mt-6 space-y-5 border-t border-[var(--cyoa-border)] pt-4">
+        {/* Action Menu */}
+        <div className="space-y-2">
           <button
             type="button"
-            onClick={onOpenInspector}
+            onClick={onOpenSaves}
             className="flex min-h-[40px] w-full items-center gap-2.5 rounded-lg border border-[var(--cyoa-border)] bg-[var(--cyoa-surface-elevated)] px-3.5 py-2 text-xs font-medium text-[var(--cyoa-text)] transition-colors hover:bg-[var(--cyoa-surface-hover)] whitespace-nowrap"
           >
-            <SlidersHorizontal
-              className="h-3.5 w-3.5 text-[var(--cyoa-text-muted)]"
-              aria-hidden="true"
-            />
-            Variables & Scenes
+            <Bookmark className="h-3.5 w-3.5 text-[var(--cyoa-text-muted)]" aria-hidden="true" />
+            Saves
           </button>
-        )}
 
-        <button
-          type="button"
-          onClick={onOpenGuide}
-          className="flex min-h-[40px] w-full items-center gap-2.5 rounded-lg border border-[var(--cyoa-border)] bg-[var(--cyoa-surface-elevated)] px-3.5 py-2 text-xs font-medium text-[var(--cyoa-text)] transition-colors hover:bg-[var(--cyoa-surface-hover)] whitespace-nowrap"
+          {devModeUnlocked && (
+            <button
+              type="button"
+              onClick={onOpenInspector}
+              className="flex min-h-[40px] w-full items-center gap-2.5 rounded-lg border border-[var(--cyoa-border)] bg-[var(--cyoa-surface-elevated)] px-3.5 py-2 text-xs font-medium text-[var(--cyoa-text)] transition-colors hover:bg-[var(--cyoa-surface-hover)] whitespace-nowrap"
+            >
+              <SlidersHorizontal
+                className="h-3.5 w-3.5 text-[var(--cyoa-text-muted)]"
+                aria-hidden="true"
+              />
+              Variables & Scenes
+            </button>
+          )}
+
+          <button
+            type="button"
+            onClick={onOpenGuide}
+            className="flex min-h-[40px] w-full items-center gap-2.5 rounded-lg border border-[var(--cyoa-border)] bg-[var(--cyoa-surface-elevated)] px-3.5 py-2 text-xs font-medium text-[var(--cyoa-text)] transition-colors hover:bg-[var(--cyoa-surface-hover)] whitespace-nowrap"
+          >
+            <BookOpen className="h-3.5 w-3.5 text-[var(--cyoa-text-muted)]" aria-hidden="true" />
+            Author Guide
+          </button>
+
+          {devModeUnlocked ? (
+            <button
+              type="button"
+              onClick={onLockDevMode}
+              className="flex min-h-[40px] w-full items-center gap-2.5 rounded-lg border border-[var(--cyoa-border)] bg-transparent px-3.5 py-2 text-xs font-medium text-[var(--cyoa-text-secondary)] transition-colors hover:bg-[var(--cyoa-surface-hover)] hover:text-[var(--cyoa-text)] whitespace-nowrap"
+            >
+              <Unlock className="h-3.5 w-3.5 text-[var(--cyoa-accent)]" aria-hidden="true" />
+              Lock Dev Mode
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={onOpenDevUnlock}
+              className="flex min-h-[40px] w-full items-center gap-2.5 rounded-lg border border-[var(--cyoa-border)] bg-transparent px-3.5 py-2 text-xs font-medium text-[var(--cyoa-text-secondary)] transition-colors hover:bg-[var(--cyoa-surface-hover)] hover:text-[var(--cyoa-text)] whitespace-nowrap"
+            >
+              <Lock className="h-3.5 w-3.5 text-[var(--cyoa-text-muted)]" aria-hidden="true" />
+              Dev Mode
+            </button>
+          )}
+
+          {!confirmRestart ? (
+            <button
+              type="button"
+              onClick={() => setConfirmRestart(true)}
+              className="flex min-h-[40px] w-full items-center gap-2.5 rounded-lg border border-[var(--cyoa-border)] bg-transparent px-3.5 py-2 text-xs font-medium text-[var(--cyoa-text-secondary)] transition-colors hover:bg-[var(--cyoa-surface-hover)] hover:text-[var(--cyoa-text)] whitespace-nowrap"
+            >
+              <RotateCcw className="h-3.5 w-3.5 text-[var(--cyoa-text-muted)]" aria-hidden="true" />
+              Restart Story
+            </button>
+          ) : (
+            <div className="rounded-lg border border-[var(--cyoa-border-strong)] bg-[var(--cyoa-surface-elevated)] p-2.5">
+              <p className="mb-2 text-xs text-[var(--cyoa-text-secondary)]">
+                Reset progress and variables?
+              </p>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setConfirmRestart(false);
+                    onRestart();
+                  }}
+                  className="flex-1 rounded-md bg-[var(--cyoa-accent)] px-2.5 py-1.5 text-xs font-medium text-[var(--cyoa-accent-text)] hover:bg-[var(--cyoa-accent-hover)]"
+                >
+                  Confirm
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setConfirmRestart(false)}
+                  className="flex-1 rounded-md border border-[var(--cyoa-border)] px-2.5 py-1.5 text-xs font-medium text-[var(--cyoa-text-secondary)] hover:bg-[var(--cyoa-surface-hover)]"
+                >
+                  Cancel
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Reading Mode & Text Size at the very bottom */}
+        <div
+          data-testid="sidebar-reading-appearance"
+          className="space-y-3 border-t border-[var(--cyoa-border)] pt-4"
         >
-          <BookOpen className="h-3.5 w-3.5 text-[var(--cyoa-text-muted)]" aria-hidden="true" />
-          Author Guide
-        </button>
+          <p className="text-xs font-medium text-[var(--cyoa-text-secondary)]">Reading Mode</p>
+          <div
+            role="radiogroup"
+            aria-label="Reading theme"
+            className="grid grid-cols-3 gap-1 rounded-lg border border-[var(--cyoa-border)] bg-[var(--cyoa-bg)] p-1"
+          >
+            {themeOptions.map((opt) => {
+              const active = theme === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={active}
+                  onClick={() => onChangeTheme(opt.id)}
+                  className={`inline-flex min-h-[34px] items-center justify-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium transition-colors whitespace-nowrap ${
+                    active
+                      ? 'border border-[var(--cyoa-border)] bg-[var(--cyoa-surface-elevated)] text-[var(--cyoa-text)] shadow-xs'
+                      : 'text-[var(--cyoa-text-muted)] hover:text-[var(--cyoa-text)]'
+                  }`}
+                >
+                  {opt.icon}
+                  {opt.label}
+                </button>
+              );
+            })}
+          </div>
 
-        {devModeUnlocked ? (
-          <button
-            type="button"
-            onClick={onLockDevMode}
-            className="flex min-h-[40px] w-full items-center gap-2.5 rounded-lg border border-[var(--cyoa-border)] bg-transparent px-3.5 py-2 text-xs font-medium text-[var(--cyoa-text-secondary)] transition-colors hover:bg-[var(--cyoa-surface-hover)] hover:text-[var(--cyoa-text)] whitespace-nowrap"
-          >
-            <Unlock className="h-3.5 w-3.5 text-[var(--cyoa-accent)]" aria-hidden="true" />
-            Lock Dev Mode
-          </button>
-        ) : (
-          <button
-            type="button"
-            onClick={onOpenDevUnlock}
-            className="flex min-h-[40px] w-full items-center gap-2.5 rounded-lg border border-[var(--cyoa-border)] bg-transparent px-3.5 py-2 text-xs font-medium text-[var(--cyoa-text-secondary)] transition-colors hover:bg-[var(--cyoa-surface-hover)] hover:text-[var(--cyoa-text)] whitespace-nowrap"
-          >
-            <Lock className="h-3.5 w-3.5 text-[var(--cyoa-text-muted)]" aria-hidden="true" />
-            Dev Mode
-          </button>
-        )}
-
-        {!confirmRestart ? (
-          <button
-            type="button"
-            onClick={() => setConfirmRestart(true)}
-            className="flex min-h-[40px] w-full items-center gap-2.5 rounded-lg border border-[var(--cyoa-border)] bg-transparent px-3.5 py-2 text-xs font-medium text-[var(--cyoa-text-secondary)] transition-colors hover:bg-[var(--cyoa-surface-hover)] hover:text-[var(--cyoa-text)] whitespace-nowrap"
-          >
-            <RotateCcw className="h-3.5 w-3.5 text-[var(--cyoa-text-muted)]" aria-hidden="true" />
-            Restart Story
-          </button>
-        ) : (
-          <div className="rounded-lg border border-[var(--cyoa-border-strong)] bg-[var(--cyoa-surface-elevated)] p-2.5">
-            <p className="mb-2 text-xs text-[var(--cyoa-text-secondary)]">
-              Reset progress and variables?
-            </p>
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  setConfirmRestart(false);
-                  onRestart();
-                }}
-                className="flex-1 rounded-md bg-[var(--cyoa-accent)] px-2.5 py-1.5 text-xs font-medium text-[var(--cyoa-accent-text)] hover:bg-[var(--cyoa-accent-hover)]"
-              >
-                Confirm
-              </button>
-              <button
-                type="button"
-                onClick={() => setConfirmRestart(false)}
-                className="flex-1 rounded-md border border-[var(--cyoa-border)] px-2.5 py-1.5 text-xs font-medium text-[var(--cyoa-text-secondary)] hover:bg-[var(--cyoa-surface-hover)]"
-              >
-                Cancel
-              </button>
+          <div className="flex items-center justify-between pt-0.5">
+            <span className="text-xs text-[var(--cyoa-text-muted)]">Text Size</span>
+            <div className="flex items-center gap-1 rounded-lg border border-[var(--cyoa-border)] bg-[var(--cyoa-bg)] p-0.5">
+              {(['sm', 'md', 'lg'] as const).map((sz) => (
+                <button
+                  key={sz}
+                  type="button"
+                  onClick={() => onChangeFontSize(sz)}
+                  className={`rounded px-2.5 py-1 text-xs font-medium transition-colors ${
+                    fontSize === sz
+                      ? 'bg-[var(--cyoa-surface-elevated)] text-[var(--cyoa-text)]'
+                      : 'text-[var(--cyoa-text-muted)] hover:text-[var(--cyoa-text)]'
+                  }`}
+                >
+                  {sz === 'sm' ? 'Small' : sz === 'md' ? 'Medium' : 'Large'}
+                </button>
+              ))}
             </div>
           </div>
-        )}
+        </div>
       </div>
     </div>
   );
@@ -359,7 +486,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
     <>
       {/* Desktop Collapsible Sidebar */}
       {collapsed ? (
-        <aside className="hidden lg:flex fixed left-0 top-0 bottom-0 z-20 w-12 flex-col items-center border-r border-[var(--cyoa-border)] bg-[var(--cyoa-surface)] py-5">
+        <aside className="fixed bottom-0 left-0 top-0 z-20 hidden w-12 flex-col items-center border-r border-[var(--cyoa-border)] bg-[var(--cyoa-surface)] py-5 lg:flex">
           <button
             type="button"
             onClick={onToggleCollapse}
@@ -370,7 +497,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </button>
         </aside>
       ) : (
-        <aside className="hidden lg:block fixed left-0 top-0 bottom-0 z-20 w-76 border-r border-[var(--cyoa-border)] bg-[var(--cyoa-surface)]">
+        <aside className="fixed bottom-0 left-0 top-0 z-20 hidden w-76 border-r border-[var(--cyoa-border)] bg-[var(--cyoa-surface)] lg:block">
           {sidebarContent}
         </aside>
       )}
