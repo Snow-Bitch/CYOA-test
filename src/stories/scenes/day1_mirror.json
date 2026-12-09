@@ -2,10 +2,6 @@
   "id": "day1_mirror",
   "title": "Recovery Suite",
   "chapter": "Day 1 · Morning",
-  "heroImage": {
-    "src": "/stories/images/day1_mirror.jpg",
-    "alt": "Full-length mirror in a pale recovery room, figure reflected but face not yet shown"
-  },
   "blocks": [
     {
       "type": "text",

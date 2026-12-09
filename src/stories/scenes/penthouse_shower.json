@@ -2,10 +2,6 @@
   "id": "penthouse_shower",
   "title": "Penthouse Bathroom",
   "chapter": "Day 1 · Hotel",
-  "heroImage": {
-    "src": "/stories/images/penthouse_shower.jpg",
-    "alt": "Steamy glass shower in a luxury hotel bathroom, door ajar"
-  },
   "blocks": [
     {
       "type": "text",
