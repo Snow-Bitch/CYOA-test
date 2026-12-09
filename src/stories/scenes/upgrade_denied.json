@@ -15,6 +15,10 @@
     },
     {
       "type": "text",
+      "content": "<<if not ($flags.look_company or $appearancePreset eq \"company_blonde\")>>Under the polite language is something sharper: the presentation package on file does not match the body standing in the terminal. Whatever standing you had as an engineer does not automatically transfer to a configuration you did not accept.<<endif>>"
+    },
+    {
+      "type": "text",
       "content": "You end the call. Ryan does not wait for a translation."
     },
     {

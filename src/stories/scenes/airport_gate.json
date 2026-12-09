@@ -71,10 +71,8 @@
   ],
   "choices": [
     {
-      "label": "Call the company and use your standing as their presentation asset",
+      "label": "Call the company and try to get upgraded",
       "target": "upgrade_call",
-      "condition": "$flags.look_company or $appearancePreset eq \"company_blonde\"",
-      "whenFailed": "hide",
       "effects": [
         "$flags.tried_company_upgrade = true"
       ]

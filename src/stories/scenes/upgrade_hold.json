@@ -21,13 +21,13 @@
     {
       "label": "Hear the decision",
       "target": "upgrade_approved",
-      "condition": "$companyStanding >= 70",
+      "condition": "($flags.look_company or $appearancePreset eq \"company_blonde\") and $companyStanding >= 70",
       "whenFailed": "hide"
     },
     {
       "label": "Hear the decision",
       "target": "upgrade_denied",
-      "condition": "$companyStanding < 70",
+      "condition": "not (($flags.look_company or $appearancePreset eq \"company_blonde\") and $companyStanding >= 70)",
       "whenFailed": "hide"
     }
   ]
