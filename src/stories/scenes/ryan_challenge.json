@@ -4,8 +4,31 @@
   "chapter": "Day 0 · Morning",
   "blocks": [
     {
+      "type": "speech",
+      "speaker": "player",
+      "content": "My badge got flagged overnight. You wouldn’t know anything about that."
+    },
+    {
       "type": "text",
-      "content": "You keep your voice low.\n\n\"My badge got flagged overnight. You wouldn’t know anything about that.\"\n\nRyan’s mouth curves, not quite a smile. He holds your gaze a beat too long.\n\n\"IT’s been messy all week. Convention load. Permissions churn.\" A small shrug. \"If I knew something useful, you’d be the second person I told.\"\n\nIt is almost an answer. It is also almost nothing. The suspicion sits between your desks afterward like a third monitor neither of you will acknowledge."
+      "content": "Ryan’s expression does not change fast enough. For a fraction of a second something like caution moves behind his eyes, then the usual ease slides back into place."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "IT’s been messy all week. Convention load. Permissions churn."
+    },
+    {
+      "type": "text",
+      "content": "He holds your gaze a beat longer than necessary."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "If I knew something useful, you’d be the second person I told."
+    },
+    {
+      "type": "text",
+      "content": "Which is not a no. He turns back to his screen before you can press it."
     }
   ],
   "choices": [

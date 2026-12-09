@@ -5,7 +5,12 @@
   "blocks": [
     {
       "type": "text",
-      "content": "Mira types the first name in without comment, then looks up again.\n\n\"And last name?\""
+      "content": "Mira types the first name in without comment, then looks up again."
+    },
+    {
+      "type": "speech",
+      "speaker": "receptionist",
+      "content": "And last name?"
     },
     {
       "type": "input",

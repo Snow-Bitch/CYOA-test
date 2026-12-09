@@ -9,7 +9,39 @@
   "blocks": [
     {
       "type": "text",
-      "content": "The suite is large enough to feel intentional. Floor-to-ceiling windows, a living area that could host a small meeting, a kitchenette no one will use, and a bedroom with a bed that looks expensive even from the doorway. The city is already starting to light up outside.\n\nRyan drops his bag, loosens his collar, and opens the wardrobe closet like he already lives here. The company-packed clothes for you are hanging in a neat row — tags still on some of them, sizes and cuts that belong to the body you have now.\n\n<<if $appearancePreset eq \"ryan_pink\">>He runs two fingers along a short hem and makes a low, pleased sound.\n\n\"They actually followed the brief. Soft, short, and obvious. I told them you wouldn’t need anything that pretended you were still coming to work as an engineer.\"<<elseif $appearancePreset eq \"company_blonde\">>He holds up a structured blouse and a pencil skirt, then glances at you.\n\n\"On-brand. Expensive. The kind of thing that makes people listen while they’re staring at your chest. The board will be happy.\"<<else>>He flips past a couple of practical pieces with mild disdain.\n\n\"They still packed you like you might have to sit through a design review. Cute. The body’s going to make most of this look like a costume anyway.\"<<endif>>\n\nHe leaves the closet open.\n\n\"Shower if you want it. I’m ordering food in an hour. Don’t take forever.\""
+      "content": "The suite is large enough to feel intentional. Floor-to-ceiling windows, a living area that could host a small meeting, a kitchenette no one will use, and a bedroom with a bed that looks expensive even from the doorway. The city is already starting to light up outside.\n\nRyan drops his bag, loosens his collar, and opens the wardrobe closet like he already lives here. The company-packed clothes for you are hanging in a neat row — tags still on some of them, sizes and cuts that belong to the body you have now.\n\n<<if $appearancePreset eq \"ryan_pink\">>He runs two fingers along a short hem and makes a low, pleased sound."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "They actually followed the brief. Soft, short, and obvious. I told them you wouldn’t need anything that pretended you were still coming to work as an engineer."
+    },
+    {
+      "type": "text",
+      "content": "<<elseif $appearancePreset eq \"company_blonde\">>He holds up a structured blouse and a pencil skirt, then glances at you."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "On-brand. Expensive. The kind of thing that makes people listen while they’re staring at your chest. The board will be happy."
+    },
+    {
+      "type": "text",
+      "content": "<<else>>He flips past a couple of practical pieces with mild disdain."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "They still packed you like you might have to sit through a design review. Cute. The body’s going to make most of this look like a costume anyway."
+    },
+    {
+      "type": "text",
+      "content": "<<endif>>\n\nHe leaves the closet open."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "Shower if you want it. I’m ordering food in an hour. Don’t take forever."
     }
   ],
   "choices": [

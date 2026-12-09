@@ -5,7 +5,43 @@
   "blocks": [
     {
       "type": "text",
-      "content": "You stop and look at him properly.\n\n\"You know what, Ryan? I’ve spent three years watching you coast on your father’s name while the rest of us actually shipped the product. So maybe wipe the smug look off your face before someone does it for you.\"\n\nThe words come out cold and precise. A couple of heads turn at nearby desks and then very quickly turn back.\n\nRyan goes completely still. The easy posture disappears. For a long moment he just stares at you, and whatever is behind his eyes is no longer playing.\n\nHe stands up slowly, closes the small distance between your desks, and speaks low enough that only you can hear it.\n\n\"Say that again. I dare you.\"\n\nYou don’t. The silence stretches.\n\n\"You’re lucky we’re in an open office,\" he says, voice flat. \"You’re lucky my father sits on the board. And you’re especially lucky that in about eight hours you’re going to be in no position to run your mouth like that.\"\n\nHe holds your gaze until the humiliation of looking away first starts to burn, then sits back down and turns to his monitors like you no longer exist.\n\n\"Enjoy the rest of your morning. It’s one of the last ones you’ll get that looks like this.\""
+      "content": "Something in his posture — the ankle over the knee, the inherited ease — snaps the last of your patience."
+    },
+    {
+      "type": "speech",
+      "speaker": "player",
+      "content": "You know what, Ryan? I’ve spent three years watching you coast on your father’s name while the rest of us actually ship the work. So no. It’s not a rough start. It’s the building reminding me some people get to keep their badges."
+    },
+    {
+      "type": "text",
+      "content": "The office noise seems to thin. Ryan’s smile does not vanish so much as harden into something smaller and much colder. He stands. Not fast. Deliberate. When he stops in front of your desk he is close enough that you can smell his cologne and see the precise, controlled fury in his eyes."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "Say that again. I dare you."
+    },
+    {
+      "type": "text",
+      "content": "You don’t. The silence does the work for both of you."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "You’re lucky we’re in an open office. You’re lucky my father sits on the board. And you’re especially lucky that in about eight hours you’re going to be in no position to run your mouth like that."
+    },
+    {
+      "type": "text",
+      "content": "He leans in a fraction more. Voice drops to something only you can hear."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "Enjoy the rest of your morning. It’s one of the last ones you’ll get that looks like this."
+    },
+    {
+      "type": "text",
+      "content": "He walks back to his desk without waiting for a reply. The temperature on the floor does not recover."
     }
   ],
   "choices": [

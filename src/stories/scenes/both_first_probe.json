@@ -5,7 +5,16 @@
   "blocks": [
     {
       "type": "text",
-      "content": "Ryan orders drinks for both of you without asking what you want. When the flight attendant moves away, he turns slightly in his seat so his voice stays between the two of you.\n\n\"Be honest. How are you actually handling it? The body. The week. All of it.\"\n\nIt is the most direct question he has asked since the procedure. The cabin noise is low enough that the silence after it feels intentional — a held breath waiting to see which version of you answers."
+      "content": "Ryan orders drinks for both of you without asking what you want. When the flight attendant moves away, he turns slightly in his seat so his voice stays between the two of you."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "Be honest. How are you actually handling it? The body. The week. All of it."
+    },
+    {
+      "type": "text",
+      "content": "It is the most direct question he has asked since the procedure. The cabin noise is low enough that the silence after it feels intentional — a held breath waiting to see which version of you answers."
     },
     {
       "type": "divider",

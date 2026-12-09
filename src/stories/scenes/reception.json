@@ -5,7 +5,21 @@
   "blocks": [
     {
       "type": "text",
-      "content": "The woman behind the reception desk is new. Young, polished, the kind of corporate pretty that looks assembled from a style guide. Her nameplate reads *Mira*. She looks up with a practiced smile that does not quite reach her eyes.\n\n\"Good morning. Badge issue?\"\n\nYou explain. She types something, frowns at the screen, then turns the tablet toward you.\n\n\"Your access was flagged overnight. I can issue a temporary day pass, but I’ll need your full legal name for the system. First name first.\""
+      "content": "The woman behind the reception desk is new. Young, polished, the kind of corporate pretty that looks like it was assembled from a style guide. Her nameplate reads *Mira*. She looks up with a practiced smile that doesn’t quite reach her eyes."
+    },
+    {
+      "type": "speech",
+      "speaker": "receptionist",
+      "content": "Good morning. Badge issue?"
+    },
+    {
+      "type": "text",
+      "content": "You explain. She types something, then frowns at her screen."
+    },
+    {
+      "type": "speech",
+      "speaker": "receptionist",
+      "content": "Your access was flagged overnight. I can issue a temporary day pass, but I’ll need your full legal name for the system. First name first."
     },
     {
       "type": "input",

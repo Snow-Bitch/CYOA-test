@@ -14,7 +14,21 @@
     },
     {
       "type": "text",
-      "content": "The words sit on the screen like they belong to someone else’s life.\n\nAcross the narrow gap between desks, Ryan is already watching you. He does not pretend otherwise. A slow, satisfied smile pulls at the corner of his mouth.\n\n\"Dad mentioned something about a lottery,\" he says quietly. \"Funny how those things work out.\""
+      "content": "The words sit on the screen like they belong to someone else’s life.\n\nAcross the narrow gap between desks, Ryan is already watching you. He does not pretend otherwise. A slow, satisfied smile pulls at the corner of his mouth."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "Dad mentioned something about a lottery,"
+    },
+    {
+      "type": "text",
+      "content": "he says quietly."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "Funny how those things work out."
     }
   ],
   "choices": [

@@ -5,7 +5,25 @@
   "blocks": [
     {
       "type": "text",
-      "content": "The words leave your mouth before you have fully decided to say them.\n\n\"Want me to grab you another one while I’m up?\"\n\nRyan’s eyes flick to the half-empty cup on his desk, then back to you. Something pleased and faintly predatory settles into his expression — not surprise, recognition. As if a hypothesis just confirmed.\n\n\"Yeah. Black, one sugar. You know how I take it.\"\n\nHe says it like fact. Like you have always known. Like fetching him coffee is the most natural use of your hands this morning.\n\nBy the time you come back with the cup, the small act has already settled under your ribs. He takes it without looking up from his screen, murmuring a distracted thanks that somehow still feels like a rank being confirmed."
+      "content": "You glance at the empty space beside his mug and hear yourself offer before the better judgment can catch up."
+    },
+    {
+      "type": "speech",
+      "speaker": "player",
+      "content": "Want me to grab you another one while I’m up?"
+    },
+    {
+      "type": "text",
+      "content": "Ryan’s eyebrows lift. The smile that follows is slow, pleased, and entirely too knowing."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "Yeah. Black, one sugar. You know how I take it."
+    },
+    {
+      "type": "text",
+      "content": "He says it like a test you have already started failing. You go. The walk to the kitchen feels longer than it should. When you come back and set the cup on his desk, he does not say thank you. He just takes a sip, watches you over the rim, and lets the little hierarchy of the exchange settle between you."
     }
   ],
   "choices": [

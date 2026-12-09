@@ -4,8 +4,22 @@
   "chapter": "Day 0 · Morning",
   "blocks": [
     {
+      "type": "speech",
+      "speaker": "player",
+      "content": "Depends how many late nights they expect. Though the company of someone who actually knows how to smile might make the week more survivable."
+    },
+    {
       "type": "text",
-      "content": "You lean a little on the counter and let a slow smile settle into place.\n\n\"Depends how many late nights they expect. Though the company of someone who actually knows how to smile might make the overtime more bearable.\"\n\nMira’s professional mask slips. A real laugh escapes her, quiet and surprised. She looks at you with slightly more interest than the script called for.\n\n\"Careful. HR has cameras.\"\n\nThere is no real warning in it. The day pass finishes printing. She hands it over, fingers brushing yours a fraction longer than necessary. The contact is small. It still registers."
+      "content": "Mira’s eyebrows lift. A real smile threatens the professional one for half a second before she files it away."
+    },
+    {
+      "type": "speech",
+      "speaker": "receptionist",
+      "content": "Careful. HR has cameras."
+    },
+    {
+      "type": "text",
+      "content": "But she is still smiling when she hands over the pass."
     }
   ],
   "choices": [

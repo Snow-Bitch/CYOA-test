@@ -4,8 +4,22 @@
   "chapter": "Day 0 · Morning",
   "blocks": [
     {
+      "type": "speech",
+      "speaker": "player",
+      "content": "Apparently I’ve been demoted to contractor status overnight. Very inspiring start to the week."
+    },
+    {
       "type": "text",
-      "content": "\"Apparently I’ve been demoted to contractor status overnight. Very inspiring start to the week.\"\n\nRyan snorts, the sound genuine. Some of the usual sharp edge in his posture eases.\n\n\"At least they didn’t make you wear the visitor sticker. Those things never come off clean.\"\n\nThe small shared joke lands. For a moment the power imbalance that usually sits between your desks feels a fraction lighter."
+      "content": "Ryan huffs a real laugh — short, surprised, almost human."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "At least they didn’t make you wear the visitor sticker. Those things never come off clean."
+    },
+    {
+      "type": "text",
+      "content": "The edge between you softens by a degree. Not gone. Just less sharp for the moment."
     }
   ],
   "choices": [

@@ -9,11 +9,52 @@
     },
     {
       "type": "text",
-      "content": "<<if $appearancePreset eq \"ryan_pink\">>The agent’s eyes flick over your shorter frame and the way the clothes emphasize the new proportions. There’s a faint, almost unconscious upward twitch at the corner of their mouth before the mask of procedure returns.\n\n\"Arms out.\"<<elseif $appearancePreset eq \"company_blonde\">>The agent gives you the quick, polished once-over reserved for attractive women who look like they belong in business class. No suspicion. Just quiet registration.\n\n\"Arms out.\"<<else>>The agent glances from the scanner image to your face, then to the ID photo that still shows the man you were. There’s a fractional pause.\n\n\"Arms out.\"<<endif>>"
+      "content": "<<if $appearancePreset eq \"ryan_pink\">>The agent’s eyes flick over your shorter frame and the way the clothes emphasize the new proportions. There’s a faint, almost unconscious upward twitch at the corner of their mouth before the mask of procedure returns."
+    },
+    {
+      "type": "speech",
+      "speaker": "security",
+      "content": "Arms out."
     },
     {
       "type": "text",
-      "content": "You’re waved through. On the other side, a second agent is checking documents against faces with the bored thoroughness of someone who has done this a thousand times today. They look at your boarding pass, then at you, then at the ID.\n\nThe photo still shows the man who walked into Aether Dynamics two days ago.\n\n\"Name you’re traveling under?\" they ask, stylus poised. \"For the record. Photo doesn’t match the current presentation.\""
+      "content": "<<elseif $appearancePreset eq \"company_blonde\">>The agent gives you the quick, polished once-over reserved for attractive women who look like they belong in business class. No suspicion. Just quiet registration."
+    },
+    {
+      "type": "speech",
+      "speaker": "security",
+      "content": "Arms out."
+    },
+    {
+      "type": "text",
+      "content": "<<else>>The agent glances from the scanner image to your face, then to the ID photo that still shows the man you were. There’s a fractional pause."
+    },
+    {
+      "type": "speech",
+      "speaker": "security",
+      "content": "Arms out."
+    },
+    {
+      "type": "text",
+      "content": "<<endif>>"
+    },
+    {
+      "type": "text",
+      "content": "You’re waved through. On the other side, a second agent is checking documents against faces with the bored thoroughness of someone who has done this a thousand times today. They look at your boarding pass, then at you, then at the ID.\n\nThe photo still shows the man who walked into Aether Dynamics two days ago."
+    },
+    {
+      "type": "speech",
+      "speaker": "security",
+      "content": "Name you’re traveling under?"
+    },
+    {
+      "type": "text",
+      "content": "they ask, stylus poised."
+    },
+    {
+      "type": "speech",
+      "speaker": "security",
+      "content": "For the record. Photo doesn’t match the current presentation."
     },
     {
       "type": "input",

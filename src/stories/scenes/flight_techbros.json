@@ -5,7 +5,12 @@
   "blocks": [
     {
       "type": "text",
-      "content": "The seat is narrow. The two men on either side are already talking when you sit down — early thirties, startup energy, the kind of loud confidence that comes from too much caffeine and not enough pushback.\n\nThey notice you immediately.\n\nThe one on the aisle lets his eyes travel without much shame. The one by the window grins like the universe has done him a personal favor.\n\n\"Well damn. They upgrading the scenery in economy now?\""
+      "content": "The seat is narrow. The two men on either side are already talking when you sit down — early thirties, startup energy, the kind of loud confidence that comes from too much caffeine and not enough pushback.\n\nThey notice you immediately.\n\nThe one on the aisle lets his eyes travel without much shame. The one by the window grins like the universe has done him a personal favor."
+    },
+    {
+      "type": "speech",
+      "speaker": "techbro1",
+      "content": "Well damn. They upgrading the scenery in economy now?"
     },
     {
       "type": "divider",

@@ -28,7 +28,7 @@ export const characters: Record<string, CharacterDef> = {
   },
   receptionist: {
     id: 'receptionist',
-    name: 'Receptionist',
+    name: 'Mira',
     // portrait pending
   },
   voss: {
@@ -53,12 +53,12 @@ export const characters: Record<string, CharacterDef> = {
   },
   techbro1: {
     id: 'techbro1',
-    name: 'Tech Bro',
+    name: 'Seat Neighbor',
     // portrait pending
   },
   techbro2: {
     id: 'techbro2',
-    name: 'Tech Bro',
+    name: 'Seat Neighbor',
     // portrait pending
   },
   waiter: {

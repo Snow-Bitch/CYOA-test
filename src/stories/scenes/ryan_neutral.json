@@ -4,8 +4,22 @@
   "chapter": "Day 0 · Morning",
   "blocks": [
     {
+      "type": "speech",
+      "speaker": "player",
+      "content": "Badge glitched. Reception sorted a temporary."
+    },
+    {
       "type": "text",
-      "content": "\"Badge glitched. Reception sorted a temporary.\"\n\nYou keep your tone even, professional. Ryan studies you for a second longer than necessary, then shrugs.\n\n\"IT’s been weird all week. Probably something to do with the convention load testing.\"\n\nHe turns back to his screens. The exchange ends cleanly, without residual heat or new tension. Just two senior engineers starting their Monday."
+      "content": "Ryan shrugs, already halfway back to his monitors."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "IT’s been weird all week. Probably something to do with the convention load testing."
+    },
+    {
+      "type": "text",
+      "content": "Nothing in his face suggests he knows more than that. Or that he doesn’t. The exchange ends cleanly, which somehow feels like the least informative outcome available."
     }
   ],
   "choices": [

@@ -5,7 +5,30 @@
   "blocks": [
     {
       "type": "text",
-      "content": "The knock comes exactly when Ryan said it would. He does not get up.\n\n\"You’re closer,\" he says without looking away from the screen.\n\nThe bathrobe is thick but not thick enough to feel like armor. When you open the door, the waiter — early twenties, carefully neutral expression — takes one look at you and loses the neutrality for half a second. His eyes drop, recover, and fix somewhere past your shoulder.\n\n\"Room service for Ellison.\"\n\nHe wheels the cart in with slightly too much focus on the plates. Ryan watches the entire exchange over the top of his laptop, openly entertained.\n\nWhen the door closes again, Ryan finally speaks.\n\n\"He’ll be thinking about that for the rest of his shift. You’re welcome.\""
+      "content": "The knock comes exactly when Ryan said it would. He does not get up."
+    },
+    {
+      "type": "speech",
+      "speaker": "waiter",
+      "content": "You’re closer,"
+    },
+    {
+      "type": "text",
+      "content": "he says without looking away from the screen.\n\nThe bathrobe is thick but not thick enough to feel like armor. When you open the door, the waiter — early twenties, carefully neutral expression — takes one look at you and loses the neutrality for half a second. His eyes drop, recover, and fix somewhere past your shoulder."
+    },
+    {
+      "type": "speech",
+      "speaker": "waiter",
+      "content": "Room service for Ellison."
+    },
+    {
+      "type": "text",
+      "content": "He wheels the cart in with slightly too much focus on the plates. Ryan watches the entire exchange over the top of his laptop, openly entertained.\n\nWhen the door closes again, Ryan finally speaks."
+    },
+    {
+      "type": "speech",
+      "speaker": "waiter",
+      "content": "He’ll be thinking about that for the rest of his shift. You’re welcome."
     },
     {
       "type": "divider",

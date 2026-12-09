@@ -5,7 +5,25 @@
   "blocks": [
     {
       "type": "text",
-      "content": "You choose the third figure — the one that still looks recognizably like a version of you.\n\nDr. Voss’s expression does not change, but something in her posture suggests mild professional disappointment.\n\n\"Genetic Baseline. Minimal external optimization. The transformation will still be comprehensive, but the aesthetic outcome will track your existing markers rather than market-tested ideals.\"\n\nRyan leans back, arms crossed.\n\n\"Playing it safe. Or stubborn. Either way, you’ll still be the one in the dress at the booth.\"\n\nThe consent tablet is offered. The language is the same regardless of configuration. Your hand still has to move."
+      "content": "You choose the third figure — the one that still looks recognizably like a version of you.\n\nDr. Voss’s expression does not change, but something in her posture suggests mild professional disappointment."
+    },
+    {
+      "type": "speech",
+      "speaker": "voss",
+      "content": "Genetic Baseline. Minimal external optimization. The transformation will still be comprehensive, but the aesthetic outcome will track your existing markers rather than market-tested ideals."
+    },
+    {
+      "type": "text",
+      "content": "Ryan leans back, arms crossed."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "Playing it safe. Or stubborn. Either way, you’ll still be the one in the dress at the booth."
+    },
+    {
+      "type": "text",
+      "content": "The consent tablet is offered. The language is the same regardless of configuration. Your hand still has to move."
     }
   ],
   "choices": [

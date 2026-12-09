@@ -5,7 +5,16 @@
   "blocks": [
     {
       "type": "text",
-      "content": "The room is exactly what two hundred and eighty dollars buys in a convention hotel: clean, generic, and small enough that the suitcase has to live on the luggage rack. One window looks onto another wing of the building. The bed is serviceable. The bathroom smells like bleach and cheap lotion.\n\nRyan took the second key packet with him when you insisted. He didn’t argue long. He just looked at you for a second too long and said, \"Don’t pretend this is independence. It’s just distance.\"\n\nThen he left for the elevators.\n\nYou are alone with the company-packed clothes and a body that still feels like a decision someone else made."
+      "content": "The room is exactly what two hundred and eighty dollars buys in a convention hotel: clean, generic, and small enough that the suitcase has to live on the luggage rack. One window looks onto another wing of the building. The bed is serviceable. The bathroom smells like bleach and cheap lotion.\n\nRyan took the second key packet with him when you insisted. He didn’t argue long. He just looked at you for a second too long and said,"
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "Don’t pretend this is independence. It’s just distance."
+    },
+    {
+      "type": "text",
+      "content": "Then he left for the elevators.\n\nYou are alone with the company-packed clothes and a body that still feels like a decision someone else made."
     }
   ],
   "choices": [

@@ -5,7 +5,25 @@
   "blocks": [
     {
       "type": "text",
-      "content": "Ryan steps closer so his voice won’t carry.\n\n\"Simple. I want a photo. Taken in that bathroom before we board. I’ll tell you exactly what I want once you’re in there. You send it to me, I make sure you’re in first class.\"\n\nHe lets that sit for a second.\n\n\"You’ve already got the body. I’m just asking for proof you know who it belongs to for the next week.\"\n\nThe gate area continues around you — rolling bags, boarding announcements, the smell of coffee. None of it changes the fact that he’s waiting for an answer."
+      "content": "Ryan steps closer so his voice won’t carry."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "Simple. I want a photo. Taken in that bathroom before we board. I’ll tell you exactly what I want once you’re in there. You send it to me, I make sure you’re in first class."
+    },
+    {
+      "type": "text",
+      "content": "He lets that sit for a second."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "You’ve already got the body. I’m just asking for proof you know who it belongs to for the next week."
+    },
+    {
+      "type": "text",
+      "content": "The gate area continues around you — rolling bags, boarding announcements, the smell of coffee. None of it changes the fact that he’s waiting for an answer."
     }
   ],
   "choices": [

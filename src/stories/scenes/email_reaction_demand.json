@@ -4,8 +4,31 @@
   "chapter": "Day 0 · Morning",
   "blocks": [
     {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "This is bullshit."
+    },
+    {
       "type": "text",
-      "content": "\"This is bullshit.\" Your voice stays low, but it carries. \"A lottery. With your father on the board. You expect me to believe that was random?\"\n\nRyan does not flinch. If anything, he looks more comfortable.\n\n\"I expect you to report to Conference Room B at ten. Belief is optional. Compliance isn’t.\"\n\nHe turns back to his monitors with deliberate calm, as if the conversation already bored him. The email remains open on your screen. The clock in the corner reads 9:41."
+      "content": "Your voice stays low, but it carries."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "A lottery. With your father on the board. You expect me to believe that was random?"
+    },
+    {
+      "type": "text",
+      "content": "Ryan does not flinch. If anything, he looks more comfortable."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "I expect you to report to Conference Room B at ten. Belief is optional. Compliance isn’t."
+    },
+    {
+      "type": "text",
+      "content": "He turns back to his monitors with deliberate calm, as if the conversation already bored him. The email remains open on your screen. The clock in the corner reads 9:41."
     }
   ],
   "choices": [

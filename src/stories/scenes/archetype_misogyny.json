@@ -5,7 +5,25 @@
   "blocks": [
     {
       "type": "text",
-      "content": "You glance at her nameplate and let out a short, dry breath.\n\n\"Yeah. Between the convention and whatever diversity hire just got the last open desk, it’s been a circus.\"\n\nThe temperature at the desk drops. Mira’s smile freezes into pure procedure. She finishes the pass without another word and sets it on the counter with precise, deliberate care — as if even the plastic should not have to touch you longer than required.\n\n\"Have a productive day.\"\n\nThe politeness is colder than an insult. Somewhere under the irritation, a small ugly part of you notes that the power in the exchange still felt like yours."
+      "content": "You glance at her nameplate and let out a short, dry breath."
+    },
+    {
+      "type": "speech",
+      "speaker": "player",
+      "content": "Yeah. Between the convention and whatever diversity hire just got the last open desk, it’s been a circus."
+    },
+    {
+      "type": "text",
+      "content": "The temperature at the desk drops. Mira’s smile freezes into pure procedure. She finishes the pass without another word and sets it on the counter with precise, deliberate care — as if even the plastic should not have to touch you longer than required."
+    },
+    {
+      "type": "speech",
+      "speaker": "receptionist",
+      "content": "Have a productive day."
+    },
+    {
+      "type": "text",
+      "content": "The politeness is colder than an insult. Somewhere under the irritation, a small ugly part of you notes that the power in the exchange still felt like yours."
     }
   ],
   "choices": [

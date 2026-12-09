@@ -5,7 +5,34 @@
   "blocks": [
     {
       "type": "text",
-      "content": "An older man in the seat across the aisle notices you after the meal service. Mid-fifties, well-cut suit, the quiet confidence of someone who no longer needs to perform status. When he speaks, the tone is measured and genuinely respectful — a different species of attention from the tech bros or from Ryan.\n\n<<if $appearancePreset eq \"company_blonde\">>\"Forgive the interruption. You look like someone who actually understands the product side of this circus. I’m heading to the same convention. Elias Kade.\"<<elseif $appearancePreset eq \"ryan_pink\">>He smiles in a way that is warm without being predatory. \"You seem like you might be having a longer day than the rest of us. Elias Kade. If you’d rather sit quietly I won’t be offended.\"<<else>>His gaze is assessing but not hungry. \"You have the look of someone who got dragged into the presentation track against their preferred work. Elias Kade. I run infrastructure for a fund that actually reads the technical papers.\"<<endif>>"
+      "content": "An older man in the seat across the aisle notices you after the meal service. Mid-fifties, well-cut suit, the quiet confidence of someone who no longer needs to perform status. When he speaks, the tone is measured and genuinely respectful — a different species of attention from the tech bros or from Ryan.\n\n<<if $appearancePreset eq \"company_blonde\">>"
+    },
+    {
+      "type": "speech",
+      "speaker": "ceo",
+      "content": "Forgive the interruption. You look like someone who actually understands the product side of this circus. I’m heading to the same convention. Elias Kade."
+    },
+    {
+      "type": "text",
+      "content": "<<elseif $appearancePreset eq \"ryan_pink\">>He smiles in a way that is warm without being predatory."
+    },
+    {
+      "type": "speech",
+      "speaker": "ceo",
+      "content": "You seem like you might be having a longer day than the rest of us. Elias Kade. If you’d rather sit quietly I won’t be offended."
+    },
+    {
+      "type": "text",
+      "content": "<<else>>His gaze is assessing but not hungry."
+    },
+    {
+      "type": "speech",
+      "speaker": "ceo",
+      "content": "You have the look of someone who got dragged into the presentation track against their preferred work. Elias Kade. I run infrastructure for a fund that actually reads the technical papers."
+    },
+    {
+      "type": "text",
+      "content": "<<endif>>"
     },
     {
       "type": "divider",

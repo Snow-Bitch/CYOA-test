@@ -5,7 +5,12 @@
   "blocks": [
     {
       "type": "text",
-      "content": "Mira takes the tablet back and starts the day-pass print job. The machine behind her begins to whir.\n\nWhile it works, she glances up again — less scripted this time, more like a person filling dead air.\n\n\"Long week coming with the convention, right? You look like one of the ones who actually ships things instead of just presenting them. How are you holding up?\""
+      "content": "Mira takes the tablet back and starts the day-pass print job. The machine behind her begins to whir.\n\nWhile it works, she glances up again — less scripted this time, more like a person filling dead air."
+    },
+    {
+      "type": "speech",
+      "speaker": "receptionist",
+      "content": "Long week coming with the convention, right? You look like one of the ones who actually ships things instead of just presenting them. How are you holding up?"
     },
     {
       "type": "divider",

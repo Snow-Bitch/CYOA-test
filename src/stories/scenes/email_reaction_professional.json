@@ -5,7 +5,34 @@
   "blocks": [
     {
       "type": "text",
-      "content": "You close the email with a clean click and stand.\n\n\"Conference Room B. Ten. Understood.\"\n\nRyan watches you with mild, assessing interest — as if measuring how much of the reaction you are choosing not to show.\n\n\"Professional,\" he says. \"They’ll like that.\"\n\nYou are already moving. The alternative is staying at the desk with his smile and the aftertaste of the word *lottery*."
+      "content": "You close the email with a clean click and stand."
+    },
+    {
+      "type": "speech",
+      "speaker": "player",
+      "content": "Conference Room B. Ten. Understood."
+    },
+    {
+      "type": "text",
+      "content": "Ryan watches you with mild, assessing interest — as if measuring how much of the reaction you are choosing not to show."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "Professional,"
+    },
+    {
+      "type": "text",
+      "content": "he says."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "They’ll like that."
+    },
+    {
+      "type": "text",
+      "content": "You are already moving. The alternative is staying at the desk with his smile and the aftertaste of the word *lottery*."
     }
   ],
   "choices": [

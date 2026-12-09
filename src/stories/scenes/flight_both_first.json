@@ -5,7 +5,16 @@
   "blocks": [
     {
       "type": "text",
-      "content": "The first-class cabin is quieter, darker, more expensive. Ryan is already comfortable in the seat beside yours, jacket off, one ankle resting on the opposite knee. He watches you sit down the way he watched the medical feed — assessing, unhurried, pleased with the data.\n\n\"Better,\" he says. \"You look like you belong up here now. The body does, anyway.\""
+      "content": "The first-class cabin is quieter, darker, more expensive. Ryan is already comfortable in the seat beside yours, jacket off, one ankle resting on the opposite knee. He watches you sit down the way he watched the medical feed — assessing, unhurried, pleased with the data."
+    },
+    {
+      "type": "text",
+      "content": "\"Better,\" he says."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "You look like you belong up here now. The body does, anyway."
     },
     {
       "type": "divider",

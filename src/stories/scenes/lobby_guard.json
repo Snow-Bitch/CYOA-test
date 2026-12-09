@@ -5,16 +5,22 @@
   "blocks": [
     {
       "type": "text",
-      "content": "The security guard looks up from his tablet with the mild interest of a man who has already decided this is not his emergency. You hold up the badge.\n\n\"It was working Friday.\"\n\nHe takes it, scans it against a handheld, watches the same red refusal bloom on his screen, and hands it back without hurry.\n\n\"System flag. Overnight. I can’t override from here — reception has to cut a temporary.\" A pause. \"Happens more than you’d think when someone’s status changes.\"\n\nHe says it like weather. You are left holding a piece of plastic that used to mean you belonged on the other side of the barrier."
+      "content": "You raise a hand. The security guard ambles over with the unhurried pace of someone who has already decided this is not a real emergency. He looks at your badge, then at the turnstile, then at you."
+    },
+    {
+      "type": "speech",
+      "speaker": "guard",
+      "content": "System’s been flagging a few people this morning. Reception can cut a temp pass. Desk’s right there."
+    },
+    {
+      "type": "text",
+      "content": "He does not offer to walk you over. He does not look particularly sorry. The problem has been identified and reassigned. You are now reception’s problem."
     }
   ],
   "choices": [
     {
       "label": "Go to reception",
-      "target": "reception",
-      "effects": [
-        "$humiliation += 2"
-      ]
+      "target": "reception"
     }
   ]
 }

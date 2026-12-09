@@ -5,7 +5,16 @@
   "blocks": [
     {
       "type": "text",
-      "content": "Conference Room B has been converted into something halfway between a briefing room and a clinical consultation space. The long table is gone. In its place sits a single chair facing a wide holographic display. Dr. Voss stands beside it in a white coat over dark professional clothes, tablet in hand. She looks exactly as calm as the situation is not.\n\nRyan takes a seat against the wall without being invited. Observer privileges, apparently, come with comfortable seating.\n\nDr. Voss gestures to the chair.\n\n\"Please. We have three configuration packages prepared. Each produces a fully functional presentation-ready phenotype while preserving core technical knowledge. Differences are primarily aesthetic, secondary sexual characteristics, and optional cognitive modulation.\"\n\nThe display blooms to life. Three life-sized holographic figures rotate slowly."
+      "content": "Conference Room B has been converted into something halfway between a briefing room and a clinical consultation space. The long table is gone. In its place sits a single chair facing a wide holographic display. Dr. Voss stands beside it in a white coat over dark professional clothes, tablet in hand. She looks exactly as calm as the situation is not.\n\nRyan takes a seat against the wall without being invited. Observer privileges, apparently, come with comfortable seating.\n\nDr. Voss gestures to the chair."
+    },
+    {
+      "type": "speech",
+      "speaker": "voss",
+      "content": "Please. We have three configuration packages prepared. Each produces a fully functional presentation-ready phenotype while preserving core technical knowledge. Differences are primarily aesthetic, secondary sexual characteristics, and optional cognitive modulation."
+    },
+    {
+      "type": "text",
+      "content": "The display blooms to life. Three life-sized holographic figures rotate slowly."
     },
     {
       "type": "divider",

@@ -13,7 +13,146 @@
     },
     {
       "type": "text",
-      "content": "<<if $flags.ryans_bitch_writing>>His eyes find the writing before they find your face. Something in his posture sharpens — not surprise, possession.\n\n\"You left it on.\" His voice is low, almost warm. \"Through security. Through the whole flight. Walking around with my name on your tits like you already knew what you were.\"\n\nHe steps closer to the glass. The head of his cock brushes the fogged surface, leaving a clear streak.\n\n\"I sat through every scan, you know. I watched them map what you used to be working with.\" A soft, cruel little breath of a laugh. \"This is better. For the company. For the booth. For me. Look at you. You can’t even lock a door properly and you’re still trying to scrub my handwriting off like that changes the arrangement.\"\n\nHe does not step back. The air between the glass and your wet skin feels thinner than it should.<<elseif $appearancePreset eq \"ryan_pink\">>His gaze travels the shorter frame, the pink hair darkened by water, the exaggerated curves he specified in a design document like he was ordering hardware.\n\n\"Fuck,\" he says softly, almost to himself. Then, clearer: \"I knew it would look good. I didn’t know it would look *this* good wet.\"\n\nHe rests a forearm on the glass, casual, proprietary, his cock heavy and unapologetic between you.\n\n\"I watched the whole redesign. Watched them take apart the version of you that used to talk over me in meetings. What you were packing before was… adequate. For an engineer. This —\" his eyes drop, then return to your face \"— is what happens when someone with taste gets a say. You’re going to feel every inch of the difference eventually. Might as well start getting used to the idea.\"<<elseif $appearancePreset eq \"company_blonde\">>He takes his time. Blonde hair plastered dark to your skull, water running over a body built to look expensive under lights. His expression is assessing and openly aroused at the same time.\n\n\"The board is going to love this,\" he says. \"Clean. Polished. Exactly the kind of face that makes clients forget they’re being upsold.\"\n\nA glance down at himself, then back at you — deliberate.\n\n\"I had a front-row seat to the before-and-after. Medical scans are very thorough. What you used to have was fine for a man who lived behind a monitor.\" His mouth curves. \"This body doesn’t get to hide behind a monitor. And neither do you. Not this week.\"<<else>>He studies the black hair, the glasses left on the counter, the face that still carries a ghost of the engineer who used to sit across from him. The recognition makes his voice quieter, not kinder.\n\n\"That’s the part that gets me,\" he says. \"They kept enough of you that I can still see the argumentative bastard who thought he was my equal. And then they built *this* around it.\"\n\nHis cock twitches once against the open air, impossible to ignore.\n\n\"I read the baseline measurements. I know what you were working with. Average. Forgettable. The kind of thing nobody writes home about.\" He holds your gaze through the steam. \"You’re going to spend the next week learning what the other end of that comparison feels like. I’m in no rush.\"<<endif>>"
+      "content": "<<if $flags.ryans_bitch_writing>>His eyes find the writing before they find your face. Something in his posture sharpens — not surprise, possession."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "You left it on."
+    },
+    {
+      "type": "text",
+      "content": "His voice is low, almost warm."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "Through security. Through the whole flight. Walking around with my name on your tits like you already knew what you were."
+    },
+    {
+      "type": "text",
+      "content": "He steps closer to the glass. The head of his cock brushes the fogged surface, leaving a clear streak."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "I sat through every scan, you know. I watched them map what you used to be working with."
+    },
+    {
+      "type": "text",
+      "content": "A soft, cruel little breath of a laugh."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "This is better. For the company. For the booth. For me. Look at you. You can’t even lock a door properly and you’re still trying to scrub my handwriting off like that changes the arrangement."
+    },
+    {
+      "type": "text",
+      "content": "He does not step back. The air between the glass and your wet skin feels thinner than it should.<<elseif $appearancePreset eq \"ryan_pink\">>His gaze travels the shorter frame, the pink hair darkened by water, the exaggerated curves he specified in a design document like he was ordering hardware."
+    },
+    {
+      "type": "text",
+      "content": "\"Fuck,\" he says softly, almost to himself. Then, clearer:"
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "I knew it would look good. I didn’t know it would look *this* good wet."
+    },
+    {
+      "type": "text",
+      "content": "He rests a forearm on the glass, casual, proprietary, his cock heavy and unapologetic between you."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "I watched the whole redesign. Watched them take apart the version of you that used to talk over me in meetings. What you were packing before was… adequate. For an engineer. This —"
+    },
+    {
+      "type": "text",
+      "content": "his eyes drop, then return to your face"
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "— is what happens when someone with taste gets a say. You’re going to feel every inch of the difference eventually. Might as well start getting used to the idea."
+    },
+    {
+      "type": "text",
+      "content": "<<elseif $appearancePreset eq \"company_blonde\">>He takes his time. Blonde hair plastered dark to your skull, water running over a body built to look expensive under lights. His expression is assessing and openly aroused at the same time."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "The board is going to love this,"
+    },
+    {
+      "type": "text",
+      "content": "he says."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "Clean. Polished. Exactly the kind of face that makes clients forget they’re being upsold."
+    },
+    {
+      "type": "text",
+      "content": "A glance down at himself, then back at you — deliberate."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "I had a front-row seat to the before-and-after. Medical scans are very thorough. What you used to have was fine for a man who lived behind a monitor."
+    },
+    {
+      "type": "text",
+      "content": "His mouth curves."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "This body doesn’t get to hide behind a monitor. And neither do you. Not this week."
+    },
+    {
+      "type": "text",
+      "content": "<<else>>He studies the black hair, the glasses left on the counter, the face that still carries a ghost of the engineer who used to sit across from him. The recognition makes his voice quieter, not kinder."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "That’s the part that gets me,"
+    },
+    {
+      "type": "text",
+      "content": "he says."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "They kept enough of you that I can still see the argumentative bastard who thought he was my equal. And then they built *this* around it."
+    },
+    {
+      "type": "text",
+      "content": "His cock twitches once against the open air, impossible to ignore."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "I read the baseline measurements. I know what you were working with. Average. Forgettable. The kind of thing nobody writes home about."
+    },
+    {
+      "type": "text",
+      "content": "He holds your gaze through the steam."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "You’re going to spend the next week learning what the other end of that comparison feels like. I’m in no rush."
+    },
+    {
+      "type": "text",
+      "content": "<<endif>>"
     },
     {
       "type": "divider",

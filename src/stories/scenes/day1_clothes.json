@@ -5,7 +5,25 @@
   "blocks": [
     {
       "type": "text",
-      "content": "One of the assistants returns with folded clothes and a small travel bag. Everything is already sized. No one asks what you would have preferred.\n\n<<if $appearancePreset eq \"ryan_pink\">>The outfit is soft, short, and fitted in ways that make the new proportions impossible to ignore. Cute first. Professional only by technicality. Putting it on feels like stepping into the punchline of a joke Ryan has already finished telling.<<elseif $appearancePreset eq \"company_blonde\">>A structured blouse and a fitted skirt. Travel-appropriate, camera-ready, cut so the body looks intentional under harsh convention lighting. The fabric sits clean over the new chest. Every time you breathe, you feel it.<<else>>Practical pieces that still have to accommodate a chest and hips that were not part of the original design brief. The most neutral option the company was willing to issue — which somehow makes the transformation feel more permanent, not less.<<endif>>\n\nHooks. Straps. The absence of any structure that used to belong to male clothing. When the last piece settles into place, Dr. Voss gives you a final look over the tablet.\n\n\"Functional clearance is complete. A car is downstairs for the airport. Your colleague is already en route and will meet you there. Travel documents are in the bag.\"\n\nA pause at the door. Not kindness. Procedure.\n\n\"The changes are stable. Do not attempt to reverse or modify anything independently. We will see you after the convention for evaluation.\"\n\nThen she is gone. The assistants follow. The suite holds only the sound of your own breathing — higher, softer, and no longer optional."
+      "content": "One of the assistants returns with folded clothes and a small travel bag. Everything is already sized. No one asks what you would have preferred.\n\n<<if $appearancePreset eq \"ryan_pink\">>The outfit is soft, short, and fitted in ways that make the new proportions impossible to ignore. Cute first. Professional only by technicality. Putting it on feels like stepping into the punchline of a joke Ryan has already finished telling.<<elseif $appearancePreset eq \"company_blonde\">>A structured blouse and a fitted skirt. Travel-appropriate, camera-ready, cut so the body looks intentional under harsh convention lighting. The fabric sits clean over the new chest. Every time you breathe, you feel it.<<else>>Practical pieces that still have to accommodate a chest and hips that were not part of the original design brief. The most neutral option the company was willing to issue — which somehow makes the transformation feel more permanent, not less.<<endif>>\n\nHooks. Straps. The absence of any structure that used to belong to male clothing. When the last piece settles into place, Dr. Voss gives you a final look over the tablet."
+    },
+    {
+      "type": "speech",
+      "speaker": "voss",
+      "content": "Functional clearance is complete. A car is downstairs for the airport. Your colleague is already en route and will meet you there. Travel documents are in the bag."
+    },
+    {
+      "type": "text",
+      "content": "A pause at the door. Not kindness. Procedure."
+    },
+    {
+      "type": "speech",
+      "speaker": "voss",
+      "content": "The changes are stable. Do not attempt to reverse or modify anything independently. We will see you after the convention for evaluation."
+    },
+    {
+      "type": "text",
+      "content": "Then she is gone. The assistants follow. The suite holds only the sound of your own breathing — higher, softer, and no longer optional."
     }
   ],
   "choices": [

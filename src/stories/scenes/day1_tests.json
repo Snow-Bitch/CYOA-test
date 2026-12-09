@@ -5,7 +5,21 @@
   "blocks": [
     {
       "type": "text",
-      "content": "Sitting up is a negotiation.\n\nYour breasts settle against the thin fabric with a soft, undeniable weight. Your balance has to be rebuilt from scratch — the old instinct to plant your feet and rise like a man produces a half-second of pure wrongness before your body corrects itself. One of the assistants steadies your elbow without comment. The touch is clinical. It still lands on skin that feels too sensitive.\n\nBlood pressure. A neural wand passed behind your ear. A request to stand, walk a straight line to the wall, turn, walk back. Every step reports the new width of your hips and the way your thighs brush. When they ask you to speak a diagnostic phrase, your voice comes out higher, smoother, stripped of the register you have used in every meeting and argument of your career.\n\nYou hear yourself say the words. For a moment you do not recognize the speaker.\n\nDr. Voss studies the tablet, then you.\n\n\"Motor function within expected parameters. Vocal remodeling complete. Secondary sexual characteristics stable. Cognitive baseline is inside the selected configuration envelope.\"\n\nShe sets the tablet down with a soft click.\n\n\"There is a mirror. Most subjects prefer to confront the visual result before clothing is issued. You may take a moment. We will step outside.\""
+      "content": "Sitting up is a negotiation.\n\nYour breasts settle against the thin fabric with a soft, undeniable weight. Your balance has to be rebuilt from scratch — the old instinct to plant your feet and rise like a man produces a half-second of pure wrongness before your body corrects itself. One of the assistants steadies your elbow without comment. The touch is clinical. It still lands on skin that feels too sensitive.\n\nBlood pressure. A neural wand passed behind your ear. A request to stand, walk a straight line to the wall, turn, walk back. Every step reports the new width of your hips and the way your thighs brush. When they ask you to speak a diagnostic phrase, your voice comes out higher, smoother, stripped of the register you have used in every meeting and argument of your career.\n\nYou hear yourself say the words. For a moment you do not recognize the speaker.\n\nDr. Voss studies the tablet, then you."
+    },
+    {
+      "type": "speech",
+      "speaker": "voss",
+      "content": "Motor function within expected parameters. Vocal remodeling complete. Secondary sexual characteristics stable. Cognitive baseline is inside the selected configuration envelope."
+    },
+    {
+      "type": "text",
+      "content": "She sets the tablet down with a soft click."
+    },
+    {
+      "type": "speech",
+      "speaker": "voss",
+      "content": "There is a mirror. Most subjects prefer to confront the visual result before clothing is issued. You may take a moment. We will step outside."
     }
   ],
   "choices": [

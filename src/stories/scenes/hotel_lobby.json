@@ -9,7 +9,30 @@
   "blocks": [
     {
       "type": "text",
-      "content": "The lobby is marble, glass, and carefully directed light. Convention banners for the week’s events are already up. The woman at the front desk looks up as Ryan approaches and has the suite key packets ready before he finishes saying his name.\n\n\"Ellison. Penthouse. Two keys, as requested.\"\n\nShe slides them across. Ryan takes both, then glances at you.\n\n\"Last chance to be expensive and difficult,\" he says, quiet enough that only you hear it. \"Or you can stop performing independence and take the suite.\""
+      "content": "The lobby is marble, glass, and carefully directed light. Convention banners for the week’s events are already up. The woman at the front desk looks up as Ryan approaches and has the suite key packets ready before he finishes saying his name."
+    },
+    {
+      "type": "speech",
+      "speaker": "frontdesk",
+      "content": "Ellison. Penthouse. Two keys, as requested."
+    },
+    {
+      "type": "text",
+      "content": "She slides them across. Ryan takes both, then glances at you."
+    },
+    {
+      "type": "speech",
+      "speaker": "frontdesk",
+      "content": "Last chance to be expensive and difficult,"
+    },
+    {
+      "type": "text",
+      "content": "he says, quiet enough that only you hear it."
+    },
+    {
+      "type": "speech",
+      "speaker": "frontdesk",
+      "content": "Or you can stop performing independence and take the suite."
     },
     {
       "type": "divider",

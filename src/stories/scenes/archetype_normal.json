@@ -4,8 +4,22 @@
   "chapter": "Day 0 · Morning",
   "blocks": [
     {
+      "type": "speech",
+      "speaker": "player",
+      "content": "Same as always. Ship the release, survive the week."
+    },
+    {
       "type": "text",
-      "content": "You give a short, professional nod.\n\n\"Same as always. Ship the release, survive the week.\"\n\nMira accepts the boundary without friction. The pass finishes printing. She hands it over cleanly, already halfway back to her screen.\n\n\"Good luck up there.\"\n\nNeutral. Efficient. The kind of exchange that leaves no residue — which, this morning, almost feels like a gift."
+      "content": "Mira accepts the boundary without friction. The pass finishes printing. She hands it over cleanly, already halfway back to her screen."
+    },
+    {
+      "type": "speech",
+      "speaker": "receptionist",
+      "content": "Good luck up there."
+    },
+    {
+      "type": "text",
+      "content": "Neutral. Efficient. The kind of exchange that leaves no residue — which, this morning, almost feels like a gift."
     }
   ],
   "choices": [

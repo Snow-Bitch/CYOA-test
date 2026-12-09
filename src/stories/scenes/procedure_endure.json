@@ -5,7 +5,16 @@
   "blocks": [
     {
       "type": "text",
-      "content": "You close your eyes and try to breathe through it. It does not help much.\n\nYou can still feel every millimeter of new breast tissue swelling outward, heavy and hypersensitive. Your nipples drag against the gown with every shallow breath. Between your legs the unwanted erection throbs in time with your pulse while your hips continue to widen under you. The contradictory signals — male arousal locked inside a body that is rapidly ceasing to be male — make your head spin.\n\nYou refuse to look. You refuse to give the room the satisfaction of your face while it happens. The sensations keep coming anyway: pressure, heat, the deep internal wet slide of tissue being rewritten without your permission.\n\nEventually Dr. Voss’s voice returns, calm as ever.\n\n\"First wave complete. We are moving to deeper structural and endocrine work. You will be sedated for the remainder of the night.\"\n\nThe drug hits warm and heavy. The last thing you feel is the thin gown sticking to your new chest as consciousness slips."
+      "content": "You close your eyes and try to breathe through it. It does not help much.\n\nYou can still feel every millimeter of new breast tissue swelling outward, heavy and hypersensitive. Your nipples drag against the gown with every shallow breath. Between your legs the unwanted erection throbs in time with your pulse while your hips continue to widen under you. The contradictory signals — male arousal locked inside a body that is rapidly ceasing to be male — make your head spin.\n\nYou refuse to look. You refuse to give the room the satisfaction of your face while it happens. The sensations keep coming anyway: pressure, heat, the deep internal wet slide of tissue being rewritten without your permission.\n\nEventually Dr. Voss’s voice returns, calm as ever."
+    },
+    {
+      "type": "speech",
+      "speaker": "voss",
+      "content": "First wave complete. We are moving to deeper structural and endocrine work. You will be sedated for the remainder of the night."
+    },
+    {
+      "type": "text",
+      "content": "The drug hits warm and heavy. The last thing you feel is the thin gown sticking to your new chest as consciousness slips."
     }
   ],
   "choices": [
