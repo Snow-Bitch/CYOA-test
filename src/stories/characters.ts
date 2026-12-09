@@ -29,47 +29,56 @@ export const characters: Record<string, CharacterDef> = {
   receptionist: {
     id: 'receptionist',
     name: 'Mira',
-    // portrait pending
+    portrait: '/stories/images/portraits/receptionist.png',
+    color: '#8a7a9a',
   },
   voss: {
     id: 'voss',
     name: 'Dr. Voss',
-    // portrait pending
+    portrait: '/stories/images/portraits/voss.png',
+    color: '#7a8a9a',
   },
   guard: {
     id: 'guard',
     name: 'Security Guard',
-    // portrait pending
+    portrait: '/stories/images/portraits/guard.png',
+    color: '#6a7080',
   },
   security: {
     id: 'security',
     name: 'TSA Agent',
-    // portrait pending
+    portrait: '/stories/images/portraits/security.png',
+    color: '#5a7090',
   },
   ceo: {
     id: 'ceo',
     name: 'Elias Kade',
-    // portrait pending
+    portrait: '/stories/images/portraits/ceo.png',
+    color: '#8a8050',
   },
   techbro1: {
     id: 'techbro1',
     name: 'Seat Neighbor',
-    // portrait pending
+    portrait: '/stories/images/portraits/techbro1.png',
+    color: '#7a9070',
   },
   techbro2: {
     id: 'techbro2',
     name: 'Seat Neighbor',
-    // portrait pending
+    portrait: '/stories/images/portraits/techbro2.png',
+    color: '#709070',
   },
   waiter: {
     id: 'waiter',
     name: 'Room Service',
-    // portrait pending
+    portrait: '/stories/images/portraits/waiter.png',
+    color: '#9a8a70',
   },
   frontdesk: {
     id: 'frontdesk',
     name: 'Front Desk',
-    // portrait pending
+    portrait: '/stories/images/portraits/frontdesk.png',
+    color: '#7a6a8a',
   },
   gate_agent: {
     id: 'gate_agent',
