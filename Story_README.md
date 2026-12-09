@@ -388,9 +388,10 @@ Add an `"input"` block anywhere inside a scene's `"blocks"` array to let players
 | `submitLabel` | No | Renders a submit button with this label (otherwise saves live as the player types). |
 | `effects` | No | Additional variable operations executed when the submit button is clicked. |
 | `target` | No | Optional scene ID to navigate to automatically upon submitting. |
+| `capitalize` | No | Auto-capitalizes word starts (defaults to `true` for single-line `*name*` inputs, `false` otherwise). |
 | `condition` | No | Condition controlling whether this input block is shown. |
 
-> **Tip:** Text typed into an `"input"` block is saved live to `var` on every keystroke, so players can either click the submit button or proceed directly via any choice below. You can also gate a choice on a non-empty input using `"condition": "$investigatorName"`.
+> **Tip:** Text typed into an `"input"` block is saved live to `var` on every keystroke, so players can either click the submit button or proceed directly via any choice below. Name inputs (`firstName`, `lastName`, `femName`, etc.) automatically capitalize words cleanly unless `"capitalize": false` is set. You can also gate a choice on a non-empty input using `"condition": "$investigatorName"`.
 
 ---
 
@@ -460,6 +461,7 @@ Supported `"style"` fields:
 
 ## 9. Testing Your Scenes in the App
 
-1. Run `npm run dev` to launch the app on port `3000`.
-2. Open **Variables & Scenes** in the left sidebar to inspect all live variables, create/modify test variables on the fly, check for broken choice links, and jump directly to any scene in `src/stories/scenes/`.
-3. Switch between **Light**, **Sepia**, and **Dark** modes in the sidebar to verify how your scene prose and illustrations look in every theme.
+1. Run `npm test` to execute the automated unit and scene-rendering regression suite (checks expression math, randomness, cross-block conditionals, React rendering, name capitalization, and all scenes in `src/stories/scenes/`).
+2. Run `npm run dev` to launch the app on port `3000`.
+3. Open **Variables & Scenes** in the left sidebar to inspect all live variables, create/modify test variables on the fly, check for broken choice links, and jump directly to any scene in `src/stories/scenes/`.
+4. Switch between **Light**, **Sepia**, and **Dark** modes in the sidebar to verify how your scene prose and illustrations look in every theme.

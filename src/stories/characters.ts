@@ -4,6 +4,8 @@
  * Player portrait resolves dynamically from transformation + appearance preset.
  */
 
+import { formatNameCapitalization } from '../engine/textFormat';
+
 export interface CharacterDef {
   id: string;
   name: string;
@@ -115,18 +117,19 @@ export function resolveCharacter(
     return {
       ...base,
       name: typeof variables.firstName === 'string' && variables.firstName
-        ? String(variables.firstName)
+        ? formatNameCapitalization(String(variables.firstName))
         : 'You',
       portrait: '/stories/images/portraits/player_male.png',
     };
   }
 
   const preset = String(variables.appearancePreset ?? variables.appearance_preset ?? '');
-  const femName =
+  const rawFemName =
     (typeof variables.femName === 'string' && variables.femName) ||
     (typeof variables.newName === 'string' && variables.newName) ||
     (typeof variables.firstName === 'string' && variables.firstName) ||
     'You';
+  const femName = formatNameCapitalization(rawFemName);
 
   if (preset === 'company_blonde' || preset === 'company' || variables.look_company) {
     return {

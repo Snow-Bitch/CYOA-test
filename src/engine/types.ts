@@ -97,6 +97,7 @@ export type SceneBlock =
       submitLabel?: string;
       target?: string;
       effects?: VariableOperation[];
+      capitalize?: boolean | 'words';
       condition?: ConditionRule;
     };
 

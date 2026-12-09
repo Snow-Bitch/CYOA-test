@@ -1,7 +1,7 @@
 import React from 'react';
 import { ArrowRight, Lock, RotateCcw, Undo2 } from 'lucide-react';
 import { createSeededRng, interpolateText } from '../engine/expression';
-import { evaluateCondition } from '../engine/variables';
+import { evaluateCondition, resolveSceneBlocks } from '../engine/variables';
 import type { Scene, SceneChoice, VariableOperation, VariableStore } from '../engine/types';
 import { resolveCharacter } from '../stories/characters';
 import { RichText } from './RichText';
@@ -49,6 +49,7 @@ export const PassageView: React.FC<PassageViewProps> = ({
   onZoomImage,
 }) => {
   const headerRng = createSeededRng(frameSeed + 200000);
+  const resolvedBlocks = resolveSceneBlocks(scene.blocks, variables, visits, frameSeed);
   const visibleChoices = scene.choices
     .map((choice, idx) => {
       const choiceRng = createSeededRng(frameSeed + 100000 + idx * 7919);
@@ -90,16 +91,14 @@ export const PassageView: React.FC<PassageViewProps> = ({
 
       {/* Scene Content Blocks */}
       <div className={`space-y-5 clearfix ${FONT_SIZE_CLASS[fontSize]}`}>
-        {scene.blocks.map((block, index) => {
-          const blockRng = createSeededRng(frameSeed + index * 7919);
-          if (!evaluateCondition(block.condition, variables, visits, blockRng)) {
-            return null;
-          }
+        {resolvedBlocks.map(({ block, sourceIndex }, renderIdx) => {
+          const blockRng = createSeededRng(frameSeed + sourceIndex * 7919);
+          const blockKey = `${sourceIndex}-${renderIdx}`;
 
           if (block.type === 'text') {
             return (
               <RichText
-                key={index}
+                key={blockKey}
                 content={block.content}
                 variables={variables}
                 visits={visits}
@@ -117,7 +116,7 @@ export const PassageView: React.FC<PassageViewProps> = ({
               : character.name;
             return (
               <div
-                key={index}
+                key={blockKey}
                 className="clear-both flex gap-3 sm:gap-4 my-5"
               >
                 <div className="shrink-0">
@@ -160,7 +159,7 @@ export const PassageView: React.FC<PassageViewProps> = ({
           if (block.type === 'image') {
             return (
               <SceneImage
-                key={index}
+                key={blockKey}
                 src={block.src}
                 alt={block.alt}
                 caption={block.caption}
@@ -172,10 +171,10 @@ export const PassageView: React.FC<PassageViewProps> = ({
           }
 
           if (block.type === 'note') {
-            const noteTitleRng = createSeededRng(frameSeed + 300000 + index * 7919);
+            const noteTitleRng = createSeededRng(frameSeed + 300000 + sourceIndex * 7919);
             return (
               <aside
-                key={index}
+                key={blockKey}
                 className="clear-both my-6 rounded-xl border border-[var(--cyoa-border)] bg-[var(--cyoa-surface)] p-5"
               >
                 {block.title && (
@@ -198,9 +197,9 @@ export const PassageView: React.FC<PassageViewProps> = ({
           }
 
           if (block.type === 'divider') {
-            const dividerRng = createSeededRng(frameSeed + 300000 + index * 7919);
+            const dividerRng = createSeededRng(frameSeed + 300000 + sourceIndex * 7919);
             return (
-              <div key={index} className="clear-both my-8 flex items-center gap-4">
+              <div key={blockKey} className="clear-both my-8 flex items-center gap-4">
                 <div className="h-px flex-1 bg-[var(--cyoa-border)]" />
                 {block.label && (
                   <span className="text-xs font-medium text-[var(--cyoa-text-muted)]">
@@ -215,7 +214,7 @@ export const PassageView: React.FC<PassageViewProps> = ({
           if (block.type === 'input') {
             return (
               <SceneInput
-                key={index}
+                key={blockKey}
                 block={block}
                 variables={variables}
                 visits={visits}
