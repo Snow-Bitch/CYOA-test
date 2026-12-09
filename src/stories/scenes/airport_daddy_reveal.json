@@ -1,0 +1,103 @@
+{
+  "id": "airport_daddy_reveal",
+  "title": "Past Security",
+  "chapter": "Travel Day · Airport",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "You fall into step beside Ryan because there is nowhere else to put the humiliation. The word is still sitting in your mouth like a foreign object. You can feel the heat in your cheeks, the residual shape of a title that was never yours to use.\n\nRyan does not look at you at first. He guides you out of the main flow of traffic toward a quieter stretch of glass and departure boards, where the noise of the terminal becomes a wall instead of an audience. Only then does he glance over — and the smile is no longer mild."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "There it is."
+    },
+    {
+      "type": "text",
+      "content": "He says it softly, almost pleased."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "I was wondering when it would surface. Security was a good test. Public enough to matter. Safe enough that you couldn’t make a scene without making it worse."
+    },
+    {
+      "type": "text",
+      "content": "Your stomach drops. He is not guessing. He is confirming."
+    },
+    {
+      "type": "speech",
+      "speaker": "player",
+      "content": "What did you do."
+    },
+    {
+      "type": "text",
+      "content": "Not a question that expects a soft answer. Ryan’s expression does not change."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "Yesterday morning you decided to run your mouth about my father in an open office. I decided you needed a reminder about hierarchy that would stick after the procedure finished rewriting everything else."
+    },
+    {
+      "type": "text",
+      "content": "He tips his head, studying your face the way he studied the finished body at the curb."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "It’s a light compulsion. Nothing dramatic. When you talk to me — or to any man you find yourself wanting enough — the word [style color=pink italic]Daddy[/style] wants to come out. You can fight it. Sometimes you’ll win. Sometimes you won’t. The slip just now? That was you losing."
+    },
+    {
+      "type": "text",
+      "content": "The terminal keeps moving around you. Families. Rolling bags. A gate announcement you cannot fully hear. None of it changes the fact that he had access, motive, and enough institutional cover to put a leash in your head while the company was busy rebuilding your body."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "Don’t look so tragic. It’s temporary. Mostly. And it only triggers when it matters. Think of it as… feedback. Every time you forget who arranged your week, your mouth will help you remember."
+    },
+    {
+      "type": "text",
+      "content": "He adjusts the strap of his bag and nods toward the gates, already done explaining."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "Come on. We’re not missing boarding because you’re processing. You can hate me while we walk."
+    }
+  ],
+  "choices": [
+    {
+      "label": "Follow him toward the gate in silence",
+      "target": "airport_gate",
+      "effects": [
+        "$ryanDominance += 8",
+        "$submission += 6",
+        "$humiliation += 5",
+        "$flags.knows_daddy_compulsion = true"
+      ]
+    },
+    {
+      "label": "Tell him this is going to cost him",
+      "target": "airport_gate",
+      "effects": [
+        "$ryanRelationship -= 6",
+        "$ryanDominance += 4",
+        "$humiliation += 3",
+        "$flags.knows_daddy_compulsion = true",
+        "$flags.threatened_ryan_over_compulsion = true"
+      ]
+    },
+    {
+      "label": "Ask, tightly, how long it lasts",
+      "target": "airport_gate",
+      "effects": [
+        "$ryanDominance += 5",
+        "$submission += 3",
+        "$humiliation += 4",
+        "$flags.knows_daddy_compulsion = true"
+      ]
+    }
+  ]
+}

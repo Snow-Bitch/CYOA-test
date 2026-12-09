@@ -29,7 +29,21 @@
   "choices": [
     {
       "label": "Keep moving toward the gate",
+      "target": "airport_daddy_reveal",
+      "condition": "$flags.compulsion_daddy",
+      "whenFailed": "hide",
+      "effects": [
+        "$humiliation += 6",
+        "$publicExposure += 4",
+        "$arousal += 3",
+        "$newName = $femName"
+      ]
+    },
+    {
+      "label": "Keep moving toward the gate",
       "target": "airport_gate",
+      "condition": "not $flags.compulsion_daddy",
+      "whenFailed": "hide",
       "effects": [
         "$humiliation += 4",
         "$publicExposure += 3",
