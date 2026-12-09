@@ -1,0 +1,29 @@
+{
+  "id": "day2_to_badge",
+  "title": "Convention Floor Entrance",
+  "chapter": "Day 2 · Morning",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "The convention center swallows sound and spits it back as a single continuous roar. Carpet. LED banners. The particular smell of new plastics and coffee by the gallon.\n\nAether’s booth space is still a taped rectangle of crates and flight cases on the main hall floor. Before you can touch any of it, staff direct you toward credentialing: name, title, access level, a printer already humming."
+    },
+    {
+      "type": "text",
+      "content": "<<if $flags.shared_penthouse and $ryanDominance >= 40>>Ryan is somehow ahead of you again, already at the terminal with a staffer, speaking in the calm voice of a man who expects the system to rearrange itself around him.<<else>>Ryan appears at your shoulder as you join the short line, close enough that his presence becomes part of the queue.<<endif>>"
+    }
+  ],
+  "choices": [
+    {
+      "label": "Continue to the badge terminal",
+      "target": "day2_badge_ryan",
+      "condition": "$flags.shared_penthouse and $ryanDominance >= 40",
+      "whenFailed": "hide"
+    },
+    {
+      "label": "Continue to the badge terminal",
+      "target": "day2_badge",
+      "condition": "not ($flags.shared_penthouse and $ryanDominance >= 40)",
+      "whenFailed": "hide"
+    }
+  ]
+}

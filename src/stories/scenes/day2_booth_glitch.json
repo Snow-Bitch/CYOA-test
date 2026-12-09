@@ -1,0 +1,29 @@
+{
+  "id": "day2_booth_glitch",
+  "title": "Aether Booth",
+  "chapter": "Day 2 · Setup",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "<<if $flags.fixed_glitch_self>>You drop to a crouch at the rear panel because the alternative is admitting the dress and the heels own you. The vendors’ conversation pauses in a way you can feel on the back of your neck. Cache clear. Local rebuild. The splash screen trips forward and Aether Presence blooms online with a soft chime that sounds too much like relief.\n\nRyan’s applause is two fingers against his palm, private and mocking.<<elseif $flags.fixed_glitch_helpless>>You look up at him with the question already shaped for someone else’s competence. He guides you through steps you could have recited yesterday in your sleep, voice calm, hand occasionally correcting yours on the bezel. The vendors see a pretty booth girl being taught her own product.\n\n<<if $flags.protocol_deepen>>Somewhere under the embarrassment, the Protocol seems to approve. The next obedient impulse arrives faster. Smoother. As if the assistant you are here to sell has found a second training set in your skull.<<endif>><<else>>Ryan leans past you, solves it in four keystrokes, and accepts the vendors’ impressed noises as his due. You are left holding a cable like a prop.<<endif>>"
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "<<if $flags.fixed_glitch_self>>Useful. Try to look less furious when you do that in front of buyers.<<elseif $flags.fixed_glitch_helpless>>Good girl. See how easy it is when you stop pretending you’re the lead on this floor?<<else>>Smile. They think you’re decorative support. Let’s not correct them before lunch.<<endif>>"
+    },
+    {
+      "type": "text",
+      "content": "Doors are minutes out. The hall noise climbs. Your badge feels heavier than plastic should."
+    }
+  ],
+  "choices": [
+    {
+      "label": "Open for the first wave",
+      "target": "day2_first_traffic",
+      "effects": [
+        "$publicExposure += 3"
+      ]
+    }
+  ]
+}

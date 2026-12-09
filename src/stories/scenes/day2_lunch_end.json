@@ -1,0 +1,20 @@
+{
+  "id": "day2_lunch_end",
+  "title": "After Lunch",
+  "chapter": "Day 2 · Lunch",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "<<if $flags.lunch_with_ryan>>You leave the table in Ryan’s wake. The shield drops as soon as you re-enter the aisle; the leash does not.<<elseif $flags.lunch_called_ryan>>Ryan arrives with a smile that is all teeth for the stranger and all inventory for you. The man evaporates. Ryan’s hand finds the small of your back for three steps longer than necessary.<<elseif $flags.lunch_dumb>>The stranger eventually leaves with your soft laugh still in his pocket. You feel the Protocol’s approval as a slight loosening behind the eyes — easier to be liked, harder to be sharp.<<elseif $flags.lunch_shut_down>>The cold refusal works. It also leaves you alone with the noise and the sense that every independent choice costs more than it used to.<<else>>He drifts off. Autonomy preserved. Stomach tight.<<endif>>\n\n<<if $flags.protocol_deepen or $flags.protocol_nudge>>Walking back to the booth, you catch yourself waiting for Ryan’s pace before you realize you’re doing it. Aether Presence learns habits. You are no longer sure which habits are still exclusively yours.<<endif>>\n\nThe afternoon floor is waiting."
+    }
+  ],
+  "choices": [
+    {
+      "label": "[End of written Day 2 morning/lunch — afternoon next]",
+      "target": "day2_lunch_end",
+      "condition": "false",
+      "whenFailed": "disable",
+      "lockedReason": "Afternoon booth traffic and demos coming next."
+    }
+  ]
+}

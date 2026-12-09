@@ -1,0 +1,33 @@
+{
+  "id": "day2_badge_compromise",
+  "title": "Badge Print",
+  "chapter": "Day 2 · Morning",
+  "blocks": [
+    {
+      "type": "speech",
+      "speaker": "player",
+      "content": "<<if $flags.compulsion_daddy>>Product Specialist, [style color=pink italic]Daddy[/style]. Not Host.<<else>>Product Specialist. Not Host.<</if>>"
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "Fine. Meet me in the middle so you can pretend it was your idea."
+    },
+    {
+      "type": "text",
+      "content": "The reprint emerges. **Product Specialist.** Softer than engineer. Less naked than host. Ryan looks almost indulgent."
+    }
+  ],
+  "choices": [
+    {
+      "label": "Clip it on",
+      "target": "day2_booth_arrive",
+      "effects": [
+        "$flags.badge_title = \"Product Specialist\"",
+        "$humiliation += 4",
+        "$ryanDominance += 4",
+        "$submission += 2"
+      ]
+    }
+  ]
+}

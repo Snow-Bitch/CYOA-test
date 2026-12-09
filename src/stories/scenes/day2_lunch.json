@@ -1,0 +1,44 @@
+{
+  "id": "day2_lunch",
+  "title": "Lunch Break",
+  "chapter": "Day 2 · Lunch",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "The convention lunch options are a row of overpriced stations under light that flatters no one. Grease and basil and the sweet edge of soda syrup hang in the air.\n\nRyan already has a table preference. He does not announce it. He simply waits to see whether you follow."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "Eat. You’re no use if you pass out in the afternoon slot. Try not to make the meal another performance unless you want one."
+    }
+  ],
+  "choices": [
+    {
+      "label": "Salad / clean bowl — stay “presentable”",
+      "target": "day2_lunch_seat",
+      "effects": [
+        "$flags.lunch_clean = true",
+        "$humiliation += 1"
+      ]
+    },
+    {
+      "label": "Burger and fries — eat like you used to",
+      "target": "day2_lunch_seat",
+      "effects": [
+        "$flags.lunch_greasy = true",
+        "$humiliation += 2",
+        "$publicExposure += 2"
+      ]
+    },
+    {
+      "label": "Barely eat — coffee and a few bites",
+      "target": "day2_lunch_seat",
+      "effects": [
+        "$flags.lunch_minimal = true",
+        "$submission += 1",
+        "$humiliation += 2"
+      ]
+    }
+  ]
+}

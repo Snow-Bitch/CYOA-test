@@ -1,0 +1,29 @@
+{
+  "id": "day2_traffic_result",
+  "title": "Soft Open",
+  "chapter": "Day 2 · Floor",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "<<if $flags.traffic_proved>>You answer cleanly: on-device habit graphs, differential privacy boundaries, the reason Presence feels continuous without uploading raw calendars. For a moment the visitor’s posture changes. He listens.\n\n<<if $flags.badge_title eq \"Booth Host\" or $appearancePreset eq \"ryan_pink\">>When you finish, he still glances at Ryan for confirmation before he nods. Being right is not the same as being believed.<<else>>He nods without the secondary check. The badge and the voice almost align.<<endif>><<elseif $flags.traffic_dumb>>You soften your voice, tilt the explanation into questions, let him feel smart for leading. He warms immediately. He also never quite asks what you built.\n\n<<if $flags.protocol_deepen>>The Protocol likes this path. A faint, pleasant blankness follows the choice — less static behind the eyes, less of the old sharp edge. Your next smile comes easier than your next objection.<<endif>><<else>>Ryan takes the question, smooth and proprietary, while you stand in the supporting frame he assigned you. The visitor never looks back at your badge.<<endif>>"
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "<<if $flags.traffic_proved>>Not bad. Do it again when the room is louder and see if they still hear you.<<elseif $flags.traffic_dumb>>See? They like you better when you stop competing.<<else>>Efficient. Stay in that posture.<<endif>>"
+    },
+    {
+      "type": "text",
+      "content": "An hour thins into setup debris and badge scans. By the time the floor calls a lunch break, your feet have already filed complaints the old body never had to hear."
+    }
+  ],
+  "choices": [
+    {
+      "label": "Break for lunch",
+      "target": "day2_lunch",
+      "effects": [
+        "$humiliation += 1"
+      ]
+    }
+  ]
+}

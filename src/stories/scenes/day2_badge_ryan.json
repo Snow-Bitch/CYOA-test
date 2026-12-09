@@ -1,0 +1,65 @@
+{
+  "id": "day2_badge_ryan",
+  "title": "Badge Print",
+  "chapter": "Day 2 · Morning",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "By the time you reach the desk, the printer is already working."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "I handled it. Efficiency."
+    },
+    {
+      "type": "text",
+      "content": "He holds the badge up between two fingers so you have to see it before you can wear it.\n\n**{{femName}} {{lastName}}**  \nAether Dynamics · Aether Presence  \n**Booth Host**\n\nThe title sits under your name like a caption on a product shot."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "Engineer made people argue with the premise. Host makes them look at you first. You’re welcome."
+    },
+    {
+      "type": "text",
+      "content": "The staffer pretends not to listen. Around you, other teams collect badges that say Solutions Architect and Lead Developer without anyone smiling about it."
+    }
+  ],
+  "choices": [
+    {
+      "label": "Put it on without fighting him",
+      "target": "day2_booth_arrive",
+      "effects": [
+        "$flags.badge_title = \"Booth Host\"",
+        "$flags.badge_ryan_picked = true",
+        "$submission += 6",
+        "$humiliation += 8",
+        "$ryanDominance += 6",
+        "$publicExposure += 5",
+        "$intelligenceModifier -= 2",
+        "$iq -= 2",
+        "$corruption += 3",
+        "$flags.protocol_nudge = true"
+      ]
+    },
+    {
+      "label": "Demand a reprint — Solutions Engineer",
+      "target": "day2_badge_argue",
+      "effects": [
+        "$ryanRelationship -= 5",
+        "$humiliation += 4",
+        "$companyStanding += 1"
+      ]
+    },
+    {
+      "label": "Ask for Product Specialist as a compromise",
+      "target": "day2_badge_compromise",
+      "effects": [
+        "$submission += 2",
+        "$humiliation += 5",
+        "$ryanDominance += 3"
+      ]
+    }
+  ]
+}

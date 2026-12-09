@@ -1,0 +1,54 @@
+{
+  "id": "day2_booth_layout",
+  "title": "Aether Booth",
+  "chapter": "Day 2 · Setup",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "<<if $flags.booth_terminal>>You claim the kiosk and the cable runs. Ryan takes the aisle with the easy posture of a man who expects strangers to talk to him first. For a moment the old hierarchy almost reasserts itself — until a passing vendor’s eyes catch on your badge and then on your body, and the moment breaks.<<else>>You take the front rail. The aisle has a line of sight straight to your chest, your badge, your forced smile radius. Ryan installs himself at the terminal behind you like a director who already knows the shot.<<endif>>\n\n<<if $flags.protocol_nudge>>While you bend to seat a power cable, a thin pressure moves behind your thoughts — not pain, not language. More like a software process reclaiming idle cycles. The thought *just let him decide* arrives with a smoothness that does not feel entirely like yours. You can push it away. Doing so takes a fraction more effort than it should.<<endif>>\n\nThe back wall finally lights: **AETHER PRESENCE** in clean white type. Under it, the tagline the company approved.\n\n*A virtual assistant that learns your habits.*\n\nRyan tosses you a fiber run."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "Demo script. Corporate cheerful, dry technical, or you smile and I talk. Don’t pretend the choice is about the product."
+    }
+  ],
+  "choices": [
+    {
+      "label": "Dry technical — your words, your pacing",
+      "target": "day2_booth_script",
+      "effects": [
+        "$flags.script_technical = true",
+        "$companyStanding += 2",
+        "$ryanDominance += 1"
+      ]
+    },
+    {
+      "label": "Corporate cheerful — brand-safe and soft",
+      "target": "day2_booth_script",
+      "effects": [
+        "$flags.script_corporate = true",
+        "$submission += 2",
+        "$charisma += 2",
+        "$humiliation += 2",
+        "$ryanDominance += 3"
+      ]
+    },
+    {
+      "label": "Smile and let Ryan talk",
+      "target": "day2_booth_script",
+      "effects": [
+        "$flags.script_ryan = true",
+        "$submission += 7",
+        "$subservience += 5",
+        "$ryanDominance += 8",
+        "$humiliation += 6",
+        "$intelligenceModifier -= 2",
+        "$iq -= 2",
+        "$corruption += 4",
+        "$flags.protocol_nudge = true",
+        "$flags.protocol_deepen = true"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "day2_badge_argue",
+  "title": "Badge Print",
+  "chapter": "Day 2 · Morning",
+  "blocks": [
+    {
+      "type": "speech",
+      "speaker": "player",
+      "content": "<<if $flags.compulsion_daddy>>Change it, [style color=pink italic]Daddy[/style]. Solutions Engineer.<<else>>Change it. Solutions Engineer.<</if>>"
+    },
+    {
+      "type": "text",
+      "content": "Ryan’s expression cools by a degree. The staffer looks between you, suddenly aware this is not a normal badge dispute."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "You heard her. Reprint. Title: Solutions Engineer. Let’s not make a morning of it."
+    },
+    {
+      "type": "text",
+      "content": "The new badge is warmer from the printer. Your name. The product line. **Solutions Engineer.**\n\nRyan pins nothing. He lets you take it yourself."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "Keep correcting the room, then. I’ll enjoy watching how long the floor believes you."
+    }
+  ],
+  "choices": [
+    {
+      "label": "Clip the badge on and go",
+      "target": "day2_booth_arrive",
+      "effects": [
+        "$flags.badge_title = \"Solutions Engineer\"",
+        "$flags.badge_fought = true",
+        "$humiliation += 2",
+        "$ryanDominance += 2"
+      ]
+    }
+  ]
+}

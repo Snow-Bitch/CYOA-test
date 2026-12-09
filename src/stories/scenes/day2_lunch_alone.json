@@ -1,0 +1,74 @@
+{
+  "id": "day2_lunch_alone",
+  "title": "Lunch Alone",
+  "chapter": "Day 2 · Lunch",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "You take a small table at the edge of the food court. For thirty seconds it works: noise, plastic forks, the temporary fiction of being a person on a break.\n\nThen attention finds you."
+    },
+    {
+      "type": "text",
+      "content": "<<if $flags.lunch_greasy>>A man in a startup hoodie slows as he passes.<<else>>A man in a startup hoodie slows as he passes.<<endif>>"
+    },
+    {
+      "type": "speech",
+      "speaker": "techbro1",
+      "name": "Stranger",
+      "content": "<<if $flags.lunch_greasy>>Bold lunch for a pretty girl in heels. Floor’s going to keep you on your feet all day.<<elseif $flags.lunch_clean>>Clean plate. I like that. You with the Aether booth, right? The Presence thing.<<else>>You with Aether? You look like you’re about to disappear. Want company?<<endif>>"
+    },
+    {
+      "type": "text",
+      "content": "He is already half-sitting unless you stop him. Ryan, across the room at another table with his phone, watches without standing up — curious which tool you’ll reach for."
+    }
+  ],
+  "choices": [
+    {
+      "label": "Shut him down cold",
+      "target": "day2_lunch_end",
+      "effects": [
+        "$flags.lunch_shut_down = true",
+        "$humiliation += 2",
+        "$publicExposure += 2"
+      ]
+    },
+    {
+      "label": "Play polite and dull until he leaves",
+      "target": "day2_lunch_end",
+      "effects": [
+        "$flags.lunch_polite = true",
+        "$submission += 2",
+        "$humiliation += 3",
+        "$charisma += 1"
+      ]
+    },
+    {
+      "label": "Play dumb and flattered — let him feel helpful",
+      "target": "day2_lunch_end",
+      "effects": [
+        "$flags.lunch_dumb = true",
+        "$submission += 5",
+        "$corruption += 5",
+        "$cuteness += 3",
+        "$humiliation += 5",
+        "$intelligenceModifier -= 3",
+        "$iq -= 2",
+        "$publicExposure += 4",
+        "$flags.protocol_deepen = true"
+      ]
+    },
+    {
+      "label": "Catch Ryan’s eye — make him handle it",
+      "target": "day2_lunch_end",
+      "effects": [
+        "$flags.lunch_called_ryan = true",
+        "$submission += 4",
+        "$ryanDominance += 7",
+        "$humiliation += 4",
+        "$intelligenceModifier -= 1",
+        "$iq -= 1",
+        "$flags.protocol_nudge = true"
+      ]
+    }
+  ]
+}

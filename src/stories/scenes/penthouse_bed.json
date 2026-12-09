@@ -28,11 +28,11 @@
   ],
   "choices": [
     {
-      "label": "[End of Day 1 — more content next]",
-      "target": "penthouse_bed",
-      "condition": "false",
-      "whenFailed": "disable",
-      "lockedReason": "Convention morning and booth content coming next."
+      "label": "Morning of the conference",
+      "target": "day2_wake",
+      "effects": [
+        "$flags.day2_started = true"
+      ]
     }
   ]
 }

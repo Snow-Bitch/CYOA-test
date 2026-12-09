@@ -1,0 +1,64 @@
+{
+  "id": "day2_lunch_ryan",
+  "title": "Lunch With Ryan",
+  "chapter": "Day 2 · Lunch",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "You take the chair across from him. The effect is immediate: passing traffic glances and keeps moving. Ryan is a fence as much as a companion.\n\n<<if $flags.lunch_greasy>>A woman two tables over still murmurs something about “pretty girls and grease” loud enough to land. Ryan’s mouth quirks; he does not defend you. He enjoys the data point.<<elseif $flags.lunch_clean>>Someone’s “good choice” lands as you sit. Praise shaped like a leash.<<endif>>"
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "Morning scorecard. You either spent the booth setup acting like my peer, or like someone learning her place. Guess which one made the floor easier."
+    },
+    {
+      "type": "text",
+      "content": "He eats without hurry. When he speaks again, it is quieter."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "Presence learns habits. So does the protocol wearing your nervous system. Keep choosing soft and the sharp parts go quiet. That’s not a threat. It’s product behavior."
+    },
+    {
+      "type": "speech",
+      "speaker": "player",
+      "content": "<<if $flags.compulsion_daddy>>Don’t say it like that, [style color=pink italic]Daddy[/style].<<else>>Don’t say it like that.<</if>>"
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "Then stop feeding it."
+    }
+  ],
+  "choices": [
+    {
+      "label": "Promise yourself you’ll push back this afternoon",
+      "target": "day2_lunch_end",
+      "effects": [
+        "$flags.intend_resist = true",
+        "$submission -= 1"
+      ]
+    },
+    {
+      "label": "Look down and eat in silence",
+      "target": "day2_lunch_end",
+      "effects": [
+        "$submission += 4",
+        "$ryanDominance += 3",
+        "$intelligenceModifier -= 1",
+        "$iq -= 1",
+        "$flags.protocol_nudge = true"
+      ]
+    },
+    {
+      "label": "Ask him, carefully, how much of this was planned",
+      "target": "day2_lunch_end",
+      "effects": [
+        "$humiliation += 3",
+        "$ryanDominance += 2"
+      ]
+    }
+  ]
+}

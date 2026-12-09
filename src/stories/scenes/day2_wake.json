@@ -1,0 +1,36 @@
+{
+  "id": "day2_wake",
+  "title": "Convention Morning",
+  "chapter": "Day 2 · Morning",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "<<if $flags.shared_penthouse>>Light finds the penthouse in a hard white bar across the sheets. The city is already loud under the glass. For a few seconds you are only a body in an unfamiliar bed — weight of breasts against the mattress, air on bare thighs, the wrong absence between your legs — before the week settles back onto you like a second blanket.\n\nRyan is awake.\n\nHe stands at the window in a dress shirt, sleeves rolled, coffee in hand, already finished with the private half of the morning. When he notices your eyes open, he does not ask how you slept. He checks the time, then you, as if both are schedule items.<<else>>Light finds the hotel room in a thin stripe under the blackout curtain. For a few seconds you are only a body in an unfamiliar bed — weight of breasts against the mattress, air on bare thighs, the wrong absence between your legs — before the week settles back onto you like a second blanket.\n\nYour phone is already lit on the nightstand. A message from Ryan, sent twenty minutes ago.\n\n<<if $flags.compulsion_daddy>>*Don’t be late. Wear what they packed. I’m not covering for you if you freeze in the lobby, {{femName}}.<<else>>*Don’t be late. Wear what they packed. I’m not covering for you if you freeze in the lobby.<<endif>>\n\nThe company outfit is still in the bag by the desk, exactly as it was left.<<endif>>"
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "Up. Doors open in three hours and the booth is still a pile of crates.",
+      "condition": "$flags.shared_penthouse"
+    },
+    {
+      "type": "text",
+      "content": "<<if $flags.shared_penthouse>>He sets the coffee down and nods toward the bathroom and the laid-out clothes.\n\n<<if $flags.compulsion_daddy>>The answer that wants to come out first is not the one you planned.<<endif>><</if>>"
+    },
+    {
+      "type": "speech",
+      "speaker": "player",
+      "content": "<<if $flags.compulsion_daddy>>I’m up, [style color=pink italic]Daddy[/style].<<else>>I’m up.<</if>>",
+      "condition": "$flags.shared_penthouse"
+    }
+  ],
+  "choices": [
+    {
+      "label": "Get dressed",
+      "target": "day2_dress",
+      "effects": [
+        "$humiliation += 1"
+      ]
+    }
+  ]
+}

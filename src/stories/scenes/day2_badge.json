@@ -1,0 +1,67 @@
+{
+  "id": "day2_badge",
+  "title": "Badge Print",
+  "chapter": "Day 2 · Morning",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "The terminal asks for name and title. Your name field populates from the company manifest whether you like it or not: **{{femName}} {{lastName}}**. Product line locks to **Aether Presence**.\n\nTitle is a dropdown with too many options for how little control you actually have."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "Pick something the floor can digest. If you put Engineer, half these people will still ask where the real technical lead is."
+    },
+    {
+      "type": "text",
+      "content": "He leans on the counter, not blocking you — just making sure you feel observed while you choose how the next twelve hours will introduce you."
+    }
+  ],
+  "choices": [
+    {
+      "label": "Solutions Engineer",
+      "target": "day2_booth_arrive",
+      "effects": [
+        "$flags.badge_title = \"Solutions Engineer\"",
+        "$companyStanding += 2",
+        "$humiliation += 1",
+        "$ryanDominance += 1"
+      ]
+    },
+    {
+      "label": "Product Specialist",
+      "target": "day2_booth_arrive",
+      "effects": [
+        "$flags.badge_title = \"Product Specialist\"",
+        "$humiliation += 2",
+        "$ryanDominance += 2"
+      ]
+    },
+    {
+      "label": "Presence Liaison",
+      "target": "day2_booth_arrive",
+      "effects": [
+        "$flags.badge_title = \"Presence Liaison\"",
+        "$publicExposure += 3",
+        "$humiliation += 4",
+        "$charisma += 2",
+        "$ryanDominance += 3"
+      ]
+    },
+    {
+      "label": "Booth Host — let Ryan have this one",
+      "target": "day2_booth_arrive",
+      "effects": [
+        "$flags.badge_title = \"Booth Host\"",
+        "$submission += 5",
+        "$humiliation += 7",
+        "$ryanDominance += 6",
+        "$publicExposure += 4",
+        "$intelligenceModifier -= 2",
+        "$iq -= 2",
+        "$corruption += 3",
+        "$flags.protocol_nudge = true"
+      ]
+    }
+  ]
+}

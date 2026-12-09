@@ -1,0 +1,67 @@
+{
+  "id": "day2_booth_arrive",
+  "title": "Aether Booth",
+  "chapter": "Day 2 · Setup",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "The Aether Dynamics rectangle is a wreck of branded crates, cable trunks, and a half-unrolled LED back wall that still shows packing creases. A freestanding demo kiosk leans against a flight case. Somewhere in the mess is the build that is supposed to make Aether Presence look inevitable.\n\nYour badge taps against your chest when you move. **{{femName}} {{lastName}}** — the title Ryan fought you over, or the one you chose, still cold against your chest. People walking the aisle already glance at the empty booth the way sharks glance at blood in water — future traffic, future judgment.\n\nRyan drops his bag on a chair he has already claimed as his."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "Priorities. Screens up, Presence demo booting, collateral on the front rail. You still remember how to flash a build, or did the protocol take that too?"
+    },
+    {
+      "type": "text",
+      "content": "It is phrased like a joke. It lands like a systems check."
+    },
+    {
+      "type": "speech",
+      "speaker": "player",
+      "content": "<<if $flags.compulsion_daddy>>I can still do my job, [style color=pink italic]Daddy[/style].<<else>>I can still do my job.<</if>>"
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "Then prove it. Layout first. Who faces the aisle?"
+    }
+  ],
+  "choices": [
+    {
+      "label": "Take the front rail — be the face, let Ryan hold the terminal",
+      "target": "day2_booth_layout",
+      "effects": [
+        "$flags.booth_front = true",
+        "$submission += 3",
+        "$publicExposure += 4",
+        "$ryanDominance += 4",
+        "$humiliation += 3"
+      ]
+    },
+    {
+      "label": "Take the demo terminal — stay technical",
+      "target": "day2_booth_layout",
+      "effects": [
+        "$flags.booth_terminal = true",
+        "$companyStanding += 2",
+        "$humiliation += 1",
+        "$ryanDominance += 1"
+      ]
+    },
+    {
+      "label": "Ask Ryan where he wants you",
+      "target": "day2_booth_layout",
+      "effects": [
+        "$flags.booth_front = true",
+        "$submission += 6",
+        "$ryanDominance += 7",
+        "$humiliation += 5",
+        "$intelligenceModifier -= 1",
+        "$iq -= 1",
+        "$subservience += 4",
+        "$flags.protocol_nudge = true"
+      ]
+    }
+  ]
+}

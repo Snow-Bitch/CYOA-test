@@ -1,0 +1,36 @@
+{
+  "id": "day2_lunch_seat",
+  "title": "Lunch Break",
+  "chapter": "Day 2 · Lunch",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "<<if $flags.lunch_greasy>>The burger looks like a decision the new body is not supposed to make. You feel eyes track the tray before you even choose a seat.<<elseif $flags.lunch_clean>>The bowl is immaculate and gendered by a thousand invisible marketing meetings. Carrying it still feels like agreeing to something.<<else>>The coffee burns. The few bites you take do not register as a meal so much as a delay.<<endif>>"
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "With me, or do you need a little independence performance first?"
+    }
+  ],
+  "choices": [
+    {
+      "label": "Sit with Ryan",
+      "target": "day2_lunch_ryan",
+      "effects": [
+        "$flags.lunch_with_ryan = true",
+        "$ryanDominance += 4",
+        "$submission += 2"
+      ]
+    },
+    {
+      "label": "Sit alone",
+      "target": "day2_lunch_alone",
+      "effects": [
+        "$flags.lunch_alone = true",
+        "$ryanRelationship -= 2",
+        "$humiliation += 1"
+      ]
+    }
+  ]
+}

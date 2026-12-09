@@ -1,0 +1,62 @@
+{
+  "id": "day2_booth_script",
+  "title": "Aether Booth",
+  "chapter": "Day 2 · Setup",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "<<if $flags.script_ryan>>You practice the smile in the dark reflection of a powered-down monitor. Ryan runs the pitch under his breath once, then nods as if the division of labor has always been this way: his mouth, your body, the product somewhere between.<<elseif $flags.script_corporate>>The brand lines taste like someone else’s optimism. *Learns your habits. Stays out of your way. Feels present without being intrusive.* You can say them. That is not the same as believing them.<<else>>You walk the technical path: habit models, on-device adaptation, consent boundaries, latency budgets. The sentences still know how to form. Holding them under booth lights in this body is the hard part.<<endif>>\n\nThe kiosk stutters on first boot. Aether Presence’s splash screen hangs at sixty-four percent, spinning on a dependency that should have been cached in staging."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "Of course. Live floor, dead cache. Going to fix it, or do you need me?"
+    },
+    {
+      "type": "text",
+      "content": "A pair of early vendors are already drifting near the tape line, drawn by the lit logo. Whatever you do next will have an audience."
+    }
+  ],
+  "choices": [
+    {
+      "label": "Fix it yourself — kneel to the ports if you have to",
+      "target": "day2_booth_glitch",
+      "effects": [
+        "$flags.fixed_glitch_self = true",
+        "$companyStanding += 3",
+        "$humiliation += 4",
+        "$publicExposure += 3",
+        "$ryanDominance += 2"
+      ]
+    },
+    {
+      "label": "Let Ryan handle it in front of them",
+      "target": "day2_booth_glitch",
+      "effects": [
+        "$flags.fixed_glitch_ryan = true",
+        "$submission += 5",
+        "$ryanDominance += 6",
+        "$humiliation += 5",
+        "$intelligenceModifier -= 1",
+        "$iq -= 1",
+        "$flags.protocol_nudge = true"
+      ]
+    },
+    {
+      "label": "Play slightly helpless — ask him what to try first",
+      "target": "day2_booth_glitch",
+      "effects": [
+        "$flags.fixed_glitch_helpless = true",
+        "$submission += 8",
+        "$subservience += 6",
+        "$cuteness += 3",
+        "$ryanDominance += 7",
+        "$humiliation += 6",
+        "$intelligenceModifier -= 3",
+        "$iq -= 3",
+        "$corruption += 5",
+        "$flags.protocol_deepen = true"
+      ]
+    }
+  ]
+}

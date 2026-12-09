@@ -1,0 +1,62 @@
+{
+  "id": "day2_first_traffic",
+  "title": "Soft Open",
+  "chapter": "Day 2 · Floor",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "The first serious visitor is a man in an expensive neutral suit with a badge from a logistics platform you’ve actually integrated with. He looks at the back wall, then at you, then at Ryan — and addresses Ryan first."
+    },
+    {
+      "type": "speech",
+      "speaker": "gate_agent",
+      "name": "Visitor",
+      "content": "Aether Presence — habit learning assistant, right? Who owns the technical roadmap on the booth today?"
+    },
+    {
+      "type": "text",
+      "content": "Ryan’s eyes flick to you, amused, waiting to see which version of you answers."
+    }
+  ],
+  "choices": [
+    {
+      "label": "Answer precisely — you own the habit-model side",
+      "target": "day2_traffic_result",
+      "effects": [
+        "$flags.traffic_proved = true",
+        "$companyStanding += 3",
+        "$humiliation += 2",
+        "$ryanDominance += 1"
+      ]
+    },
+    {
+      "label": "Defer to Ryan with a smile",
+      "target": "day2_traffic_result",
+      "effects": [
+        "$flags.traffic_deferred = true",
+        "$submission += 6",
+        "$ryanDominance += 6",
+        "$humiliation += 4",
+        "$intelligenceModifier -= 2",
+        "$iq -= 2",
+        "$flags.protocol_nudge = true"
+      ]
+    },
+    {
+      "label": "Play a little dumb — ask which part he wants explained",
+      "target": "day2_traffic_result",
+      "effects": [
+        "$flags.traffic_dumb = true",
+        "$submission += 5",
+        "$cuteness += 4",
+        "$corruption += 4",
+        "$humiliation += 5",
+        "$charisma += 2",
+        "$intelligenceModifier -= 3",
+        "$iq -= 3",
+        "$ryanDominance += 4",
+        "$flags.protocol_deepen = true"
+      ]
+    }
+  ]
+}

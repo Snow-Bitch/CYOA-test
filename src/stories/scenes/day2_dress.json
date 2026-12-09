@@ -1,0 +1,69 @@
+{
+  "id": "day2_dress",
+  "title": "Getting Dressed",
+  "chapter": "Day 2 · Morning",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "<<if $flags.shared_penthouse>>Ryan does not leave the room.\n\nThe company day-one uniform is laid across the foot of the bed with the kind of care that is not kindness. He watches you pick it up the way he watched the procedure screens — inventory, not privacy.\n\n<<if $appearancePreset eq \"ryan_pink\">>Soft fabric. Short hem. A neckline that turns breathing into a presentation. Pastel that looks expensive until you remember who selected the palette. When you step into it, the dress reports every new measurement in a single continuous argument against dignity.\n\nRyan’s mouth tips.\n\n<<elseif $appearancePreset eq \"company_blonde\">>Tailored sheath, structured and precise, cut to photograph under booth LEDs. Heels that change your stride whether you consent or not. When the zipper closes, you become a company image with a pulse.\n\nRyan looks almost bored. Almost.\n\n<<else>>Blouse. Trousers. Low heel. Glasses returned to your face like a prop that still almost belongs to you. Practical, until you notice how the blouse still has to accommodate a chest you did not have on Monday.\n\nRyan’s silence is its own commentary.<<endif>>\n\nHe steps in without asking and adjusts one detail — a strap, a collar, a fall of hair — fingers impersonal and absolute.<<else>>You dress alone.\n\n<<if $appearancePreset eq \"ryan_pink\">>The company day-one uniform is soft, short, and pastel, fitted so that every motion announces the new body. There is no version of putting it on that feels neutral. In the mirror, someone cute and expensive stares back with your eyes still trapped behind the expression.<<elseif $appearancePreset eq \"company_blonde\">>The sheath dress and heels are pure brand: clean lines, deliberate cleavage math, hair meant to catch light. You become the brochure. The mirror does not argue.<<else>>Blouse, trousers, low heels, glasses. The most you can get from the packed options without surrendering the last visual claim to being an engineer. Even so, the blouse fits a chest the old shirts never had to negotiate.<<endif>>\n\nNo audience. Somehow that does not make the zipper quieter.<<endif>>"
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "<<if $appearancePreset eq \"ryan_pink\">>There. Now you look like what I paid attention for.<<elseif $appearancePreset eq \"company_blonde\">>Good. Try not to scuff the product finish before noon.<<else>>Still clinging to the glasses. Fine. We’ll see how long that lasts on the floor.<<endif>>",
+      "condition": "$flags.shared_penthouse"
+    },
+    {
+      "type": "text",
+      "content": "<<if $flags.shared_penthouse>>He holds your gaze long enough that answering becomes a choice about tone, not information.<<endif>>"
+    }
+  ],
+  "choices": [
+    {
+      "label": "Accept the adjustment without comment",
+      "target": "day2_to_badge",
+      "condition": "$flags.shared_penthouse",
+      "whenFailed": "hide",
+      "effects": [
+        "$submission += 4",
+        "$ryanDominance += 5",
+        "$humiliation += 3",
+        "$intelligenceModifier -= 1",
+        "$iq -= 1",
+        "$flags.protocol_nudge = true"
+      ]
+    },
+    {
+      "label": "Tell him you can dress yourself",
+      "target": "day2_to_badge",
+      "condition": "$flags.shared_penthouse",
+      "whenFailed": "hide",
+      "effects": [
+        "$ryanRelationship -= 3",
+        "$ryanDominance += 2",
+        "$humiliation += 2"
+      ]
+    },
+    {
+      "label": "Ask, quietly, if this is really the required uniform",
+      "target": "day2_to_badge",
+      "condition": "$flags.shared_penthouse",
+      "whenFailed": "hide",
+      "effects": [
+        "$submission += 2",
+        "$humiliation += 4",
+        "$ryanDominance += 3"
+      ]
+    },
+    {
+      "label": "Finish dressing and go",
+      "target": "day2_to_badge",
+      "condition": "not $flags.shared_penthouse",
+      "whenFailed": "hide",
+      "effects": [
+        "$humiliation += 2",
+        "$publicExposure += 2"
+      ]
+    }
+  ]
+}
