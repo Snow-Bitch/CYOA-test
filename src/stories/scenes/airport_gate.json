@@ -5,11 +5,43 @@
   "blocks": [
     {
       "type": "text",
-      "content": "The gate area is already crowded. Ryan drops into a seat with the easy sprawl of someone who has never worried about space. You remain standing for a moment, still adjusting to how the new center of gravity changes even the simple act of waiting.\n\nA gate agent’s voice comes over the speakers, crisp and bored.\n\n\"Paging passenger Ryan Ellison. Please see the agent at the desk. You have been upgraded to first class.\"\n\nRyan doesn’t look surprised. He stands, smooths his jacket, and glances at you.\n\n\"Looks like I’m moving up. Shame the company didn’t think to do the same for their star presentation asset.\""
+      "content": "The gate area is already crowded. Ryan drops into a seat with the easy sprawl of someone who has never worried about space. You remain standing for a moment, still adjusting to how the new center of gravity changes even the simple act of waiting.\n\nA gate agent’s voice comes over the speakers, crisp and bored."
+    },
+    {
+      "type": "speech",
+      "speaker": "gate_agent",
+      "content": "Paging passenger Ryan Ellison. Please see the agent at the desk. You have been upgraded to first class."
     },
     {
       "type": "text",
-      "content": "He watches your face for a reaction. Around you, other passengers continue their own conversations, oblivious.\n\n\"I could make a call,\" he says after a moment. \"Or you could. Company standing still counts for something. Or you could just buy it yourself if the stipend’s burning a hole.\"\n\nHis voice drops a little.\n\n\"Or… I can handle it. In exchange for a small favor before we board. Nothing that takes long. Bathroom’s right over there.\"\n\nHe doesn’t specify the favor yet. He doesn’t need to. The way he’s looking at you makes the shape of it clear enough."
+      "content": "Ryan doesn’t look surprised. He stands, smooths his jacket, and glances at you."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "Looks like I’m moving up. Shame the company didn’t think to do the same for their star presentation asset."
+    },
+    {
+      "type": "text",
+      "content": "He watches your face for a reaction. Around you, other passengers continue their own conversations, oblivious."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "I could make a call. Or you could. Company standing still counts for something. Or you could just buy it yourself if the stipend’s burning a hole."
+    },
+    {
+      "type": "text",
+      "content": "His voice drops a little."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "Or… I can handle it. In exchange for a small favor before we board. Nothing that takes long. Bathroom’s right over there."
+    },
+    {
+      "type": "text",
+      "content": "He doesn’t specify the favor yet. He doesn’t need to. The way he’s looking at you makes the shape of it clear enough."
     }
   ],
   "choices": [

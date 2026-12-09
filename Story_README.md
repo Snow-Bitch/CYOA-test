@@ -194,7 +194,57 @@ Place on its own paragraph inside any `text` block:
 
 ---
 
-## 5. Creating and Altering Variables
+## 5. Character Speech & Portraits
+
+Use a **`speech`** block when a character talks. The engine shows their portrait (if available) and name beside the line.
+
+```json
+{
+  "type": "speech",
+  "speaker": "ryan",
+  "content": "There she is. On time. Try to keep up."
+}
+```
+
+### Fields
+| Field | Required | Description |
+| :--- | :---: | :--- |
+| `type` | Yes | Must be `"speech"` |
+| `speaker` | Yes | Character id from `src/stories/characters.ts` |
+| `content` | Yes | What they say. Supports the same interpolation and `<<if>>` as text blocks. |
+| `name` | No | Override the displayed name (supports `{{var}}`) |
+| `condition` | No | Same condition rules as other blocks |
+
+### Registered character ids
+| Id | Who | Portrait |
+| :--- | :--- | :--- |
+| `ryan` | Ryan Ellison | Yes |
+| `player` | The PC (auto-switches male → chosen body preset after transformation) | Yes |
+| `voss` | Dr. Voss | Pending |
+| `receptionist` | Lobby receptionist | Pending |
+| `security` | TSA / airport security | Pending |
+| `guard` | Building security guard | Pending |
+| `ceo` | Elias Kade (first-class CEO) | Pending |
+| `techbro1` / `techbro2` | Economy seat neighbors | Pending |
+| `frontdesk` | Hotel front desk | Pending |
+| `waiter` | Room service | Pending |
+| `gate_agent` | Gate announcement voice | No portrait (initials fallback) |
+
+### Player portrait switching
+`speaker: "player"` resolves automatically:
+- Before transformation completes → male portrait + original first name
+- After Day 1 morning (`flags.fully_transformed`) → portrait matches `appearancePreset` (`company_blonde` / `ryan_pink` / `genetics`) and uses `femName` when set
+
+### Adding a new portrait
+1. Drop the image in `public/stories/images/portraits/<id>.png`
+2. Add or update the entry in `src/stories/characters.ts` with `portrait: "/stories/images/portraits/<id>.png"`
+3. Use `"speaker": "<id>"` in speech blocks
+
+Narrative prose can stay in normal `text` blocks. Use `speech` for the actual spoken lines so the portrait appears.
+
+---
+
+## 6. Creating and Altering Variables
 
 The engine tracks variables per timeline step—so clicking **Back** in the sidebar cleanly restores the exact variable state from before that choice.
 
@@ -304,7 +354,7 @@ Use built-in randomness helpers anywhere you can write an expression (`<<if ...>
 
 ---
 
-## 6. Free Text Input Saved Into Variables
+## 7. Free Text Input Saved Into Variables
 
 Add an `"input"` block anywhere inside a scene's `"blocks"` array to let players type text (a character name, cipher password, journal note, or custom response) directly into a story variable:
 
@@ -344,7 +394,7 @@ Add an `"input"` block anywhere inside a scene's `"blocks"` array to let players
 
 ---
 
-## 7. Text Formatting in Scenes
+## 8. Text Formatting in Scenes
 
 You can control text color, weight, italics, size, alignment, and font family inside any `"text"` or `"note"` block using **inline formatting tags** or a **block-level `"style"` object**.
 
@@ -408,7 +458,7 @@ Supported `"style"` fields:
 
 ---
 
-## 8. Testing Your Scenes in the App
+## 9. Testing Your Scenes in the App
 
 1. Run `npm run dev` to launch the app on port `3000`.
 2. Open **Variables & Scenes** in the left sidebar to inspect all live variables, create/modify test variables on the fly, check for broken choice links, and jump directly to any scene in `src/stories/scenes/`.

@@ -26,5 +26,14 @@
         "$pronouns = \"she/her\""
       ]
     }
+  ],
+  "onEnter": [
+    "$transformation = 100",
+    "$flags.fully_transformed = true",
+    "$breasts = 100",
+    "$hips = 100",
+    "$face = 100",
+    "$voice = 100",
+    "$genitals = 100"
   ]
 }

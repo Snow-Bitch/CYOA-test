@@ -55,6 +55,15 @@ export type SceneBlock =
       condition?: ConditionRule;
     }
   | {
+      type: 'speech';
+      /** Character id from src/stories/characters.ts (e.g. "ryan", "player", "voss") */
+      speaker: string;
+      content: string;
+      /** Optional override for the displayed name */
+      name?: string;
+      condition?: ConditionRule;
+    }
+  | {
       type: 'image';
       src: string;
       alt: string;

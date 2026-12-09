@@ -5,7 +5,16 @@
   "blocks": [
     {
       "type": "text",
-      "content": "Ryan leans back in his chair as you approach, one ankle crossed over his knee. He already has coffee. Of course he does. Dark hair still slightly damp, that easy untouchable confidence of a man whose last name lives on the board list.\n\nHe watches you set the temporary day pass on your desk like it is the most entertaining object in the room.\n\n\"Rough start?\" Not quite concern. Not quite mockery. The precise middle register only Ryan can hold — warm enough to deny, sharp enough to cut."
+      "content": "Ryan leans back in his chair as you approach, one ankle crossed over his knee. He already has coffee. Of course he does. Dark hair still slightly damp, that easy untouchable confidence of a man whose last name lives on the board list.\n\nHe watches you set the temporary day pass on your desk like it is the most entertaining object in the room."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "Rough start?"
+    },
+    {
+      "type": "text",
+      "content": "Not quite concern. Not quite mockery. The precise middle register only Ryan can hold — warm enough to deny, sharp enough to cut."
     },
     {
       "type": "divider",

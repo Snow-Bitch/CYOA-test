@@ -3,6 +3,7 @@ import { ArrowRight, Lock, RotateCcw, Undo2 } from 'lucide-react';
 import { createSeededRng, interpolateText } from '../engine/expression';
 import { evaluateCondition } from '../engine/variables';
 import type { Scene, SceneChoice, VariableOperation, VariableStore } from '../engine/types';
+import { resolveCharacter } from '../stories/characters';
 import { RichText } from './RichText';
 import { SceneImage } from './SceneImage';
 import { SceneInput } from './SceneInput';
@@ -106,6 +107,53 @@ export const PassageView: React.FC<PassageViewProps> = ({
                 rng={blockRng}
                 onZoomImage={onZoomImage}
               />
+            );
+          }
+
+          if (block.type === 'speech') {
+            const character = resolveCharacter(block.speaker, variables as Record<string, unknown>);
+            const displayName = block.name
+              ? interpolateText(block.name, variables, visits, blockRng)
+              : character.name;
+            return (
+              <div
+                key={index}
+                className="clear-both flex gap-3 sm:gap-4 my-5"
+              >
+                <div className="shrink-0">
+                  {character.portrait ? (
+                    <img
+                      src={character.portrait}
+                      alt={displayName}
+                      className="h-12 w-12 sm:h-14 sm:w-14 rounded-full object-cover object-top ring-2 ring-[var(--cyoa-border)] bg-[var(--cyoa-surface)]"
+                    />
+                  ) : (
+                    <div
+                      className="h-12 w-12 sm:h-14 sm:w-14 rounded-full ring-2 ring-[var(--cyoa-border)] bg-[var(--cyoa-surface)] flex items-center justify-center text-sm font-semibold text-[var(--cyoa-text-muted)]"
+                      aria-hidden="true"
+                    >
+                      {displayName.charAt(0).toUpperCase()}
+                    </div>
+                  )}
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p
+                    className="mb-1 text-xs font-semibold tracking-wide"
+                    style={{ color: character.color ?? 'var(--cyoa-text-secondary)' }}
+                  >
+                    {displayName}
+                  </p>
+                  <div className="text-[var(--cyoa-text)] leading-relaxed">
+                    <RichText
+                      content={block.content}
+                      variables={variables}
+                      visits={visits}
+                      rng={blockRng}
+                      onZoomImage={onZoomImage}
+                    />
+                  </div>
+                </div>
+              </div>
             );
           }
 
