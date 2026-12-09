@@ -10,6 +10,19 @@
     {
       "type": "divider",
       "label": "Reaction"
+    },
+    {
+      "type": "text",
+      "content": "He is close enough that answering means choosing a tone."
+    },
+    {
+      "type": "speech",
+      "speaker": "player",
+      "content": "<<if $flags.compulsion_daddy>>You don’t have to keep adjusting me, [style color=pink italic]Daddy[/style].<<else>>You don’t have to keep adjusting me.<</if>>"
+    },
+    {
+      "type": "text",
+      "content": "<<if $flags.compulsion_daddy>>Ryan’s hand stills. The smile is small and private.<<else>>Ryan’s hand stills, unbothered.<<endif>>"
     }
   ],
   "choices": [

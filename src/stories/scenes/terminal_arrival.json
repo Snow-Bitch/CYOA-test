@@ -11,6 +11,11 @@
       "type": "speech",
       "speaker": "ryan",
       "content": "Car’s already here. Company arranged it. Try not to look like you’re being marched."
+    },
+    {
+      "type": "speech",
+      "speaker": "player",
+      "content": "<<if $flags.compulsion_daddy>>Lead the way, [style color=pink italic]Daddy[/style].<<else>>After you.<</if>>"
     }
   ],
   "choices": [

@@ -10,6 +10,19 @@
     {
       "type": "divider",
       "label": "How do you handle it?"
+    },
+    {
+      "type": "text",
+      "content": "They are waiting for a response. The middle seat offers no exit."
+    },
+    {
+      "type": "speech",
+      "speaker": "player",
+      "content": "<<if $flags.compulsion_daddy>>I don’t— I’m not giving you my number, [style color=pink italic]Daddy[/style]— god— no.<<else>>I’m not giving you my number.<</if>>"
+    },
+    {
+      "type": "text",
+      "content": "<<if $flags.compulsion_daddy>>The window-side one blinks, then grins like he just heard something he will repeat for the rest of the flight. Your face burns.<<endif>>"
     }
   ],
   "choices": [

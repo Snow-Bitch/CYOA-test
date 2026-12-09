@@ -17,6 +17,11 @@
       "content": "You look like you belong up here now. The body does, anyway."
     },
     {
+      "type": "speech",
+      "speaker": "player",
+      "content": "<<if $flags.compulsion_daddy>>Okay, [style color=pink italic]Daddy[/style].<<else>>Okay.<</if>>"
+    },
+    {
       "type": "divider",
       "label": "How do you answer?"
     }

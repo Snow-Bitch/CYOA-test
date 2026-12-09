@@ -15,6 +15,11 @@
       "type": "speech",
       "speaker": "ryan",
       "content": "There she is. On time. Security line’s moving. Try to keep up."
+    },
+    {
+      "type": "speech",
+      "speaker": "player",
+      "content": "I’m right behind you."
     }
   ],
   "choices": [
