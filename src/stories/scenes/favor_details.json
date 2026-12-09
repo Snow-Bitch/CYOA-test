@@ -24,6 +24,11 @@
     {
       "type": "text",
       "content": "The gate area continues around you — rolling bags, boarding announcements, the smell of coffee. None of it changes the fact that he’s waiting for an answer."
+    },
+    {
+      "type": "speech",
+      "speaker": "player",
+      "content": "<<if $flags.compulsion_daddy>>Just tell me what you want, [style color=pink italic]Daddy[/style].<<else>>Just tell me what you want.<</if>>"
     }
   ],
   "choices": [

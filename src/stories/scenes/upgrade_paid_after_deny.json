@@ -1,0 +1,35 @@
+{
+  "id": "upgrade_paid_after_deny",
+  "title": "Gate B17 — Paid Upgrade",
+  "chapter": "Travel Day · Airport",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "You buy the seat yourself at the desk. The charge hits the stipend hard enough to feel. Ryan watches the transaction complete with mild interest, like someone observing a stubborn animal solve a puzzle the long way."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "Pride’s expensive. At least you’ll be up front where I can still see you."
+    },
+    {
+      "type": "speech",
+      "speaker": "player",
+      "content": "<<if $flags.compulsion_daddy>>Don’t start, [style color=pink italic]Daddy[/style].<<else>>Don’t start.<</if>>"
+    },
+    {
+      "type": "text",
+      "content": "He only shrugs, already turning toward the jet bridge."
+    }
+  ],
+  "choices": [
+    {
+      "label": "Board",
+      "target": "flight_both_first",
+      "effects": [
+        "$ryanDominance += 2",
+        "$humiliation += 2"
+      ]
+    }
+  ]
+}

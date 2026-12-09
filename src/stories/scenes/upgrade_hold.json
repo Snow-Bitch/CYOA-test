@@ -1,0 +1,34 @@
+{
+  "id": "upgrade_hold",
+  "title": "Gate B17 — On Hold",
+  "chapter": "Travel Day · Airport",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "Hold music. Soft, expensive, designed to make waiting feel like a feature.\n\nA gate announcement rolls over the terminal. Ryan checks his watch once, then goes back to watching you. The phone is warm against a cheek that still does not feel like yours when you catch it in the dark glass of the departure board."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "They’re going to say yes if you’re useful and no if you’re replaceable. Fun game."
+    },
+    {
+      "type": "text",
+      "content": "He says it loud enough for you to hear with the phone still to your ear. Then the line clicks back to a human."
+    }
+  ],
+  "choices": [
+    {
+      "label": "Hear the decision",
+      "target": "upgrade_approved",
+      "condition": "($flags.look_company or $appearancePreset eq \"company_blonde\") and $companyStanding >= 70",
+      "whenFailed": "hide"
+    },
+    {
+      "label": "Hear the decision",
+      "target": "upgrade_denied",
+      "condition": "not (($flags.look_company or $appearancePreset eq \"company_blonde\") and $companyStanding >= 70)",
+      "whenFailed": "hide"
+    }
+  ]
+}

@@ -42,17 +42,39 @@
     {
       "type": "text",
       "content": "He doesn’t specify the favor yet. He doesn’t need to. The way he’s looking at you makes the shape of it clear enough."
+    },
+    {
+      "type": "text",
+      "content": "<<if $flags.compulsion_daddy>>Your mouth starts the answer before your judgment finishes it."
+    },
+    {
+      "type": "speech",
+      "speaker": "player",
+      "content": "What kind of favor, [style color=pink italic]Daddy[/style]?",
+      "condition": "$flags.compulsion_daddy"
+    },
+    {
+      "type": "text",
+      "content": "Ryan’s eyes light. He doesn’t comment on the word. He doesn’t need to.<<else>>You keep your voice level.",
+      "condition": "$flags.compulsion_daddy"
+    },
+    {
+      "type": "speech",
+      "speaker": "player",
+      "content": "Define favor.",
+      "condition": "not $flags.compulsion_daddy"
+    },
+    {
+      "type": "text",
+      "content": "<<endif>>"
     }
   ],
   "choices": [
     {
-      "label": "Use company standing to get upgraded as well",
-      "target": "flight_both_first",
-      "condition": "$companyStanding >= 55",
-      "whenFailed": "hide",
+      "label": "Call the company and try to get upgraded",
+      "target": "upgrade_call",
       "effects": [
-        "$companyStanding -= 5",
-        "$flags.flight_both_first = true"
+        "$flags.tried_company_upgrade = true"
       ]
     },
     {

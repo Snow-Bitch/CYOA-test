@@ -1,0 +1,83 @@
+{
+  "id": "upgrade_denied",
+  "title": "Gate B17 — Denied",
+  "chapter": "Travel Day · Airport",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "The voice returns with the particular softness people use when the answer is already no."
+    },
+    {
+      "type": "speech",
+      "speaker": "gate_agent",
+      "name": "Company Travel",
+      "content": "I’ve checked with protocol. Presentation-asset travel is booked as assigned. We don’t authorize cabin changes mid-itinerary without executive sign-off, and Mr. Ellison’s upgrade came through a separate board channel. I’m sorry. Is there anything else I can help you with today?"
+    },
+    {
+      "type": "text",
+      "content": "<<if not ($flags.look_company or $appearancePreset eq \"company_blonde\")>>Under the polite language is something sharper: the presentation package on file does not match the body standing in the terminal. Whatever standing you had as an engineer does not automatically transfer to a configuration you did not accept.<<endif>>"
+    },
+    {
+      "type": "text",
+      "content": "You end the call. Ryan does not wait for a translation."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "That face is a no."
+    },
+    {
+      "type": "speech",
+      "speaker": "player",
+      "content": "<<if $flags.compulsion_daddy>>They won’t move me, [style color=pink italic]Daddy[/style].<<else>>They won’t move me.<</if>>"
+    },
+    {
+      "type": "text",
+      "content": "His smile is slow and genuinely pleased — not kind."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "Shocking. Almost like the company will polish you for the booth and still make you sit where the cheap tickets go. Standing only buys so much when my name’s already on the upgrade list."
+    },
+    {
+      "type": "text",
+      "content": "He glances toward the restroom corridor, then back at you, giving the other options room to re-enter the conversation without him having to spell them out again."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "You can still buy it. Or take my favor. Or enjoy economy. Clock’s ticking either way."
+    }
+  ],
+  "choices": [
+    {
+      "label": "Pay for the upgrade yourself",
+      "target": "upgrade_paid_after_deny",
+      "condition": "$money >= 400",
+      "whenFailed": "hide",
+      "effects": [
+        "$money -= 400",
+        "$flags.flight_both_first = true",
+        "$flags.paid_upgrade_after_deny = true"
+      ]
+    },
+    {
+      "label": "Ask what the favor is",
+      "target": "favor_details",
+      "effects": [
+        "$humiliation += 3",
+        "$ryanDominance += 4"
+      ]
+    },
+    {
+      "label": "Refuse and stay in economy",
+      "target": "upgrade_denied_economy",
+      "effects": [
+        "$ryanRelationship -= 4",
+        "$flags.flight_economy = true",
+        "$humiliation += 5"
+      ]
+    }
+  ]
+}

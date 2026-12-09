@@ -10,16 +10,7 @@
     {
       "type": "speech",
       "speaker": "ryan",
-      "content": "Penthouse is already under my name,"
-    },
-    {
-      "type": "text",
-      "content": "Ryan says after a few blocks."
-    },
-    {
-      "type": "speech",
-      "speaker": "ryan",
-      "content": "Company only booked the one suite. Efficient of them."
+      "content": "Penthouse is already under my name. Company only booked the one suite. Efficient of them."
     },
     {
       "type": "text",
@@ -31,14 +22,23 @@
       "content": "You can share it, or you can burn your own money on a regular room and pretend that changes anything. Either way, we’re in the same building for the next week."
     },
     {
+      "type": "speech",
+      "speaker": "player",
+      "content": "<<if $flags.compulsion_daddy>>I’ll decide at the desk, [style color=pink italic]Daddy[/style].<<else>>I’ll decide at the desk.<</if>>"
+    },
+    {
       "type": "text",
-      "content": "The rest of the ride is quiet. The decision is already waiting at the front desk."
+      "content": "<<if $flags.compulsion_daddy>>Ryan settles back, pleased. The driver does not react; the word was soft, meant for the man beside you.<<endif>>\n\nThe rest of the ride is quiet. The decision is already waiting at the front desk."
     }
   ],
   "choices": [
     {
       "label": "Arrive at the hotel",
-      "target": "hotel_lobby"
+      "target": "hotel_lobby",
+      "effects": [
+        "$humiliation += 1",
+        "$ryanDominance += 1"
+      ]
     }
   ]
 }

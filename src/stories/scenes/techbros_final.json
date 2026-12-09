@@ -10,6 +10,19 @@
     {
       "type": "divider",
       "label": "Final response"
+    },
+    {
+      "type": "text",
+      "content": "They are waiting for a response. The middle seat offers no exit."
+    },
+    {
+      "type": "speech",
+      "speaker": "player",
+      "content": "<<if $flags.compulsion_daddy>>No. Hard no. Please just— leave me alone, [style color=pink italic]Daddy[/style].<<else>>No. Hard no.<</if>>"
+    },
+    {
+      "type": "text",
+      "content": "<<if $flags.compulsion_daddy>>Both of them freeze for a split second, then the window-side one laughs under his breath like he just won something. Heat and nausea tangle in your gut.<<endif>>"
     }
   ],
   "choices": [

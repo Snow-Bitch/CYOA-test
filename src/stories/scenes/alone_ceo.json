@@ -37,6 +37,19 @@
     {
       "type": "divider",
       "label": "How do you respond to Elias?"
+    },
+    {
+      "type": "text",
+      "content": "He leaves space for an answer. The cabin noise is low enough that whatever you say will land cleanly."
+    },
+    {
+      "type": "speech",
+      "speaker": "player",
+      "content": "<<if $flags.compulsion_daddy>>It’s been a long week, [style color=pink italic]Daddy[/style]— I mean— sir. Long week.<<else>>It’s been a long week. I’m managing.<</if>>"
+    },
+    {
+      "type": "text",
+      "content": "<<if $flags.compulsion_daddy>>Elias’s expression barely changes, but something attentive sharpens behind his eyes. He heard the slip. He does not exploit it the way Ryan would — which somehow makes the heat in your face worse.<<else>>Elias nods as if that was the answer he expected.<<endif>>"
     }
   ],
   "choices": [
@@ -53,7 +66,8 @@
       "effects": [
         "$flags.ceo_affection = 8",
         "$flags.ceo_contact = true",
-        "$charisma += 2"
+        "$charisma += 2",
+        "$humiliation += 2"
       ]
     },
     {
@@ -63,7 +77,8 @@
         "$flags.ceo_affection = 12",
         "$flags.ceo_contact = true",
         "$arousal += 3",
-        "$charisma += 3"
+        "$charisma += 3",
+        "$humiliation += 2"
       ]
     },
     {

@@ -14,16 +14,37 @@
     },
     {
       "type": "text",
-      "content": "Ryan is already through, waiting on the other side with his carry-on and an expression of mild entertainment. He watches you collect your things.\n\n<<if $flags.compulsion_daddy>>When a third staff member asks you to confirm your gate, the word leaves your mouth before you can stop it."
+      "content": "Ryan is already through, waiting on the other side with his carry-on. He watches you collect your things, then falls into step as you clear the last barrier. Close enough that only you can hear him over the terminal noise."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "You handled that cleanly. How does it feel — walking through in that body with the old photo still on the ID?"
+    },
+    {
+      "type": "text",
+      "content": "<<if $flags.compulsion_daddy>>You open your mouth to answer with something dry and controlled. The word arrives first, uninvited, pink and automatic."
     },
     {
       "type": "speech",
       "speaker": "player",
-      "content": "Yes, [style color=pink italic]Daddy[/style]— I mean— yes. Sorry."
+      "content": "It’s— fine, [style color=pink italic]Daddy[/style]. I mean— it’s fine.",
+      "condition": "$flags.compulsion_daddy"
     },
     {
       "type": "text",
-      "content": "The staff member blinks. Ryan’s smile widens by a fraction. Heat floods your face.<<endif>>"
+      "content": "The correction is too late. Ryan’s smile sharpens. He heard exactly what he was listening for.<<else>>You keep your voice even.",
+      "condition": "$flags.compulsion_daddy"
+    },
+    {
+      "type": "speech",
+      "speaker": "player",
+      "content": "Like the photo is already outdated. Like security already decided which version of me counts.",
+      "condition": "not $flags.compulsion_daddy"
+    },
+    {
+      "type": "text",
+      "content": "Ryan huffs a short, almost approving sound and nods toward the gates.<<endif>>"
     }
   ],
   "choices": [
@@ -34,8 +55,9 @@
       "whenFailed": "hide",
       "effects": [
         "$humiliation += 6",
-        "$publicExposure += 4",
-        "$arousal += 3",
+        "$publicExposure += 2",
+        "$arousal += 4",
+        "$ryanDominance += 4",
         "$newName = $femName"
       ]
     },
@@ -45,7 +67,7 @@
       "condition": "not $flags.compulsion_daddy",
       "whenFailed": "hide",
       "effects": [
-        "$humiliation += 4",
+        "$humiliation += 3",
         "$publicExposure += 3",
         "$newName = $femName"
       ]
