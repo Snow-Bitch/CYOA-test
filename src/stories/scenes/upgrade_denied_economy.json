@@ -1,0 +1,34 @@
+{
+  "id": "upgrade_denied_economy",
+  "title": "Gate B17 — Economy",
+  "chapter": "Travel Day · Airport",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "You let the company refusal stand. Ryan’s expression flickers through disappointment into something almost fond."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "Stubborn. Fine. Wave when the drink cart hits row thirty."
+    },
+    {
+      "type": "speech",
+      "speaker": "player",
+      "content": "<<if $flags.compulsion_daddy>>Go enjoy your seat, [style color=pink italic]Daddy[/style].<<else>>Go enjoy your seat.<</if>>"
+    },
+    {
+      "type": "text",
+      "content": "He laughs once, quiet, and heads for first class without looking back."
+    }
+  ],
+  "choices": [
+    {
+      "label": "Board economy",
+      "target": "flight_techbros",
+      "effects": [
+        "$humiliation += 2"
+      ]
+    }
+  ]
+}

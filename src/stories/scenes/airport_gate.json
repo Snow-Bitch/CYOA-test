@@ -71,13 +71,12 @@
   ],
   "choices": [
     {
-      "label": "Use company standing to get upgraded as well",
-      "target": "flight_both_first",
-      "condition": "$companyStanding >= 55",
+      "label": "Call the company and use your standing as their presentation asset",
+      "target": "upgrade_call",
+      "condition": "$flags.look_company or $appearancePreset eq \"company_blonde\"",
       "whenFailed": "hide",
       "effects": [
-        "$companyStanding -= 5",
-        "$flags.flight_both_first = true"
+        "$flags.tried_company_upgrade = true"
       ]
     },
     {

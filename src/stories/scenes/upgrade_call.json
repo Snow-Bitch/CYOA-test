@@ -1,0 +1,35 @@
+{
+  "id": "upgrade_call",
+  "title": "Gate B17 — Phone Call",
+  "chapter": "Travel Day · Airport",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "You step away from Ryan’s seat far enough for the call to feel private. The company travel line picks up on the second ring — the same clipped, always-awake voice that handles executive itineraries and emergency rebookings."
+    },
+    {
+      "type": "speech",
+      "speaker": "player",
+      "content": "This is {{femName}} {{lastName}}. Presentation protocol asset for the Las Vegas convention. I need a first-class upgrade on the flight currently boarding at B17. Same itinerary as Ryan Ellison."
+    },
+    {
+      "type": "text",
+      "content": "There is a pause. Keyboard clicks. The sound of someone pulling up a file that did not exist in this form two days ago."
+    },
+    {
+      "type": "speech",
+      "speaker": "player",
+      "content": "I’m listed under the experimental presentation package. Company Standard configuration. Travel is supposed to reflect brand presentation readiness."
+    },
+    {
+      "type": "text",
+      "content": "Ryan is still visible from here — ankle over knee, watching you on the phone with open interest. He cannot hear the words. He can see that you are spending institutional capital in public.\n\nThe agent on the line asks you to hold."
+    }
+  ],
+  "choices": [
+    {
+      "label": "Hold",
+      "target": "upgrade_hold"
+    }
+  ]
+}

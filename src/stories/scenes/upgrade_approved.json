@@ -1,0 +1,62 @@
+{
+  "id": "upgrade_approved",
+  "title": "Gate B17 — Approved",
+  "chapter": "Travel Day · Airport",
+  "blocks": [
+    {
+      "type": "text",
+      "content": "The voice returns, smoother now."
+    },
+    {
+      "type": "speech",
+      "speaker": "gate_agent",
+      "name": "Company Travel",
+      "content": "Confirmed. We’ve released a first-class seat on your flight under presentation-asset priority. The gate desk has the updated boarding pass. Safe travels — and please maintain appearance standards through arrival."
+    },
+    {
+      "type": "text",
+      "content": "You end the call. By the time you turn, Ryan is already standing, reading the outcome off your face before you speak."
+    },
+    {
+      "type": "speech",
+      "speaker": "player",
+      "content": "<<if $flags.compulsion_daddy>>They approved it, [style color=pink italic]Daddy[/style].<<else>>They approved it.<</if>>"
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "Of course they did. You’re their blonde deliverable now. Can’t have the product riding coach while the board’s son stretches out up front."
+    },
+    {
+      "type": "text",
+      "content": "The words are sharp, but the edge is aimed more at the company than at you. Almost. He falls into step toward the desk, close enough that his shoulder nearly brushes yours."
+    },
+    {
+      "type": "speech",
+      "speaker": "ryan",
+      "content": "Enjoy the seat. Just remember who still has observer privileges when we land."
+    },
+    {
+      "type": "speech",
+      "speaker": "player",
+      "content": "<<if $flags.compulsion_daddy>>I remember, [style color=pink italic]Daddy[/style].<<else>>I remember.<</if>>"
+    },
+    {
+      "type": "text",
+      "content": "The gate agent reprints your pass without looking twice at the mismatch between the old ID photo and the woman in front of them. First class. Same cabin as Ryan."
+    }
+  ],
+  "choices": [
+    {
+      "label": "Board with him",
+      "target": "flight_both_first",
+      "effects": [
+        "$companyStanding -= 5",
+        "$flags.flight_both_first = true",
+        "$flags.company_upgrade_approved = true",
+        "$ryanDominance += 3",
+        "$humiliation += 2"
+      ]
+    }
+  ]
+}
