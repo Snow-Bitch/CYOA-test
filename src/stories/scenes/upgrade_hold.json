@@ -21,13 +21,13 @@
     {
       "label": "Hear the decision",
       "target": "upgrade_approved",
-      "condition": "$companyStanding >= 55",
+      "condition": "$companyStanding >= 70",
       "whenFailed": "hide"
     },
     {
       "label": "Hear the decision",
       "target": "upgrade_denied",
-      "condition": "$companyStanding < 55",
+      "condition": "$companyStanding < 70",
       "whenFailed": "hide"
     }
   ]
